@@ -64,6 +64,15 @@ export function ExploreConsole({
   const [speedMs, setSpeedMs] = useState(2600);
 
   useEffect(() => {
+    if (!panelOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPanelOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [panelOpen]);
+
+  useEffect(() => {
     if (!isPlaying) return;
     const timer = window.setInterval(() => {
       const idx = anchors.findIndex((a) => a.properties.id === activeAnchor.properties.id);

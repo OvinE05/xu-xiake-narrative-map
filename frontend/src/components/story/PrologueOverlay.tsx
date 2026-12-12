@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Volume2 } from 'lucide-react';
 
@@ -8,6 +8,7 @@ interface PrologueOverlayProps {
 
 export function PrologueOverlay({ onEnter }: PrologueOverlayProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const startedRef = useRef(false);
   const [stamping, setStamping] = useState(false);
   const [audioOptIn, setAudioOptIn] = useState(true);
 
@@ -26,8 +27,9 @@ export function PrologueOverlay({ onEnter }: PrologueOverlayProps) {
     return () => ctx.revert();
   }, []);
 
-  const handleStart = (withAudio: boolean) => {
-    if (stamping) return;
+  const handleStart = useCallback((withAudio: boolean) => {
+    if (startedRef.current) return;
+    startedRef.current = true;
     setStamping(true);
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !containerRef.current) {
@@ -41,7 +43,16 @@ export function PrologueOverlay({ onEnter }: PrologueOverlayProps) {
       ease: 'power2.inOut',
       onComplete: () => onEnter(withAudio),
     });
-  };
+  }, [onEnter]);
+
+  useEffect(() => {
+    if (stamping) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleStart(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [stamping, handleStart]);
 
   return (
     <div
