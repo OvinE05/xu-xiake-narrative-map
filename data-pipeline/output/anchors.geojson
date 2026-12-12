@@ -1,0 +1,2534 @@
+{
+  "type": "FeatureCollection",
+  "name": "xu_xiake_anchors",
+  "metadata": {
+    "totalCount": 36,
+    "crs": "EPSG:4326 (WGS84)",
+    "textSource": "zh.wikisource.org/wiki/徐霞客遊記 (Public Domain)",
+    "generatedAt": "2026-11-26"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "anh_1613_ninghai",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.421,
+          29.2885
+        ]
+      },
+      "properties": {
+        "id": "anh_1613_ninghai",
+        "sequence": 1,
+        "precision": "county_center",
+        "ancientName": "寧海西門",
+        "modernName": "浙江宁波宁海县西门（今中国旅游日发祥地）",
+        "coordSource": "宁海县城西门历史城区参考中心点（WGS84）",
+        "year": 1613,
+        "ganzhiDate": "癸丑年三月晦（1613年5月19日）",
+        "essayTitle": "《遊天台山日記》",
+        "originalQuote": "癸丑之三月晦，自寧海出西門。雲散日朗，人意山光，俱有喜態。三十里，至梁隍山。聞此於菟夾道，月傷數十人，遂止宿。",
+        "xiakeObservation": "三月晦日天气放晴，从宁海西门启程，三十里至梁隍山宿。",
+        "modernGeoScience": "浙东丘陵沿海低山过渡带，自宁海西门向西南跨越天台山余脉进入曹娥江—椒江分水岭。",
+        "modernComparison": {
+          "scenicOrTransport": "今宁海西门遗址公园及徐霞客大道；2011年国务院将此启程日（5月19日）定为「中国旅游日」。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/宁海县（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1613_ninghai.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1613_ninghai.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/宁海县"
+            },
+            {
+              "url": "/assets/photos/anh_1613_ninghai_2.jpg",
+              "caption": "风光实景图 2",
+              "license": "Wikimedia Commons · 开源实景图库"
+            },
+            {
+              "url": "/assets/photos/anh_1613_ninghai_3.jpg",
+              "caption": "风光实景图 3",
+              "license": "Wikimedia Commons · 开源实景图库"
+            },
+            {
+              "url": "/assets/photos/anh_1613_ninghai_4.jpg",
+              "caption": "风光实景图 4",
+              "license": "Wikimedia Commons · 开源实景图库"
+            }
+          ]
+        },
+        "phase": "phase1_mountains",
+        "categories": [
+          "famous_mountain",
+          "human_story"
+        ],
+        "elevationMeters": 35,
+        "companion": "alone",
+        "eventBadge": "none",
+        "audioAmbience": "mountain_wind",
+        "modernTranslation": "崇祯前的万历癸丑年三月最后一天，我从宁海西门出发。天高云散、阳光明朗，人的心意和山川风光都带着欣喜的神态。",
+        "cameraPreset": {
+          "zoom": 10.5,
+          "pitch": 45,
+          "bearing": -20
+        },
+        "scenicOverview": "宁海位于浙江东部沿海、天台山与四明山余脉交汇处，古为台州与明州（宁波）往来的交通咽喉。西门外旧为浙东古驿道西向入台山的门户，周边低丘起伏、溪涧纵横。如今宁海建有徐霞客大道与西门遗址公园，每年5月19日在此举办中国旅游日主会场活动。",
+        "xiakeDetailedNarrative": "万历四十一年（1613年）三月晦日（公历5月19日），27岁的徐霞客自宁海县城西门整装启程，写下《徐霞客游记》全书开篇名句「云散日朗，人意山光，俱有喜态」。当日他沿驿道西行三十里至梁隍山，闻当地虎患频仍而提前止宿。次日冒早雨换步行攀越松门岭，在山脊上记录雨后新霁与满山杜鹃，由此开启长达近三十年的考察生涯。",
+        "highlights": [
+          "中国旅游日发祥地",
+          "27岁万里游起点",
+          "明代浙东驿道"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1613_tiantai",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.083,
+          29.228
+        ]
+      },
+      "properties": {
+        "id": "anh_1613_tiantai",
+        "sequence": 2,
+        "precision": "exact_poi",
+        "ancientName": "天台山（石樑、華頂）",
+        "modernName": "浙江台州天台县天台山景区",
+        "coordSource": "天台山石梁飞瀑/华顶峰核心景区中心点（WGS84）",
+        "year": 1613,
+        "ganzhiDate": "癸丑年四月初一—初八日",
+        "essayTitle": "《遊天台山日記》",
+        "originalQuote": "自奉化來，雖越嶺數重，皆循山麓；至此迂迴臨陟，俱在山脊。而雨後新霽，泉聲山色，往復創變，翠叢中山鵑映發，令人攀歷忘苦。又十五里，飯於筋竹庵。山頂隨處種麥。",
+        "xiakeObservation": "雨后初霁沿山脊攀登，详记杜鹃花发、松风泉声与石梁飞瀑地形。",
+        "modernGeoScience": "中生代火山岩构成的断块中山地貌，主峰华顶山海拔1138米，花岗岩与流纹岩节理发育形成石梁与跌水瀑布。",
+        "modernComparison": {
+          "scenicOrTransport": "国家5A级景区天台山，甬台温高速及杭台高铁天台山站直达。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/天台山 (浙江)（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1613_tiantai.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1613_tiantai.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/天台山 (浙江)"
+            },
+            {
+              "url": "/assets/photos/anh_1613_tiantai_2.jpg",
+              "caption": "风光实景图 2",
+              "license": "Wikimedia Commons · 开源实景图库"
+            },
+            {
+              "url": "/assets/photos/anh_1613_tiantai_3.jpg",
+              "caption": "风光实景图 3",
+              "license": "Wikimedia Commons · 开源实景图库"
+            },
+            {
+              "url": "/assets/photos/anh_1613_tiantai_4.jpg",
+              "caption": "风光实景图 4",
+              "license": "Wikimedia Commons · 开源实景图库"
+            }
+          ]
+        },
+        "phase": "phase1_mountains",
+        "categories": [
+          "famous_mountain"
+        ],
+        "elevationMeters": 1138,
+        "companion": "local_guide",
+        "eventBadge": "none",
+        "audioAmbience": "mountain_wind",
+        "modernTranslation": "从奉化过来虽然翻过几道山岭，都是沿着山脚走；到这里迂回攀登，全都在山脊上。雨后刚放晴，泉水声与山色不断变化，翠绿丛中山杜鹃盛开，令人忘记攀登的辛苦。",
+        "cameraPreset": {
+          "zoom": 11.2,
+          "pitch": 55,
+          "bearing": 15
+        },
+        "scenicOverview": "天台山坐落于浙江台州天台县北，属中生代火山岩断块中山，主峰华顶山海拔1138米。山体花岗岩与流纹岩节理发育，造就了石梁飞瀑、赤城丹霞与国清古刹等绝胜景观，也是佛教天台宗与道教南宗的发祥地，唐宋以来为浙东唐诗之路核心名山。",
+        "xiakeDetailedNarrative": "1613年四月初一至初八，徐霞客与云峰、莲舟二僧同行，为避行李累赘令担夫先赴国清寺，自己轻装冒雨探石梁。他爬上悬空石梁俯瞰金溪泻瀑，冒大风登上华顶绝顶瞻拜太白堂与智者大师塔，继而下天封寺、国清寺，最后绕至赤城山细察紫赤色岩壁与玉京洞，留下极具空间条理的早期名山行记。",
+        "highlights": [
+          "天台宗祖庭",
+          "石梁飞瀑实勘",
+          "华顶雾凇杜鹃"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1613_yandang",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.0667,
+          28.3667
+        ]
+      },
+      "properties": {
+        "id": "anh_1613_yandang",
+        "sequence": 3,
+        "precision": "exact_poi",
+        "ancientName": "雁宕山（靈峰、大龍湫）",
+        "modernName": "浙江温州乐清市雁荡山景区",
+        "coordSource": "雁荡山灵峰与大龙湫景区中心坐标（WGS84）",
+        "year": 1613,
+        "ganzhiDate": "癸丑年四月初九—十五日",
+        "essayTitle": "《遊雁宕山日記》",
+        "originalQuote": "一轉山腋，兩壁峭立亙天，危峰亂疊，如削如攢，如駢筍，如挺芝，如筆之卓，如襆之欹。洞有口如卷幕者，潭有碧如澄靛者。雙鸞、五老，按翼聯肩。如此里許，抵靈峰寺。",
+        "xiakeObservation": "细致刻画锐峰峭壁形态（如削如攒、如駢筍、如挺芝）及灵峰洞、大龙湫瀑。",
+        "modernGeoScience": "白垩纪破火山口流纹质火山岩地貌，垂直柱状节理经流水侵蚀切割成锋刃、陡壁与百米高瀑（百岗尖1108米）。",
+        "modernComparison": {
+          "scenicOrTransport": "世界地质公园、国家5A级景区，温福铁路雁荡山站即达。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/雁荡山（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1613_yandang.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1613_yandang.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/雁荡山"
+            },
+            {
+              "url": "/assets/photos/anh_1613_yandang_2.jpg",
+              "caption": "风光实景图 2",
+              "license": "Wikimedia Commons · 开源实景图库"
+            },
+            {
+              "url": "/assets/photos/anh_1613_yandang_3.jpg",
+              "caption": "风光实景图 3",
+              "license": "Wikimedia Commons · 开源实景图库"
+            },
+            {
+              "url": "/assets/photos/anh_1613_yandang_4.jpg",
+              "caption": "风光实景图 4",
+              "license": "Wikimedia Commons · 开源实景图库"
+            }
+          ]
+        },
+        "phase": "phase1_mountains",
+        "categories": [
+          "famous_mountain"
+        ],
+        "elevationMeters": 1108,
+        "companion": "local_guide",
+        "eventBadge": "none",
+        "audioAmbience": "mountain_wind",
+        "modernTranslation": "刚绕过山腰，两侧绝壁直插天际，险峰层叠交错，有的像削出来，有的像聚拢在一起，像并排的竹笋、挺立的灵芝、直立的毛笔。",
+        "cameraPreset": {
+          "zoom": 11.5,
+          "pitch": 58,
+          "bearing": -30
+        },
+        "scenicOverview": "雁荡山位于温州乐清境内，是白垩纪古破火山口塌陷后经流水深切雕琢而成的流纹岩奇峰群，以「海上名山、寰中绝胜」著称。灵峰夜景、灵岩飞渡、大龙湫瀑布并称“雁荡三绝”，山体峰柱削立、岩洞穹窿密布，具有极高的世界地质公园科研价值。",
+        "xiakeDetailedNarrative": "四月初九别天台山后，徐霞客经黄岩大荆驿初抵雁荡山。他穿行灵峰双壁之间，用「如削如攒，如骈笋，如挺芝」精准描摹流纹岩柱状节理；次日冒险独攀雁湖山绝壁，路绝崖滑，几乎坠入万丈深谷，仅凭草根攀援脱险；随后穿灵岩龙鼻水洞，并在大龙湫潭边久坐观瀑，记录水沫随风飞舞的奇态。",
+        "highlights": [
+          "古火山破火山口",
+          "大龙湫百米垂瀑",
+          "险坠绝壁惊魂"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1616_baiyue",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.0325,
+          29.8083
+        ]
+      },
+      "properties": {
+        "id": "anh_1616_baiyue",
+        "sequence": 4,
+        "precision": "exact_poi",
+        "ancientName": "白嶽（齊雲山）",
+        "modernName": "安徽黄山休宁县齐云山",
+        "coordSource": "齐云山主峰景区WGS84坐标",
+        "year": 1616,
+        "ganzhiDate": "丙辰年正月二十六—二十七日",
+        "essayTitle": "《遊白嶽山日記》",
+        "originalQuote": "冒雪躡冰，二里，過天門，里許，入榔梅庵。路經天門、珠簾之勝，俱不暇辨，但聞樹間冰響錚錚。入庵後，大霰作，潯陽與奴子俱後。余獨臥山房，夜聽水聲屋溜，竟不能寐。",
+        "xiakeObservation": "冒冰雪夜登白岳，记录冰花玉树与道教丹霞崖洞景观。",
+        "modernGeoScience": "典型白垩纪红色砂砾岩丹霞地貌（海拔约585米），水平岩层经风化崩塌形成石门、石桥与崖穴。",
+        "modernComparison": {
+          "scenicOrTransport": "国家级风景名胜区齐云山，距黄山北站约30分钟车程。",
+          "imageLicense": "实景照片来源：Wikimedia Commons (CC BY-SA 3.0)（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1616_baiyue.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1616_baiyue.jpg",
+              "caption": "核心实景写真",
+              "license": "Wikimedia Commons (CC BY-SA 3.0)"
+            },
+            {
+              "url": "/assets/photos/anh_1616_baiyue_2.jpg",
+              "caption": "Qiyun Shan temple",
+              "license": "CC BY-SA 3.0 · Julienfuchs"
+            }
+          ]
+        },
+        "phase": "phase1_mountains",
+        "categories": [
+          "famous_mountain"
+        ],
+        "elevationMeters": 585,
+        "companion": "local_guide",
+        "eventBadge": "none",
+        "audioAmbience": "temple_bell",
+        "modernTranslation": "冒着大雪踩着冰凌上山二里，经过天门进入榔梅庵。雪后满山冰花玉树，一片银白世界。",
+        "cameraPreset": {
+          "zoom": 11.5,
+          "pitch": 50,
+          "bearing": 10
+        },
+        "scenicOverview": "齐云山古称白岳，位于安徽黄山市休宁县城西，海拔约585米，与武当、青城、龙虎山并称中国四大道教名山。其山体由白垩纪红色砂砾岩组成，属典型丹霞地貌，崖壁赤如朱砂、洞穴横生，山间云海常绕月华街古村与摩崖石刻群，素有「江南第一名山」美誉。",
+        "xiakeDetailedNarrative": "万历四十四年（1616年）正月二十六日，徐霞客与族兄等冒雪游徽州休宁白岳（今齐云山）。因天黑雪滑，他向山麓庙祝借灯，踩着薄冰摸黑穿过一天门、二天门与珠帘泉入宿榔梅庵，夜听冰凌敲击树枝铮铮作响。次日雪霁放晴，遍览太素宫、紫霄崖、舍身崖丹霞绝壁，并与山僧争辩大龙井游路不得入，生动记录雪中丹霞的清冽气象。",
+        "highlights": [
+          "中国道教四大名山",
+          "丹霞赤壁摩崖",
+          "雪夜踏冰登天门"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1616_huangshan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.1556,
+          30.1258
+        ]
+      },
+      "properties": {
+        "id": "anh_1616_huangshan",
+        "sequence": 5,
+        "precision": "exact_poi",
+        "ancientName": "黃山（蓮花峰、湯口）",
+        "modernName": "安徽黄山市黄山风景区莲花峰",
+        "coordSource": "黄山莲花峰核心坐标（WGS84）",
+        "year": 1616,
+        "ganzhiDate": "丙辰年二月初三—初七日",
+        "essayTitle": "《遊黃山日記》",
+        "originalQuote": "池前臨溪，後倚壁，三面石甃，上環石如橋。湯深三尺，時凝寒未解，湯氣鬱然，池底水泡汨汨起，氣本香冽。黃貞父謂其不及盤山，以湯口、焦村孔道，浴者太雜遝出。",
+        "xiakeObservation": "从汤口踏雪入山，观察温泉水泡涌出与“药臼”壶穴，并冒雪攀登天都、莲花诸峰。",
+        "modernGeoScience": "燕山期花岗岩断块山，主峰莲花峰海拔1864.8米，发育花岗岩峰林、冰川/流水侵蚀槽谷与断裂带温泉。",
+        "modernComparison": {
+          "scenicOrTransport": "世界文化与自然双遗产黄山风景区，合福高铁黄山北站直通。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/黄山（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1616_huangshan.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1616_huangshan.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/黄山"
+            },
+            {
+              "url": "/assets/photos/anh_1616_huangshan_2.jpg",
+              "caption": "风光实景图 2",
+              "license": "Wikimedia Commons · 开源实景图库"
+            },
+            {
+              "url": "/assets/photos/anh_1616_huangshan_3.jpg",
+              "caption": "风光实景图 3",
+              "license": "Wikimedia Commons · 开源实景图库"
+            },
+            {
+              "url": "/assets/photos/anh_1616_huangshan_4.jpg",
+              "caption": "风光实景图 4",
+              "license": "Wikimedia Commons · 开源实景图库"
+            }
+          ]
+        },
+        "phase": "phase1_mountains",
+        "categories": [
+          "famous_mountain"
+        ],
+        "elevationMeters": 1865,
+        "companion": "local_guide",
+        "eventBadge": "none",
+        "audioAmbience": "mountain_wind",
+        "modernTranslation": "汤泉池前面临着溪流，后面背靠石壁，三面用石头砌成，池水深三尺，池底气泡汩汩冒出，泉气清香。",
+        "cameraPreset": {
+          "zoom": 11.8,
+          "pitch": 60,
+          "bearing": 25
+        },
+        "scenicOverview": "黄山雄峙于安徽南部，由燕山期花岗岩侵入隆升并经第四纪冰川/流水剥蚀形成，72峰海拔多在千米以上，最高峰莲花峰达1864.8米。以奇松、怪石、云海、温泉、冬雪“五绝”名冠天下，1990年列入世界文化与自然双遗产。",
+        "xiakeDetailedNarrative": "1616年二月初，徐霞客下白岳后涉溪北上抵黄山汤口，先解衣入石砌温泉池洗浴，细心观察池底气泡涌升及白龙潭“药臼”（岩石壶穴）地貌。当时大雪没膝，众僧皆劝冬雪封山不可上峰顶，霞客偏手拄铁杖、身裹棉被，踏冰梯攀文殊院、一线天、鳌鱼洞，硬是凿雪登临莲花峰顶与光明顶，成为文献明确记载的早春雪登莲花峰先驱。",
+        "highlights": [
+          "冒雪首登莲花峰",
+          "实测温泉气泡与壶穴",
+          "破除前人雪阻成见"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1616_wuyi",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.953,
+          27.641
+        ]
+      },
+      "properties": {
+        "id": "anh_1616_wuyi",
+        "sequence": 6,
+        "precision": "exact_poi",
+        "ancientName": "武彝山（九曲溪）",
+        "modernName": "福建南平武夷山市九曲溪景区",
+        "coordSource": "武夷山九曲溪天游峰一带（WGS84）",
+        "year": 1616,
+        "ganzhiDate": "丙辰年二月二十一—二十三日",
+        "essayTitle": "《遊武彜山日記》",
+        "originalQuote": "順流三十里，見溪邊一峰橫欹，一峰獨聳。余咤而矚目，則欹者幔亭峰，聳者大王峰也。峰南一溪，東向而入大溪者，即武彝溪也。衝祐宮傍峰臨溪。余欲先抵九曲，然後順流探歷，遂舍宮不登，逆流而進。",
+        "xiakeObservation": "逆流详考九曲溪曲折左右崖壁峰峦（大王峰、玉女峰、铁板嶂），首绘九曲序列空间关系。",
+        "modernGeoScience": "中生代红层盆地发育的幼年期丹霞地貌与深切曲流（九曲溪），景区核心峰顶约408米（山脉主峰黄岗山2158米）。",
+        "modernComparison": {
+          "scenicOrTransport": "世界文化与自然双遗产武夷山国家公园，高铁武夷山北站/南平市站可达。",
+          "imageLicense": "实景照片来源：Wikipedia / Wikimedia Commons (CC BY-SA)（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1616_wuyi.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1616_wuyi.jpg",
+              "caption": "核心实景写真",
+              "license": "Wikipedia / Wikimedia Commons (CC BY-SA)"
+            },
+            {
+              "url": "/assets/photos/anh_1616_wuyi_2.jpg",
+              "caption": "风光实景图 2",
+              "license": "Wikimedia Commons · 开源实景图库"
+            },
+            {
+              "url": "/assets/photos/anh_1616_wuyi_3.jpg",
+              "caption": "风光实景图 3",
+              "license": "Wikimedia Commons · 开源实景图库"
+            },
+            {
+              "url": "/assets/photos/anh_1616_wuyi_4.jpg",
+              "caption": "风光实景图 4",
+              "license": "Wikimedia Commons · 开源实景图库"
+            }
+          ]
+        },
+        "phase": "phase1_mountains",
+        "categories": [
+          "famous_mountain"
+        ],
+        "elevationMeters": 408,
+        "companion": "alone",
+        "eventBadge": "none",
+        "audioAmbience": "river_rush",
+        "modernTranslation": "顺流三十里，看见溪边一座山峰斜倚，一座山峰孤耸：斜倚的是幔亭峰，高耸的是大王峰，旁边入大溪的便是武夷溪。",
+        "cameraPreset": {
+          "zoom": 11.4,
+          "pitch": 50,
+          "bearing": -15
+        },
+        "scenicOverview": "武夷山位于福建南平与江西交界，发育典型的晚白垩世丹霞红层峰林与深切河曲——九曲溪。溪水九曲十八弯穿行于三十六峰之间，大王峰、玉女峰、天游峰耸立水滨，兼具碧水丹山之胜与悬棺、朱子理学书院遗存。",
+        "xiakeDetailedNarrative": "二月二十一日，徐霞客出崇安南门乘舟逆九曲溪而上，沿途逐曲比勘左右岸名峰位置（一曲幔亭大王、二曲玉女铁板嶂、三曲小藏大藏悬棺……），彻底理顺了九曲空间方位。随后舍舟步行，攀铁索登天游峰俯瞰全溪盘绕，钻一线天石罅、寻桃源洞、探水帘洞与杜辖岩，纠正了当地人对“睹阁岩”的讹传。",
+        "highlights": [
+          "世界双遗产丹霞曲流",
+          "逆流详考九曲序列",
+          "攀天游峰瞰全溪"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1618_lushan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.972,
+          29.561
+        ]
+      },
+      "properties": {
+        "id": "anh_1618_lushan",
+        "sequence": 7,
+        "precision": "exact_poi",
+        "ancientName": "廬山（石門、天池、五老峰）",
+        "modernName": "江西九江庐山市庐山风景区",
+        "coordSource": "庐山牯岭/天池/五老峰核心区（WGS84）",
+        "year": 1618,
+        "ganzhiDate": "戊午年八月十八—二十三日",
+        "essayTitle": "《遊廬山日記》",
+        "originalQuote": "仰見濃霧中雙石屼立，即石門也。一路由石隙而入，復有二石峰對峙。路宛轉峰罅，下瞰絕澗諸峰，在鐵船峰旁，俱從澗底矗聳直上，離立咫尺，爭雄競秀，而層煙疊翠，澄映四外。",
+        "xiakeObservation": "攀石门、登天池、探三叠泉与五老峰，记录庐山断崖云雾与瀑泉跌落关系；同年据传曾顺道游九华山（今存《游记》无专篇，仅他篇追述）。",
+        "modernGeoScience": "地垒式断块山（汉阳峰1474米），受鄱阳湖水汽抬升多云雾，“天池”为山脊侵蚀洼地积水池。",
+        "modernComparison": {
+          "scenicOrTransport": "世界文化遗产与世界地质公园庐山，九江站/庐山站接驳换乘上山。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/庐山（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1618_lushan.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1618_lushan.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/庐山"
+            },
+            {
+              "url": "/assets/photos/anh_1618_lushan_2.jpg",
+              "caption": "风光实景图 2",
+              "license": "Wikimedia Commons · 开源实景图库"
+            },
+            {
+              "url": "/assets/photos/anh_1618_lushan_3.jpg",
+              "caption": "风光实景图 3",
+              "license": "Wikimedia Commons · 开源实景图库"
+            },
+            {
+              "url": "/assets/photos/anh_1618_lushan_4.jpg",
+              "caption": "风光实景图 4",
+              "license": "Wikimedia Commons · 开源实景图库"
+            }
+          ]
+        },
+        "phase": "phase1_mountains",
+        "categories": [
+          "famous_mountain"
+        ],
+        "elevationMeters": 1474,
+        "companion": "local_guide",
+        "eventBadge": "none",
+        "audioAmbience": "mountain_wind",
+        "modernTranslation": "抬头看见浓雾中两座巨石高耸对峙，这就是石门。小路沿着石缝进入，俯瞰深涧诸峰直耸而上。",
+        "cameraPreset": {
+          "zoom": 11.5,
+          "pitch": 54,
+          "bearing": 35
+        },
+        "scenicOverview": "庐山矗立于江西九江长江与鄱阳湖之间，是一座典型的地垒式断块名山，最高峰汉阳峰海拔1474米。受湖江水汽抬升影响，年雾日高达近200天，“不识庐山真面目”的云海飞瀑（三叠泉、秀峰瀑布）与牯岭近代建筑群享誉中外。",
+        "xiakeDetailedNarrative": "万历四十六年（1618年）八月（据考此前沿江上溯曾顺道游九华山，但无专篇存世），徐霞客与两位兄长共游庐山。他专挑险绝无人之径，先舍大道聘乡导翻石门涧绝壁登天池寺，继而攀汉阳峰巅、穿含鄱口、在五老峰巅迎风长啸，并下探三叠泉三级跌水潭底与白鹿洞书院。其日记条分缕析庐山南北水系归宿，宛如一部微型水文测量志。",
+        "highlights": [
+          "地垒断块山",
+          "险探石门涧天池",
+          "九华山顺访考订"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1618_huangshan2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.17,
+          30.135
+        ]
+      },
+      "properties": {
+        "id": "anh_1618_huangshan2",
+        "sequence": 8,
+        "precision": "exact_poi",
+        "ancientName": "黃山（再登天都、蓮花）",
+        "modernName": "安徽黄山市黄山天都峰",
+        "coordSource": "黄山天都峰核心区（WGS84）",
+        "year": 1618,
+        "ganzhiDate": "戊午年九月初三—初七日",
+        "essayTitle": "《後遊黃山日記》",
+        "originalQuote": "因念黃山當生平奇覽，而有奇若此，前未一探，茲遊快且愧矣！時夫僕俱阻險行後，余亦停弗上；乃一路奇景，不覺引余獨往。既登峰頭，一庵翼然，為文殊院，亦余昔年欲登未登者。",
+        "xiakeObservation": "二次重登黄山，补充前次未探的天都峰侧、九龙潭九级跌水与石罅景观，留下“薄海内外无如徽之黄山”的叹服。",
+        "modernGeoScience": "同一山体在不同季节（冬雪 vs 秋红叶）下的垂直生态带与花岗岩节理阶梯状瀑潭对比观察。",
+        "modernComparison": {
+          "scenicOrTransport": "天都峰与莲花峰实行轮休开放制，九龙瀑位于黄山南麓苦竹溪。",
+          "imageLicense": "实景照片来源：Wikimedia Commons (CC BY 3.0)（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1618_huangshan2.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1618_huangshan2.jpg",
+              "caption": "核心实景写真",
+              "license": "Wikimedia Commons (CC BY 3.0)"
+            },
+            {
+              "url": "/assets/photos/anh_1618_huangshan2_2.jpg",
+              "caption": "天都峰全景 - Panorama of the Celestial Capital Peak - 2010.05 -",
+              "license": "CC BY 3.0 · rheins"
+            },
+            {
+              "url": "/assets/photos/anh_1618_huangshan2_3.jpg",
+              "caption": "Huangshan, September 2018 35 蓮花峰與玉屏峰",
+              "license": "CC BY-SA 4.0 · De-Shao Liu (Terry850324)"
+            },
+            {
+              "url": "/assets/photos/anh_1618_huangshan2_4.jpg",
+              "caption": "HuangShan",
+              "license": "CC BY-SA 3.0 · Arne Hückelheim"
+            }
+          ]
+        },
+        "phase": "phase1_mountains",
+        "categories": [
+          "famous_mountain"
+        ],
+        "elevationMeters": 1810,
+        "companion": "local_guide",
+        "eventBadge": "revisit",
+        "audioAmbience": "mountain_wind",
+        "modernTranslation": "想到黄山堪称我平生所见的奇观，竟还有如此奇景以前未能探访，这次重游既痛快又惭愧。",
+        "cameraPreset": {
+          "zoom": 12.0,
+          "pitch": 62,
+          "bearing": -25
+        },
+        "scenicOverview": "天都峰海拔1810米，是黄山三大主峰中最为险峻的一座，鲫鱼背刃脊两旁皆为万丈绝壁。南麓苦竹溪上发育九龙瀑，山泉顺花岗岩断裂节理连续九级下跌，每级之下冲蚀出深碧水潭，展现壮丽的花岗岩峡谷阶梯瀑布地貌。",
+        "xiakeDetailedNarrative": "游完庐山不到半月，徐霞客因“前游黄山未登天都顶、亦未探秋色”，于1618年九月初再次入黄山。他从天都峰侧辟路直上，在绝壁石罅中架木搭梯攀至绝顶，俯视群峰红叶与苍松交错“灿若图绣”，欣喜感叹“前未一探，兹游快且愧矣”。归途专程下探九龙潭，留下对黄山“薄海内外无如徽之黄山”的传世赞叹。",
+        "highlights": [
+          "补探天都峰绝顶",
+          "九龙潭九级跌水",
+          "盛赞“无如徽之黄山”"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1620_jiulihu",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.6167,
+          25.45
+        ]
+      },
+      "properties": {
+        "id": "anh_1620_jiulihu",
+        "sequence": 9,
+        "precision": "exact_poi",
+        "ancientName": "九鯉湖（九漈）",
+        "modernName": "福建莆田仙游县钟山镇九鲤湖",
+        "coordSource": "仙游九鲤湖风景区（WGS84）",
+        "year": 1620,
+        "ganzhiDate": "庚申年五月—六月",
+        "essayTitle": "《遊九鯉湖日記》",
+        "originalQuote": "余志在蜀之峨眉、粵之桂林，至太華、恒岳諸山；若羅浮、衡岳，次也。至越之五泄，閩之九漈，又次也。然蜀、廣、關中，母老道遠，未能卒遊；衡湘可以假道，不必專遊。",
+        "xiakeObservation": "开篇即言“母老道远，未能卒游”，随后详考九鲤湖九级瀑布（九漈）水势与深潭石壁。",
+        "modernGeoScience": "戴云山余脉火山岩峡谷多级裂点瀑布群（海拔约590米），九级跌水由岩性差异侵蚀形成。",
+        "modernComparison": {
+          "scenicOrTransport": "国家4A级景区九鲤湖，距莆田站/仙游站约40–50公里。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/仙游县（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1620_jiulihu.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1620_jiulihu.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/仙游县"
+            }
+          ]
+        },
+        "phase": "phase1_mountains",
+        "categories": [
+          "famous_mountain",
+          "human_story"
+        ],
+        "elevationMeters": 590,
+        "companion": "local_guide",
+        "eventBadge": "none",
+        "audioAmbience": "river_rush",
+        "modernTranslation": "我的志向本在四川峨眉、广西桂林以及华山、恒山……然而蜀广关中路途遥远、母亲年迈，暂时无法远游成行。",
+        "cameraPreset": {
+          "zoom": 11.5,
+          "pitch": 50,
+          "bearing": 10
+        },
+        "scenicOverview": "九鲤湖坐落于福建莆田仙游县钟山镇，海拔约590米，以湖、洞、瀑、石四奇闻名。湖水溢出火山岩断崖后沿峡谷连跌九级，称为“九漈”（雷轰漈、瀑布漈、珠帘漈、玉箸漈等），水声震谷，自汉唐以来即为闽中道教祈梦胜地。",
+        "xiakeDetailedNarrative": "万历四十八年（1620年）五月，徐霞客与叔父芳若同行入闽。开篇日记他写下肺腑之言：平生志在蜀之峨眉、粤之桂林及太华恒岳，只因老母在堂不敢远行。途中他首先被浙江江郎山“三峰插天、移步换形”震撼，继而抵九鲤湖，舍舆独入深涧，依次考证九漈每一级瀑布的水势、潭色与悬崖遮蔽角度，精确刻画第四漈“珠帘与玉管双瀑齐飞”的壮观景象。",
+        "highlights": [
+          "九级瀑布九漈奇观",
+          "明吐壮志与思亲牵挂",
+          "越仙霞江郎山"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1623_songshan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.9603,
+          34.4847
+        ]
+      },
+      "properties": {
+        "id": "anh_1623_songshan",
+        "sequence": 10,
+        "precision": "exact_poi",
+        "ancientName": "中嶽嵩山",
+        "modernName": "河南郑州登封市嵩山风景区",
+        "coordSource": "嵩山太室/少室山参考中心（WGS84）",
+        "year": 1623,
+        "ganzhiDate": "癸亥年二月十九—二十七日",
+        "essayTitle": "《遊嵩山日記》",
+        "originalQuote": "余髫年蓄五嶽志，而玄嶽出五嶽上，慕尤切。久擬歷襄、鄖，捫太華，由劍閣連雲棧，為峨眉先導；而母老志移，不得不先事太和，猶屬有方之遊。第沿江溯流，曠日持久，不若陸行舟返，為時較速。",
+        "xiakeObservation": "自郑州入密县至登封，兼探少林、峻极峰、少室山与伊阙龙门。",
+        "modernGeoScience": "古老的太古宙—元古宙变质岩与石英岩断块山（峻极峰1492米、连天峰1512米），是研究华北前寒武纪地质的经典剖面。",
+        "modernComparison": {
+          "scenicOrTransport": "世界地质公园、登封“天地之中”历史建筑群世界文化遗产地。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/嵩山（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1623_songshan.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1623_songshan.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/嵩山"
+            },
+            {
+              "url": "/assets/photos/anh_1623_songshan_2.jpg",
+              "caption": "The Songshan Buddhist Academy Lied in Mount Song",
+              "license": "CC BY-SA 4.0 · Iswzo"
+            },
+            {
+              "url": "/assets/photos/anh_1623_songshan_3.jpg",
+              "caption": "Shaolin Temple 15328-Dengfeng (48757381678)",
+              "license": "CC BY 2.0 · xiquinhosilva"
+            },
+            {
+              "url": "/assets/photos/anh_1623_songshan_4.jpg",
+              "caption": "Shuce Cliff",
+              "license": "CC BY-SA 4.0 · Dingruogu"
+            }
+          ]
+        },
+        "phase": "phase1_mountains",
+        "categories": [
+          "famous_mountain"
+        ],
+        "elevationMeters": 1492,
+        "companion": "alone",
+        "eventBadge": "none",
+        "audioAmbience": "temple_bell",
+        "modernTranslation": "我从少年时就怀有游遍五岳的志向，而对武当玄岳更向往……因母亲年老改变远行计划，先从此道兼游嵩山、华山。",
+        "cameraPreset": {
+          "zoom": 11.2,
+          "pitch": 52,
+          "bearing": 0
+        },
+        "scenicOverview": "嵩山位于河南郑州登封市，分太室山（峻极峰1492米）与少室山（连天峰1512米）两大岩体，出露太古宇、元古宇古老变质岩与石英岩，记录了地球“嵩阳”“中岳”“少林”三期构造运动，为世界地质公园及“天地之中”世界文化遗产核心。",
+        "xiakeDetailedNarrative": "天启三年（1623年）二月，徐霞客决定陆行兼游嵩山、华山与武当山。他自郑州过密县入嵩山，先记天仙院“四人合抱”白皮古松，随后自卢岩瀑布登太室绝顶，折返中岳庙与嵩阳书院，西行拜访少林寺及初祖庵达摩面壁石，冒春寒攀少室山巅，最后经伊阙（龙门石窟）详记伊水两岸造像与泉池，由此西向入关中。",
+        "highlights": [
+          "天地之中中岳嵩山",
+          "太室少室地质剖面",
+          "游伊阙龙门石窟"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1623_huashan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.0808,
+          34.4633
+        ]
+      },
+      "properties": {
+        "id": "anh_1623_huashan",
+        "sequence": 11,
+        "precision": "exact_poi",
+        "ancientName": "太華山（西嶽華山）",
+        "modernName": "陕西渭南华阴市华山风景区",
+        "coordSource": "华山南峰（落雁峰）WGS84坐标",
+        "year": 1623,
+        "ganzhiDate": "癸亥年三月初三—初七日",
+        "essayTitle": "《遊太華山日記》",
+        "originalQuote": "出華陰西門，從小徑西南二十里，出泓峪，即華山之西第三峪也。兩崖參天而起，夾立甚狹，水奔流其間。循澗南行，倏而東折，倏而西轉。蓋山壁片削，俱犬牙錯入，行從牙罅中，宛轉如江行調艙然。",
+        "xiakeObservation": "从泓峪入山，攀千尺幢、百尺峡、苍龙岭登东西南三峰，并精准记录秦豫界山水格局。",
+        "modernGeoScience": "渭河地堑南缘秦岭北麓燕山期花岗岩大断崖（南峰2154.9米），垂直节理塑造了壁立千仞的险峻山势。",
+        "modernComparison": {
+          "scenicOrTransport": "国家5A级景区华山，郑西高铁华山北站距游客中心约15分钟车程。",
+          "imageLicense": "实景照片来源：Wikimedia Commons (CC BY-SA 4.0)（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1623_huashan.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1623_huashan.jpg",
+              "caption": "核心实景写真",
+              "license": "Wikimedia Commons (CC BY-SA 4.0)"
+            },
+            {
+              "url": "/assets/photos/anh_1623_huashan_2.jpg",
+              "caption": "Chinese Chess Pavilion In Mount Hua",
+              "license": "CC BY-SA 4.0 · Liuboyoupeter"
+            },
+            {
+              "url": "/assets/photos/anh_1623_huashan_3.jpg",
+              "caption": "1 mount hua shan china 2011",
+              "license": "CC BY-SA 4.0 · chensiyuan"
+            },
+            {
+              "url": "/assets/photos/anh_1623_huashan_4.jpg",
+              "caption": "Hua Shan 200911 263",
+              "license": "CC BY-SA 3.0 · 颐园新居"
+            }
+          ]
+        },
+        "phase": "phase1_mountains",
+        "categories": [
+          "famous_mountain"
+        ],
+        "elevationMeters": 2155,
+        "companion": "alone",
+        "eventBadge": "none",
+        "audioAmbience": "mountain_wind",
+        "modernTranslation": "出华阴西门走小路二十里进泓峪……两岸峭壁参天对峙，山壁如刀削般犬牙交错，人行其间宛如在江中穿行狭窄水道。",
+        "cameraPreset": {
+          "zoom": 12.0,
+          "pitch": 62,
+          "bearing": 180
+        },
+        "scenicOverview": "西岳华山位于陕西华阴市，地处渭河断陷盆地南缘，是燕山期巨型花岗岩体沿秦岭北麓大断裂急剧抬升形成的陡峭断块山。南峰落雁峰海拔2154.9米为五岳最高点，以千尺幢、百尺峡、苍龙岭等绝壁险道冠绝天下，有“奇险天下第一山”之誉。",
+        "xiakeDetailedNarrative": "1623年三月初三，徐霞客出华阴西门经泓峪入山。面对素以天险闻名的千尺幢、百尺峡与仅容一足的苍龙岭，他毫不怯步，一口气登遍东峰、南峰、西峰三座主峰，观察绝壁花岗岩垂直裂隙形成的“莲花十丈”奇石，并沿途详核渭河水系与秦岭南坡丹江分水岭，经商洛山峡乘舟直下均州（武当）。",
+        "highlights": [
+          "花岗岩万仞断崖",
+          "徒手攀苍龙岭三峰",
+          "秦豫分界水系实录"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1623_wudang",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.004,
+          32.401
+        ]
+      },
+      "properties": {
+        "id": "anh_1623_wudang",
+        "sequence": 12,
+        "precision": "exact_poi",
+        "ancientName": "太和山（玄嶽武當）",
+        "modernName": "湖北十堰丹江口市武当山",
+        "coordSource": "武当山天柱峰金顶坐标（WGS84）",
+        "year": 1623,
+        "ganzhiDate": "癸亥年三月十一—十四日",
+        "essayTitle": "《遊太和山日記》",
+        "originalQuote": "忽憶日已清明，不勝景物悴情。遂自草店，越二十四日，浴佛後一日抵家。以太和榔梅為老母壽。",
+        "xiakeObservation": "登天柱峰金顶、游南岩紫霄宫，详察山谷积雪与春风物候差异，最终带太和榔梅急归为老母祝寿。",
+        "modernGeoScience": "秦岭东延大巴山系武当山隆起带（天柱峰1612米），变质岩峰林形成孤耸锥状金顶。",
+        "modernComparison": {
+          "scenicOrTransport": "世界文化遗产武当山古建筑群，汉十高铁武当山西站直达。",
+          "imageLicense": "实景照片来源：Wikipedia / Wikimedia Commons (CC BY-SA)（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1623_wudang.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1623_wudang.jpg",
+              "caption": "核心实景写真",
+              "license": "Wikipedia / Wikimedia Commons (CC BY-SA)"
+            },
+            {
+              "url": "/assets/photos/anh_1623_wudang_2.jpg",
+              "caption": "武当山三清殿",
+              "license": "CC BY 3.0 · Gisling"
+            },
+            {
+              "url": "/assets/photos/anh_1623_wudang_3.jpg",
+              "caption": "Wudangshan pic 7",
+              "license": "CC BY-SA 2.0 · gongfu_king"
+            },
+            {
+              "url": "/assets/photos/anh_1623_wudang_4.jpg",
+              "caption": "Wudang Garden 1",
+              "license": "CC BY-SA 4.0 · Bernalicious"
+            }
+          ]
+        },
+        "phase": "phase1_mountains",
+        "categories": [
+          "famous_mountain",
+          "human_story"
+        ],
+        "elevationMeters": 1612,
+        "companion": "alone",
+        "eventBadge": "none",
+        "audioAmbience": "temple_bell",
+        "modernTranslation": "忽然想起已是清明时节，不禁触景思亲。于是自草店动身赶路二十四天，在浴佛节后一天回到家中，以武当山榔梅为老母亲祝寿。",
+        "cameraPreset": {
+          "zoom": 11.6,
+          "pitch": 56,
+          "bearing": -20
+        },
+        "scenicOverview": "武当山古称太和山、玄岳，屹立于湖北十堰丹江口南岸，主峰天柱峰海拔1612米，由前寒武纪变质岩构成“七十二峰朝大顶”奇观。明成祖朱棣大兴土木建成庞大的道教皇家宫观建筑群（金殿、紫霄宫、南岩宫），现为世界文化遗产。",
+        "xiakeDetailedNarrative": "三月十一日徐霞客抵武当山脚迎恩宫，过米芾“第一山”碑，经玉虚宫、紫霄宫与南岩宫直上天柱峰金顶。他敏锐察觉山高风寒，金顶沟壑中居然还残留着冬日层冰积雪，而下山至龙驹寨时已是桃雨柳烟的暮春景象——用一手观测印证了海拔与气温的垂直分异。见清明已至，他思念八旬老母，带着武当珍果榔梅赶路二十四天急归江阴祝寿。",
+        "highlights": [
+          "玄岳武当金顶",
+          "春雪物候垂直对比",
+          "采榔梅归寿老母"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1628_minyou",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.361,
+          24.513
+        ]
+      },
+      "properties": {
+        "id": "anh_1628_minyou",
+        "sequence": 13,
+        "precision": "county_center",
+        "ancientName": "南靖、永安（閩遊）",
+        "modernName": "福建漳州南靖县—漳平—永安一带",
+        "coordSource": "南靖县/漳州水系考订中心（WGS84）",
+        "year": 1628,
+        "ganzhiDate": "戊辰年二月二十日—三月",
+        "essayTitle": "《閩遊日記》",
+        "originalQuote": "溪自南平來，至南靖六十里，勢於西溪同其浩蕩，經漳郡南門，亦至海澄入海。不知漳之得名，兩溪誰執牛耳也？",
+        "xiakeObservation": "沿闽江支流南下永安、漳州，对比九龙江东西二溪会流与入海路径，追问水系正源。",
+        "modernGeoScience": "闽中戴云山—博平岭构造峡谷与九龙江水系（北溪与西溪汇流后经海澄入台湾海峡）。",
+        "modernComparison": {
+          "scenicOrTransport": "今南靖土楼与九龙江流域廊道，厦蓉高速与龙厦铁路贯通。",
+          "imageLicense": "实景照片来源：Wikipedia / Wikimedia Commons (CC BY-SA)（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1628_minyou.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1628_minyou.jpg",
+              "caption": "核心实景写真",
+              "license": "Wikipedia / Wikimedia Commons (CC BY-SA)"
+            },
+            {
+              "url": "/assets/photos/anh_1628_minyou_2.jpg",
+              "caption": "Snail pit tulou",
+              "license": "CC BY-SA 4.0 · Gisling"
+            },
+            {
+              "url": "/assets/photos/anh_1628_minyou_3.jpg",
+              "caption": "Buyunlou gate",
+              "license": "CC BY-SA 3.0 · Gisling"
+            },
+            {
+              "url": "/assets/photos/anh_1628_minyou_4.jpg",
+              "caption": "Earth building interior",
+              "license": "CC BY-SA 4.0 · Gisling"
+            }
+          ]
+        },
+        "phase": "phase2_north_south",
+        "categories": [
+          "river_source"
+        ],
+        "elevationMeters": 110,
+        "companion": "alone",
+        "eventBadge": "none",
+        "audioAmbience": "river_rush",
+        "modernTranslation": "这条溪从南平流来至南靖，水势与西溪同样浩荡，经过漳州南门都在海澄入海。真不知漳州的得名，东西两溪究竟谁为主流？",
+        "cameraPreset": {
+          "zoom": 9.8,
+          "pitch": 42,
+          "bearing": 15
+        },
+        "scenicOverview": "福建南部九龙江与闽中沙溪穿行于博平岭与戴云山构造峡谷之间，形成南靖、永安等山间盆地与险滩深峡。九龙江由北溪（出自龙岩/漳平）与西溪（出自平和/南靖）在漳州汇合经海澄入海，串联起著名的闽南土楼文化带与古海丝港口月港。",
+        "xiakeDetailedNarrative": "崇祯元年（1628年）二月至三月，徐霞客赴闽游历永安、南靖与漳州。他在《闽游日记》中不再止步于写景，开始展现出对大河流域“谁为干流、谁为支流”的浓厚兴趣：乘舟沿南靖溪溯流而上，比较北溪（自南平/漳平来）与西溪的水量、流向与汇入位置，直白追问“不知漳之得名，两溪谁执牛耳”，为十年后撰写《溯江纪源》埋下重要伏笔。",
+        "highlights": [
+          "闽江沙溪永安探源",
+          "九龙江双溪争流考",
+          "明代闽西南水运"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1630_zhangzhou",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.647,
+          24.513
+        ]
+      },
+      "properties": {
+        "id": "anh_1630_zhangzhou",
+        "sequence": 14,
+        "precision": "county_center",
+        "ancientName": "漳州司理署（後閩遊）",
+        "modernName": "福建漳州市区（及闽浙赣沿途险滩）",
+        "coordSource": "漳州市中心参考坐标（WGS84）",
+        "year": 1630,
+        "ganzhiDate": "庚午年七月十七日—八月",
+        "essayTitle": "《後閩遊日記》",
+        "originalQuote": "始見前不可下之灘，即在其上流，而嶺頭所望純石中斷之灘，即在其下流。此嘴中懸兩灘間，非至此，則兩灘幾隱矣。逾嶺下舟。明日，抵漳州司理署。",
+        "xiakeObservation": "赴叔父漳州司理署途经衢州、建瓯、南平，登崖俯瞰险滩上下流曲折，揭示山形阻隔造成的空间错觉。",
+        "modernGeoScience": "闽江上游建溪—沙溪深切基岩河谷险滩，河流切穿花岗岩/变质岩形成急流跌水与河湾半岛。",
+        "modernComparison": {
+          "scenicOrTransport": "今漳州古城与闽江上游生态航道，合福、福厦高铁覆盖。",
+          "imageLicense": "实景照片来源：Wikipedia / Wikimedia Commons (CC BY-SA)（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1630_zhangzhou.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1630_zhangzhou.jpg",
+              "caption": "核心实景写真",
+              "license": "Wikipedia / Wikimedia Commons (CC BY-SA)"
+            },
+            {
+              "url": "/assets/photos/anh_1630_zhangzhou_2.jpg",
+              "caption": "20230202 Fishing harbour at Aojiao Village",
+              "license": "CC BY-SA 4.0 · Windmemories"
+            }
+          ]
+        },
+        "phase": "phase2_north_south",
+        "categories": [
+          "river_source",
+          "human_story"
+        ],
+        "elevationMeters": 104,
+        "companion": "alone",
+        "eventBadge": "none",
+        "audioAmbience": "river_rush",
+        "modernTranslation": "沿着山脊向下俯瞰溪流，才看清前面不能行船的险滩就在上流，而岭头所望见被整块岩石截断的险滩就在下流——这处山嘴正悬在两道险滩之间。",
+        "cameraPreset": {
+          "zoom": 10.2,
+          "pitch": 45,
+          "bearing": -10
+        },
+        "scenicOverview": "漳州位于福建东南九龙江下游冲击平原，明代设漳州府治，城南濒临九龙江入海河道，是闽南文化与海外贸易重镇。自浙江衢州经仙霞岭、浦城、建瓯沿闽江水系南下，是明代沟通江南与闽南的险峻水陆动脉，沿途溪石嵯峨、危滩密布。",
+        "xiakeDetailedNarrative": "崇祯三年（1630年）七月，叔祖父冒暑亲赴江阴催促徐霞客前往漳州叔父官署一叙。他于是月十七日启行，经杭州渡钱塘江、过衢州翻越仙霞岭与梨岭入闽，随后在浦城雇舟顺建溪、闽江急流而下。途中遇奇险石滩舟楫难过，他弃舟攀上岸边山脊俯瞰全滩，顿悟山嘴夹悬两滩之间造成的视觉隐蔽规律，次日安抵漳州署。",
+        "highlights": [
+          "二入闽南漳州司理署",
+          "山脊俯瞰险滩错觉",
+          "仙霞岭闽浙界勘"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1632_yandang2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.045,
+          28.375
+        ]
+      },
+      "properties": {
+        "id": "anh_1632_yandang2",
+        "sequence": 15,
+        "precision": "exact_poi",
+        "ancientName": "雁宕山雁湖絕頂",
+        "modernName": "浙江温州乐清市雁荡山雁湖岗",
+        "coordSource": "雁荡山百岗尖/雁湖片区坐标（WGS84）",
+        "year": 1632,
+        "ganzhiDate": "壬申年四月二十八—五月初八日",
+        "essayTitle": "《後遊雁宕山日記》",
+        "originalQuote": "余邀師窮頂，師許同上常雲，而雁湖反在其西，由石門寺為便。時已下午，以常雲期之後日，遂與其徒西逾東嶺，至西外谷，共四里，過石門寺廢址。",
+        "xiakeObservation": "因好友陈函辉质疑前游未登绝顶，遂二次、三次重返雁荡，登顶雁湖查明大龙湫、小龙湫真正水源，实证纠谬。",
+        "modernGeoScience": "雁荡山古火山口顶部高山湿地“雁湖”与径流补给系统，完美展现“据实考订、不盲从旧志”的科学精神。",
+        "modernComparison": {
+          "scenicOrTransport": "今雁荡山雁湖景区，可徒步登临百岗尖与雁湖岗。",
+          "imageLicense": "实景照片来源：Wikimedia Commons (CC BY-SA 3.0)（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1632_yandang2.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1632_yandang2.jpg",
+              "caption": "核心实景写真",
+              "license": "Wikimedia Commons (CC BY-SA 3.0)"
+            },
+            {
+              "url": "/assets/photos/anh_1632_yandang2_2.jpg",
+              "caption": "Lingyan",
+              "license": "CC BY-SA 3.0 · Micromesistius"
+            },
+            {
+              "url": "/assets/photos/anh_1632_yandang2_3.jpg",
+              "caption": "Lingfeng",
+              "license": "CC BY-SA 3.0 · Micromesistius"
+            },
+            {
+              "url": "/assets/photos/anh_1632_yandang2_4.jpg",
+              "caption": "Yandang Mountain",
+              "license": "Public domain · Qian Weicheng"
+            }
+          ]
+        },
+        "phase": "phase2_north_south",
+        "categories": [
+          "famous_mountain",
+          "river_source"
+        ],
+        "elevationMeters": 980,
+        "companion": "local_guide",
+        "eventBadge": "revisit",
+        "audioAmbience": "mountain_wind",
+        "modernTranslation": "我邀请僧师一起穷究山顶，大师答应一同登上常云峰，而雁湖反而在西面，走石门寺方向更便捷。",
+        "cameraPreset": {
+          "zoom": 11.8,
+          "pitch": 58,
+          "bearing": 20
+        },
+        "scenicOverview": "雁湖岗位于雁荡山西部百岗尖附近（海拔近千米），是古破火山口顶部的一片高山洼地与湿地沼泽，常年汇聚山岚雨水，向外分泄成为大龙湫、小龙湫与凌云溪的重要水源补给区，风景旷奥兼备。",
+        "xiakeDetailedNarrative": "好友陈函辉读《游雁荡山日记》后，质疑徐霞客初游“并未穷其绝顶”。好胜且求真的霞客“听而色动”，遂于崇祯五年（1632年）三、四月间连续二度、三度重返雁荡！他破开荆棘登上常云峰与雁湖绝顶，逐条追踪水流分叉与伏流方向，终于用实测查清大龙湫瀑布的真正水源，打破了地方志书沿袭数百年的陈旧错讹。",
+        "highlights": [
+          "受友人质疑三返雁荡",
+          "登顶雁湖查明瀑源",
+          "实证纠谬科学精神"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1633_wutaishan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.5647,
+          39.0792
+        ]
+      },
+      "properties": {
+        "id": "anh_1633_wutaishan",
+        "sequence": 16,
+        "precision": "exact_poi",
+        "ancientName": "五臺山北臺（葉斗峰）",
+        "modernName": "山西忻州五台县五台山北台顶",
+        "coordSource": "五台山北台叶斗峰（WGS84）",
+        "year": 1633,
+        "ganzhiDate": "癸酉年七月二十八—八月初八日",
+        "essayTitle": "《遊五台山日記》",
+        "originalQuote": "回顧右崖，石壁數十仞，中坳如削瓜直下。上亦有坳，乃瀑布所從溢者，今天旱無瀑，瀑痕猶在削坳間。離澗二三尺，泉從坳間細孔泛濫出，下遂成流。再上，逾鞍子嶺。",
+        "xiakeObservation": "出京经阜平龙泉关登五台（此前1629/1633间曾游燕山盘山），辨析“旱瀑痕”地形与两溪水系分流之谜。",
+        "modernGeoScience": "华北最高峰北台叶斗峰（3061米），冰缘冻融地貌与太古宇五台群变质岩高原面（“台顶”夷平面）。",
+        "modernComparison": {
+          "scenicOrTransport": "世界文化遗产五台山，五台山机场及忻阜高速可达。",
+          "imageLicense": "实景照片来源：Wikipedia / Wikimedia Commons (CC BY-SA)（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1633_wutaishan.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1633_wutaishan.jpg",
+              "caption": "核心实景写真",
+              "license": "Wikipedia / Wikimedia Commons (CC BY-SA)"
+            },
+            {
+              "url": "/assets/photos/anh_1633_wutaishan_2.jpg",
+              "caption": "Mount Wutai",
+              "license": "CC BY-SA 3.0 · Zcm11"
+            },
+            {
+              "url": "/assets/photos/anh_1633_wutaishan_3.jpg",
+              "caption": "Mount Wutai 2",
+              "license": "CC BY-SA 3.0 · Zcm11"
+            },
+            {
+              "url": "/assets/photos/anh_1633_wutaishan_4.jpg",
+              "caption": "Mount Wutai",
+              "license": "CC BY-SA 3.0 · Zcm11"
+            }
+          ]
+        },
+        "phase": "phase2_north_south",
+        "categories": [
+          "famous_mountain"
+        ],
+        "elevationMeters": 3061,
+        "companion": "alone",
+        "eventBadge": "none",
+        "audioAmbience": "mountain_wind",
+        "modernTranslation": "回头看右侧崖壁高数十丈，中间凹陷像削过的瓜一样直下，上面也有凹槽，正是瀑布飞泻之处；虽然天旱无瀑，瀑布冲刷的痕迹仍在。",
+        "cameraPreset": {
+          "zoom": 11.2,
+          "pitch": 55,
+          "bearing": 0
+        },
+        "scenicOverview": "五台山雄踞山西忻州五台县，由东、西、南、北、中五座平坦宽阔的“台顶”夷平面组成，最高峰北台叶斗峰海拔3061米，为华北最高峰。地质上保留完整的太古宙五台群变质岩系与冰缘冻融地貌，同时为中国四大佛教圣地之首。",
+        "xiakeDetailedNarrative": "崇祯六年（1633年）七月二十八日（此前1629/1633间曾游京郊盘山），徐霞客出北京经保定阜平、龙泉关西入五台。沿途他观察旱季悬崖上留存的“瀑痕”，精准推演雨季飞瀑与西溪、龙泉大溪两条水源的分合，纠正了自己初抵阜平时的误判；八月初在北台顶遇大风奇寒，随后连登五台诸峰礼佛并北下赴恒山。",
+        "highlights": [
+          "华北屋脊3061米",
+          "太古界夷平面台顶",
+          "龙泉关旱瀑痕观察"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1633_hengshan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.7356,
+          39.6739
+        ]
+      },
+      "properties": {
+        "id": "anh_1633_hengshan",
+        "sequence": 17,
+        "precision": "exact_poi",
+        "ancientName": "北嶽恒山（懸空寺、飛石窟）",
+        "modernName": "山西大同浑源县恒山风景区",
+        "coordSource": "恒山主峰天峰岭/悬空寺坐标（WGS84）",
+        "year": 1633,
+        "ganzhiDate": "癸酉年八月初九—十一日",
+        "essayTitle": "《遊恒山日記》",
+        "originalQuote": "兩崖壁立，一澗中流，透罅而入，逼仄如無所向，曲折上下，俱成窈窕，伊闕雙峰，武彝九曲，俱不足以擬之也。時清流未泛，行即溯澗。不知何年兩崖俱鑿石坎，大四五尺，深及丈，上下排列，想水溢時插木為閣道者，今廢已久，僅存二木懸架高處，猶棟樑之巨擘也。",
+        "xiakeObservation": "自繁峙越箭筸岭抵恒山，惊叹“两崖壁立”的金龙峡险道与悬空寺绝壁奇观。",
+        "modernGeoScience": "桑干河断陷盆地南缘强烈抬升的石灰岩断块山（天峰岭2016米），金龙峡为构造断裂深切嶂谷。",
+        "modernComparison": {
+          "scenicOrTransport": "国家风景名胜区恒山及悬空寺，大浑高速浑源出口直达。",
+          "imageLicense": "实景照片来源：Wikipedia / Wikimedia Commons (CC BY-SA)（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1633_hengshan.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1633_hengshan.jpg",
+              "caption": "核心实景写真",
+              "license": "Wikipedia / Wikimedia Commons (CC BY-SA)"
+            },
+            {
+              "url": "/assets/photos/anh_1633_hengshan_2.jpg",
+              "caption": "Hunyuan Xuankong Si 2013.08.30 09-07-13",
+              "license": "CC BY-SA 3.0 · Zhangzhugang"
+            },
+            {
+              "url": "/assets/photos/anh_1633_hengshan_3.jpg",
+              "caption": "Hunyuan Xuankong Si 2013.08.30 09-11-44",
+              "license": "CC BY-SA 3.0 · Zhangzhugang"
+            },
+            {
+              "url": "/assets/photos/anh_1633_hengshan_4.jpg",
+              "caption": "Hunyuan Xuankong Si 2013.08.30 09-21-04",
+              "license": "CC BY-SA 3.0 · Zhangzhugang"
+            }
+          ]
+        },
+        "phase": "phase2_north_south",
+        "categories": [
+          "famous_mountain"
+        ],
+        "elevationMeters": 2016,
+        "companion": "alone",
+        "eventBadge": "none",
+        "audioAmbience": "temple_bell",
+        "modernTranslation": "两面崖壁耸立，一条山涧从中流过，穿过岩隙进去，狭窄得仿佛无路可走，曲折上下幽深奇绝，伊阙、武夷九曲都比不上它。",
+        "cameraPreset": {
+          "zoom": 11.6,
+          "pitch": 60,
+          "bearing": 160
+        },
+        "scenicOverview": "恒山位于山西大同浑源县城南，主峰天峰岭海拔2016米，属桑干河断陷盆地南缘的石灰岩断块山。山北翠屏峰与天峰岭夹峙成一线深切嶂谷“金龙峡”，北魏始建的悬空寺借木榫楔入半崖峭壁之上，惊险绝伦，自古亦是雁门关—紫荆关边防要冲。",
+        "xiakeDetailedNarrative": "八月初九，徐霞客自五台山北下过沙河堡，穿行两崖壁立如门的金龙峡，仰叹其奇险非伊阙、武夷九曲所能比拟。他穿过建于峭壁之上的悬空寺危崖，从峭壁石隙（飞石窟）直攀恒山顶峰，既欣赏合抱参天的北岳苍松，也细致记录了通往大同倒马关、紫荆关的边防军道与沙河水系，完成了“五岳”游历的第四岳。",
+        "highlights": [
+          "北岳绝壁悬空寺",
+          "金龙峡构造嶂谷",
+          "朔北边塞军事咽喉"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1636_jiangyin",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.3231,
+          31.7106
+        ]
+      },
+      "properties": {
+        "id": "anh_1636_jiangyin",
+        "sequence": 18,
+        "precision": "exact_poi",
+        "ancientName": "江陰晴山堂（長江尾閭）",
+        "modernName": "江苏无锡江阴市徐霞客镇故居",
+        "coordSource": "江阴徐霞客故居晴山堂（WGS84）",
+        "year": 1636,
+        "ganzhiDate": "丙子年九月十九日（启程万里遐征）",
+        "essayTitle": "《浙遊日記》《溯江紀源》",
+        "originalQuote": "余邑正當大江入海之沖，邑以江名，亦以江之勢至此而大且盡也。生長其地者，望洋擊楫，知其大，不知其遠；溯流窮源，知其遠者，亦以為發源岷山而已。",
+        "xiakeObservation": "50岁启程开启四年西南万里遐征；并在《溯江纪源》指出江阴正当长江尾闾“南龙尽处”。",
+        "modernGeoScience": "长江下游三角洲河口顶点过渡平原（海拔约4米），太湖水网与长江潮汐作用显著。",
+        "modernComparison": {
+          "scenicOrTransport": "全国重点文物保护单位徐霞客故居及晴山堂石刻，沪宁沿江高铁江阴站可达。",
+          "imageLicense": "实景照片来源：Wikipedia / Wikimedia Commons (CC BY-SA)（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1636_jiangyin.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1636_jiangyin.jpg",
+              "caption": "核心实景写真",
+              "license": "Wikipedia / Wikimedia Commons (CC BY-SA)"
+            },
+            {
+              "url": "/assets/photos/anh_1636_jiangyin_2.jpg",
+              "caption": "City of jiangyin in 1840",
+              "license": "Public domain · 张延恩"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "human_story",
+          "river_source"
+        ],
+        "elevationMeters": 4,
+        "companion": "both",
+        "eventBadge": "none",
+        "audioAmbience": "river_rush",
+        "modernTranslation": "我的家乡江阴正处在长江入海的冲要位置，城邑以“江”命名，正因为长江的水势到这里达到最宏大也走向终点。",
+        "cameraPreset": {
+          "zoom": 10.5,
+          "pitch": 40,
+          "bearing": 0
+        },
+        "scenicOverview": "江阴位于江苏无锡北部、长江下游南岸，自古扼守长江入海咽喉（“江海锁钥”）。徐霞客故居晴山堂位于江阴马镇（今徐霞客镇），保留明代徐氏宗族庭院与晴山堂石刻真迹，为全国重点文物保护单位。",
+        "xiakeDetailedNarrative": "崇祯九年（1636年）九月十九日，50岁的徐霞客自江阴晴山堂启程，携静闻禅师与家仆顾氏放舟西去，展开四年波澜壮阔的“万里遐征”。他在《溯江纪源》中豪迈指出：家乡江阴不仅是长江百川归海之终点，更是昆仑“南龙”山脉绵延半壁江山的尽头。四年后足疾瘫痪归来，他于1641年春在江阴逝世，手稿经抢救传世不朽。",
+        "highlights": [
+          "50岁万里遐征总起点",
+          "南龙大江尾闾考",
+          "归骨晴山堂传世"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1636_lanxi",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.4667,
+          29.2142
+        ]
+      },
+      "properties": {
+        "id": "anh_1636_lanxi",
+        "sequence": 19,
+        "precision": "county_center",
+        "ancientName": "蘭溪（浙遊水路）",
+        "modernName": "浙江金华兰溪市",
+        "coordSource": "兰溪市中心参考坐标（WGS84）",
+        "year": 1636,
+        "ganzhiDate": "丙子年九月下旬—十月初",
+        "essayTitle": "《浙遊日記》",
+        "originalQuote": "余久擬西遊，遷延二載，老病將至，必難再遲。欲候黃石齋先生一晤，而石翁杳無音至；欲與仲昭兄把袂而別，而仲兄又不南來。咋晚趨晤仲昭兄於土瀆莊。",
+        "xiakeObservation": "丙子九月十九日自江阴携僧人静闻乘醉放舟，途经松江访陈继儒，经钱塘江、富春江至兰溪、常山入赣。",
+        "modernGeoScience": "钱塘江中上游兰江—金衢盆地水运通道（海拔约30米），白垩纪红层盆地低丘地貌。",
+        "modernComparison": {
+          "scenicOrTransport": "今兰溪古城与兰江航道，金建高铁与杭金衢高速贯通。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/兰溪市（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1636_lanxi.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1636_lanxi.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/兰溪市"
+            },
+            {
+              "url": "/assets/photos/anh_1636_lanxi_2.jpg",
+              "caption": "20150830 Lanxi 205",
+              "license": "CC BY-SA 4.0 · PromoteMyCity"
+            },
+            {
+              "url": "/assets/photos/anh_1636_lanxi_3.jpg",
+              "caption": "201707 Juren Road",
+              "license": "CC BY-SA 4.0 · MNXANL"
+            },
+            {
+              "url": "/assets/photos/anh_1636_lanxi_4.jpg",
+              "caption": "201707 Lanxi Shimao Hotel",
+              "license": "CC BY-SA 4.0 · MNXANL"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "human_story"
+        ],
+        "elevationMeters": 30,
+        "companion": "both",
+        "eventBadge": "none",
+        "audioAmbience": "river_rush",
+        "modernTranslation": "我早就有意作万里西游，耽搁了两年，年老体病将至，必定不能再迟延……今晚正是动身之日，喝到半夜乘着酒兴放舟出发，同行的是静闻禅师。",
+        "cameraPreset": {
+          "zoom": 10.0,
+          "pitch": 42,
+          "bearing": -20
+        },
+        "scenicOverview": "兰溪地处浙江金衢盆地东北缘，衢江、金华江在此汇合为兰江，顺富春江直通钱塘江。明清时期兰溪水运极盛，帆樯云集，为江南士大夫与商旅经水路翻越常山草坪驿进入江西玉山、赣江流域的黄金水道节点。",
+        "xiakeDetailedNarrative": "1636年九月十九夜，徐霞客与叔叔饮酒至子夜，乘醉放舟离江阴；经无锡、苏州虎丘、松江佘山顽仙庐，拜别老友明代文宗陈继儒，并携陈氏所赠致云南鸡足山书信与红香米抄《大士经》。随后经嘉善、乌镇、杭州北新关溯钱塘江、富春江至兰溪，十月初沿常山草坪驿翻越浙赣分水岭进入江西。",
+        "highlights": [
+          "携静闻乘醉放舟",
+          "访松江陈继儒",
+          "浙西水网入赣通道"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1636_guifeng",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.42,
+          28.32
+        ]
+      },
+      "properties": {
+        "id": "anh_1636_guifeng",
+        "sequence": 20,
+        "precision": "exact_poi",
+        "ancientName": "弋陽龜峰",
+        "modernName": "江西上饶弋阳县龟峰景区",
+        "coordSource": "龟峰景区中心（WGS84）",
+        "year": 1636,
+        "ganzhiDate": "丙子年十月—十二月",
+        "essayTitle": "《江右遊日記》",
+        "originalQuote": "比至，遙望一峰中剖如門。已而，門之南忽岐出片石如圭，即天柱峰也。及抵其處，路忽南去。轉而東入，先過一堰，堰南匯水一池，即放生池也。",
+        "xiakeObservation": "冒雨探访弋阳龟峰、麻姑山、武功山等，感叹“江右岩壑之奇，龟峰为最”。",
+        "modernGeoScience": "世界自然遗产“中国丹霞”组成部分（骆驼峰海拔486米），晚白垩世红层水平节理发育形成龟形峰丛。",
+        "modernComparison": {
+          "scenicOrTransport": "世界自然遗产、国家5A级景区龟峰，沪昆高铁弋阳站直达。",
+          "imageLicense": "实景照片来源：en.wikipedia.org/wiki/Shangrao（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1636_guifeng.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1636_guifeng.jpg",
+              "caption": "核心实景写真",
+              "license": "en.wikipedia.org/wiki/Shangrao"
+            },
+            {
+              "url": "/assets/photos/anh_1636_guifeng_2.jpg",
+              "caption": "Yiyang Nanyan Shiku 2017.11.26 13-21-32",
+              "license": "CC BY-SA 4.0 · Zhangzhugang"
+            },
+            {
+              "url": "/assets/photos/anh_1636_guifeng_3.jpg",
+              "caption": "Yiyang Guifeng 2015.07.18 12-35-12",
+              "license": "CC BY-SA 4.0 · Zhangzhugang"
+            },
+            {
+              "url": "/assets/photos/anh_1636_guifeng_4.jpg",
+              "caption": "Yiyang Dieshan Shuyuan 2017.11.26 12-21-34",
+              "license": "CC BY-SA 4.0 · Zhangzhugang"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "famous_mountain"
+        ],
+        "elevationMeters": 486,
+        "companion": "both",
+        "eventBadge": "none",
+        "audioAmbience": "mountain_wind",
+        "modernTranslation": "走到近处，遥望一座山峰从中间劈开如同一道石门，门南突然分出一片如玉圭般的石峰，正是天柱峰。",
+        "cameraPreset": {
+          "zoom": 11.4,
+          "pitch": 52,
+          "bearing": 15
+        },
+        "scenicOverview": "龟峰位于江西上饶弋阳县南，现为世界自然遗产“中国丹霞”核心组成部分（骆驼峰海拔486米）。由晚白垩世红色砾岩与砂岩沿垂直裂隙和水平层面风化剥蚀形成，三十六峰奇石嶙峋、象形逼真，素有“江上龟峰天下稀”之称。",
+        "xiakeDetailedNarrative": "崇祯九年（1636年）十月后，徐霞客入赣展开近三个月的《江右游日记》考察：他探访龙虎山、弋阳龟峰、南城麻姑山、萍乡武功山与上犹石门。在龟峰，他冒着冬雨连日穿行于凿壁栈道、天柱峰与一线天之间，在比较江南诸山后直抒胸臆：“江右岩壑之奇，龟峰为最”，并细致刻画放生池崖足受水浸蚀的岩层形态。",
+        "highlights": [
+          "“江右岩壑龟峰最”",
+          "32座丹霞石龟群",
+          "江南丹霞实证"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1637_hengshan_s",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.6847,
+          27.3017
+        ]
+      },
+      "properties": {
+        "id": "anh_1637_hengshan_s",
+        "sequence": 21,
+        "precision": "exact_poi",
+        "ancientName": "南嶽衡山（祝融峰）",
+        "modernName": "湖南衡阳南岳区衡山祝融峰",
+        "coordSource": "南岳祝融峰测绘参考坐标（WGS84）",
+        "year": 1637,
+        "ganzhiDate": "丁丑年正月二十二—二十九日",
+        "essayTitle": "《楚遊日記》",
+        "originalQuote": "山隴始開，始見祝融北峙，然夾路之松，至師姑橋而盡矣。橋下之水東南去。又五里入山，復得松。又五里，路北有「子抱母松」。又二里，越佛子坳，又二里，上俯頭嶺，又一里則岳市矣。",
+        "xiakeObservation": "冰雪中攀登南岳祝融峰，圆“五岳归来”最后一座名山宿愿，并考察湘江支流汇流格局。",
+        "modernGeoScience": "燕山期花岗岩穹隆断块山（祝融峰1300.2米），冬季因湘中盆地水汽抬升形成绝美雾凇。",
+        "modernComparison": {
+          "scenicOrTransport": "国家5A级景区南岳衡山，京广高铁衡山西站15分钟直达。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/衡山（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1637_hengshan_s.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1637_hengshan_s.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/衡山"
+            },
+            {
+              "url": "/assets/photos/anh_1637_hengshan_s_2.jpg",
+              "caption": "HengshanMountains",
+              "license": "CC BY-SA 3.0 · User:TheNeon"
+            },
+            {
+              "url": "/assets/photos/anh_1637_hengshan_s_3.jpg",
+              "caption": "Nanyuedamiaozhudian",
+              "license": "Copyrighted free use"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "famous_mountain"
+        ],
+        "elevationMeters": 1300,
+        "companion": "both",
+        "eventBadge": "none",
+        "audioAmbience": "mountain_wind",
+        "modernTranslation": "山谷开阔处，才看见祝融峰矗立在北面……我趁着下午尚早赶忙登顶，只怕明天阴晴不定。",
+        "cameraPreset": {
+          "zoom": 11.5,
+          "pitch": 56,
+          "bearing": 10
+        },
+        "scenicOverview": "南岳衡山屹立于湖南衡阳市南岳区，由燕山期花岗岩穹隆构造抬升而成，祝融峰海拔1300.2米，七十二峰绵延湘江中游西岸。自古为“五岳独秀”宗教与书院文化名山，冬季常有绝美雾凇冰挂奇景。",
+        "xiakeDetailedNarrative": "崇祯十年（1637年）正月，徐霞客从江西攸县入湘，在茶陵冒险雇乡民持械防虎夜探云嵝山，随后赶赴衡山会合坐船前行的静闻禅师。正月二十余日，他踏着积雪寒冰自南岳庙攀登祝融峰、上封寺与方广寺，至此圆满完成了自少立志的“朝拜五岳”宏愿，并连日考察湘江与蒸水、耒水在衡州的交汇水文。",
+        "highlights": [
+          "冰雪攀南岳祝融峰",
+          "圆满五岳平生夙愿",
+          "湘江融汇水系勘"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1637_xiangjiang_rob",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.4,
+          26.62
+        ]
+      },
+      "properties": {
+        "id": "anh_1637_xiangjiang_rob",
+        "sequence": 22,
+        "precision": "approximate_area",
+        "ancientName": "湘江新塘站（遇盜）",
+        "modernName": "湖南衡阳祁东—常宁交界湘江段（约略区间）",
+        "coordSource": "新塘站为明代湘江水驿，按衡阳至祁阳江段考订标注为近似区段（红线三）",
+        "year": 1637,
+        "ganzhiDate": "丁丑年二月初二日夜",
+        "essayTitle": "《楚遊日記》",
+        "originalQuote": "幸亂刃交戟之下，赤身其間，獨一創不及，此實天幸。惟靜聞、顧奴不知其處，然亦以為一滾入水，得免虎口，資囊可無計矣。但張侯宗璉所著《南程續記》一帙，乃其手筆，其家珍藏二百餘年，而一入余手，遂罹此厄，能不撫膺！其時舟人父子亦俱被戳，哀號於鄰舟。",
+        "xiakeObservation": "夜泊湘江遇江盗火劫，徐霞客跃水得免，行李与前人手稿《南程续记》被焚，顾仆被四创，静闻誓死护血经受创。",
+        "modernGeoScience": "湘江中游丘陵河谷段（海拔约75米），明代水路虽为干道但滩险村稀，易生寇盗。",
+        "modernComparison": {
+          "scenicOrTransport": "湘江今已渠化通航，沿江高速公路与衡柳铁路贯通，彻底告别古代行旅险阻。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/湘江（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1637_xiangjiang_rob.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1637_xiangjiang_rob.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/湘江"
+            },
+            {
+              "url": "/assets/photos/anh_1637_xiangjiang_rob_2.jpg",
+              "caption": "湘江 放大",
+              "license": "CC BY-SA 4.0 · 維基小霸王"
+            },
+            {
+              "url": "/assets/photos/anh_1637_xiangjiang_rob_3.jpg",
+              "caption": "Xiang River in Changsha",
+              "license": "Public domain · Zhangmoon618"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "human_story"
+        ],
+        "elevationMeters": 75,
+        "companion": "both",
+        "eventBadge": "robbery",
+        "audioAmbience": "river_rush",
+        "modernTranslation": "万幸在乱刀交刺之下赤身跃入水中，竟未中一刀……只是珍藏二百多年的《南程续记》遇火焚毁，顾仆身中四刀，静闻、顾仆生死未卜。",
+        "cameraPreset": {
+          "zoom": 10.4,
+          "pitch": 40,
+          "bearing": -25
+        },
+        "scenicOverview": "湘江为长江中游重要南源，流经衡阳祁东至永州祁阳一带穿行丘陵谷地，明代称新塘水驿段（今衡阳南至祁阳间河段，按考订区段作近似标注）。明末清初地方治安弛废，江面僻静泊舟处常有水盗出没；今日湘江已全线渠化通航、岸线繁华。",
+        "xiakeDetailedNarrative": "1637年丁丑二月初二夜，徐霞客、静闻与顾仆乘船泊于湘江新塘站对岸。夜半忽起岸上啼哭诱兵，数十名江盗持刀冲上船抢劫并纵火焚舟！乱刃交下之间，徐霞客赤身跃入冰冷江水死里逃生，唯痛惜行囊与友人先祖手稿《南程续记》尽化灰烬；忠仆顾奴身中四刀，僧人静闻更舍身护住刺血抄写的《法华经》而身受重伤，二人险象环生终得聚首。",
+        "highlights": [
+          "湘江新塘夜盗火劫",
+          "静闻舍身护血经",
+          "《南程续记》焚毁"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1637_guilin_qixing",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.311,
+          25.274
+        ]
+      },
+      "properties": {
+        "id": "anh_1637_guilin_qixing",
+        "sequence": 23,
+        "precision": "exact_poi",
+        "ancientName": "桂林七星岩",
+        "modernName": "广西桂林市七星公园七星岩",
+        "coordSource": "桂林七星岩景区核心坐标（WGS84）",
+        "year": 1637,
+        "ganzhiDate": "丁丑年五月",
+        "essayTitle": "《粵西遊日記一》",
+        "originalQuote": "山峙花橋東北，其嵯峨之勢，反不若東南夾道之峰，而七星岩即峙焉，其去浮橋共里餘耳。岩西向，其下有壽佛寺，即從寺左登山。先有亭翼然迎客，名曰摘星，則曹能始所構而書之。",
+        "xiakeObservation": "持火把深入七星岩及桂林百余溶洞，系统测量洞道走向、石钟乳/石笋与地下伏流关系，为世界岩溶科学先驱。",
+        "modernGeoScience": "泥盆系纯质灰岩发育的典型多层水平溶洞（古地下河道随地壳抬升形成，海拔约160米），比欧洲同类研究早近两百年。",
+        "modernComparison": {
+          "scenicOrTransport": "桂林国家地质公园核心溶洞七星岩，市区公交/高铁桂林站直达。",
+          "imageLicense": "实景照片来源：en.wikipedia.org/wiki/Seven Star Cave（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1637_guilin_qixing.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1637_guilin_qixing.jpg",
+              "caption": "核心实景写真",
+              "license": "en.wikipedia.org/wiki/Seven Star Cave"
+            },
+            {
+              "url": "/assets/photos/anh_1637_guilin_qixing_2.jpg",
+              "caption": "LijiangRiver8",
+              "license": "CC BY-SA 3.0"
+            },
+            {
+              "url": "/assets/photos/anh_1637_guilin_qixing_3.jpg",
+              "caption": "Qixing Park,Guiling",
+              "license": "CC BY-SA 3.0 · 螺钉"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "karst"
+        ],
+        "elevationMeters": 165,
+        "companion": "both",
+        "eventBadge": "none",
+        "audioAmbience": "cave_drip",
+        "modernTranslation": "七星岩位于花桥东北山腹……寺僧推开后门引我进入洞中，洞内石乳悬垂、岩厅开阔，与此前所见全然不同。",
+        "cameraPreset": {
+          "zoom": 12.2,
+          "pitch": 55,
+          "bearing": 30
+        },
+        "scenicOverview": "桂林七星岩位于桂林市区七星公园普陀山腹，属泥盆系纯质石灰岩发育的古老多层水平溶洞，现为国家地质公园核心景区。洞长逾千米，昔日古地下河道随地壳抬升后转为干洞，内部发育壮观的石钟乳、石笋、石幔与石柱景观。",
+        "xiakeDetailedNarrative": "五月进入广西桂林后，徐霞客彻底开启了地理学史上最辉煌的实地洞穴科学考察：他在一个多月内持火把钻遍七星岩、穿山岩、芦笛岩等桂林百余处溶洞，详细测量洞室高度、通道分叉、钟乳石笋滴水结晶形态以及伏流暗河走向，敏锐指出岩石溶解与流水潜蚀成因，比欧洲同类岩溶地貌专论足足早了近两百年！",
+        "highlights": [
+          "世界岩溶研究先驱",
+          "桂林百余溶洞实测",
+          "比欧洲早近两百年"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1637_yangshuo_li",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.496,
+          24.778
+        ]
+      },
+      "properties": {
+        "id": "anh_1637_yangshuo_li",
+        "sequence": 24,
+        "precision": "exact_poi",
+        "ancientName": "灕江峰林（陽朔）",
+        "modernName": "广西桂林阳朔县漓江峰林区",
+        "coordSource": "阳朔漓江核心峰林区（WGS84）",
+        "year": 1637,
+        "ganzhiDate": "丁丑年五月—六月",
+        "essayTitle": "《粵西遊日記一》",
+        "originalQuote": "於是舟行石峰中，或曲而左，或曲而右，旋背一崖，復瀠一嶂，既環乎此，轉鶩乎彼，雖不成連雲之峽，而如梭之度緯，如蝶之穿叢，應接不暇，無過乎此。",
+        "xiakeObservation": "概括“碧莲玉笋世界”的喀斯特峰林（孤峰平地拔起）与峰丛（连座谷地）地貌规律。",
+        "modernGeoScience": "湿热气候条件下巨厚层碳酸盐岩长期溶蚀形成的典型塔状峰林平原（Tower Karst，水面海拔约115米）。",
+        "modernComparison": {
+          "scenicOrTransport": "世界自然遗产“中国南方喀斯特（桂林）”核心区，贵广高铁阳朔站即达。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/漓江（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1637_yangshuo_li.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1637_yangshuo_li.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/漓江"
+            },
+            {
+              "url": "/assets/photos/anh_1637_yangshuo_li_2.jpg",
+              "caption": "Li-Flussfahrt-158-Flotte-2012-gje",
+              "license": "CC BY-SA 4.0 · Gerd Eichmann"
+            },
+            {
+              "url": "/assets/photos/anh_1637_yangshuo_li_3.jpg",
+              "caption": "Li-Flussfahrt-268-Bordkueche-2012-gje",
+              "license": "CC BY-SA 4.0 · Gerd Eichmann"
+            },
+            {
+              "url": "/assets/photos/anh_1637_yangshuo_li_4.jpg",
+              "caption": "Li-Flussfahrt-246-Huegel-2012-gje",
+              "license": "CC BY-SA 4.0 · Gerd Eichmann"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "karst",
+          "river_source"
+        ],
+        "elevationMeters": 115,
+        "companion": "both",
+        "eventBadge": "none",
+        "audioAmbience": "river_rush",
+        "modernTranslation": "于是乘舟穿行在无数石峰之间，一会儿向左曲折，一会儿向右绕转，刚刚绕过一面峭壁，又迎面环抱另一座奇峰。",
+        "cameraPreset": {
+          "zoom": 11.4,
+          "pitch": 58,
+          "bearing": -15
+        },
+        "scenicOverview": "漓江桂林至阳朔段穿行于世界规模最大、发育最典型的湿热型塔状喀斯特峰林平原与峰丛谷地，现为世界自然遗产“中国南方喀斯特”重要组成部分，水面海拔约115米，千峰环野立、一水抱城流。",
+        "xiakeDetailedNarrative": "崇祯十年夏，徐霞客沿漓江水路与陆路反复穿行桂林、阳朔、融水之间，遍览“粤西山峰之奇”。他在日记中首次用清晰的类型学语言区分“石山（纯石灰岩峭立峰林）”与“土山”，总结石灰岩尖峰平地拔起、山脚互不相连、洞穴穿腹而过的成因规律，用科学的眼睛解读了这片如梦似幻的“碧莲玉笋世界”。",
+        "highlights": [
+          "世界喀斯特峰林标本",
+          "总结峰林峰丛地貌律",
+          "舟行碧莲玉笋画廊"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1637_nanning_jingwen",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.32,
+          22.8167
+        ]
+      },
+      "properties": {
+        "id": "anh_1637_nanning_jingwen",
+        "sequence": 25,
+        "precision": "exact_poi",
+        "ancientName": "南寧崇善寺（靜聞永訣）",
+        "modernName": "广西南宁市兴宁区崇善寺旧址（今南宁一中附近）",
+        "coordSource": "明代南宁崇善寺历史片区坐标（WGS84）",
+        "year": 1637,
+        "ganzhiDate": "丁丑年九月二十三日永诀（十月病逝）",
+        "essayTitle": "《粵西遊日記三》《粵西遊日記四》",
+        "originalQuote": "入崇善寺，已日薄崦嵫。入別靜聞，與之永訣。亟出，仍西越白衣庵橋，共五里過窯頭，入舟已暮，不辨色矣。二十四日雞三鳴即放舟。",
+        "xiakeObservation": "静闻在湘江遇盗护经后染疾，于崇善寺病危；霞客泪别后不久静闻病逝，留遗愿将骨灰与血经送往鸡足山。霞客接其遗骨西行。",
+        "modernGeoScience": "邕江（左江、右江汇合段）河谷冲积盆地（海拔约75米），湿热瘴气地带对古代长途旅人构成极大生存考验。",
+        "modernComparison": {
+          "scenicOrTransport": "今南宁市中心区域，郁江两岸已建成现代滨江公园与轨道交通网。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/南宁市（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1637_nanning_jingwen.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1637_nanning_jingwen.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/南宁市"
+            },
+            {
+              "url": "/assets/photos/anh_1637_nanning_jingwen_3.jpg",
+              "caption": "Anthropology Museum of Guangxi",
+              "license": "CC BY-SA 4.0 · EditQ"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "human_story"
+        ],
+        "elevationMeters": 75,
+        "companion": "gupu",
+        "eventBadge": "burial",
+        "audioAmbience": "temple_bell",
+        "modernTranslation": "进入崇善寺时太阳已经西沉。进屋告别静闻，竟成永诀。",
+        "cameraPreset": {
+          "zoom": 11.2,
+          "pitch": 42,
+          "bearing": 0
+        },
+        "scenicOverview": "南宁明代设南宁府，城西左江、右江汇合成邕江（郁江）东流。城南古崇善寺遗址位于今南宁市兴宁区南宁一中周边，明代为当地重要佛教寺院；今日南宁已建设为郁江两岸绿道纵横的现代化中心城市。",
+        "xiakeDetailedNarrative": "静闻在湘江遇盗护经后又历粤西瘴气酷暑，至南宁崇善寺终于病入膏肓、难以再行。九月二十三日，徐霞客急事待发却挂念病榻上的挚友，只得携鞋茶入寺探望并含泪永诀。不久静闻病逝，临终嘱托务将自己骨灰与血经送达云南鸡足山。霞客毅然折返料理后事，背起静闻骨灰与经卷继续向黔滇绝域西进。",
+        "highlights": [
+          "崇善寺生死永诀",
+          "静闻托付遗骨血经",
+          "千里负骨西行起点"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1638_huangguoshu",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.6661,
+          25.9919
+        ]
+      },
+      "properties": {
+        "id": "anh_1638_huangguoshu",
+        "sequence": 26,
+        "precision": "exact_poi",
+        "ancientName": "白水河瀑布（黃果樹）",
+        "modernName": "贵州安顺镇宁县黄果树瀑布",
+        "coordSource": "黄果树大瀑布核心坐标（WGS84）",
+        "year": 1638,
+        "ganzhiDate": "戊寅年四月二十三日",
+        "essayTitle": "《黔遊日記一》",
+        "originalQuote": "所謂「珠簾鉤不捲，匹練掛遙峰」，俱不足以擬其壯也。蓋余所見瀑布，高峻數倍者有之，而從無此闊而大者，但從其上側身下瞰，不免神悚。而擔夫曰：「前有望水亭，可憩也。",
+        "xiakeObservation": "从打狗河峡谷入黔，在白水河畔惊叹瀑布宽幅之壮：“盖余所见瀑布，高峻数倍者有之，而从无此阔而大者”。",
+        "modernGeoScience": "三叠纪白云岩与灰岩区喀斯特侵蚀裂点瀑布（高77.8米、宽101米，底潭海拔约904米），典型岩溶地下河袭夺与瀑布后退成因。",
+        "modernComparison": {
+          "scenicOrTransport": "国家5A级景区黄果树瀑布，沪昆高铁安顺西站/关岭站接驳即达。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/黄果树瀑布（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1638_huangguoshu.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1638_huangguoshu.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/黄果树瀑布"
+            },
+            {
+              "url": "/assets/photos/anh_1638_huangguoshu_2.jpg",
+              "caption": "黄果树瀑布 2026-07-31 02",
+              "license": "CC BY-SA 4.0 · Kcx36"
+            },
+            {
+              "url": "/assets/photos/anh_1638_huangguoshu_3.jpg",
+              "caption": "黄果树景区全景 2026-07-31",
+              "license": "CC BY-SA 4.0 · Kcx36"
+            },
+            {
+              "url": "/assets/photos/anh_1638_huangguoshu_4.jpg",
+              "caption": "黄果树瀑布 2026-07-31 01",
+              "license": "CC BY-SA 4.0 · Kcx36"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "karst",
+          "river_source"
+        ],
+        "elevationMeters": 904,
+        "companion": "gupu",
+        "eventBadge": "none",
+        "audioAmbience": "river_rush",
+        "modernTranslation": "所谓“珠帘钩不卷，匹练挂遥峰”，都不足以形容它的雄壮！我平生见过的瀑布，比这更高的有过，但从没见过这样宽阔宏大的。",
+        "cameraPreset": {
+          "zoom": 12.2,
+          "pitch": 58,
+          "bearing": 25
+        },
+        "scenicOverview": "黄果树瀑布（古称白水河瀑布）位于贵州安顺镇宁布依族苗族自治县，属三叠纪白云岩与灰岩区喀斯特侵蚀瀑布，宽101米、落差77.8米（底潭海拔约904米），四周分布犀牛潭、水帘洞及密集喀斯特瀑布群，现为国家5A级景区。",
+        "xiakeDetailedNarrative": "崇祯十一年（1638年）三月廿七，徐霞客由广西南丹翻越险峻石隘入贵州，穿越打狗河峡谷与苗疆土司险地。四月廿三行至白水铺，忽闻震耳水声如雷，下临犀牛潭畔仰望白水河大瀑布水雾腾空、阔达十余丈，叹称平生所见瀑布虽有更高者，却从未见如此雄阔宏大！这段生动实录成为黄果树瀑布最早也最经典的科学地理文献。",
+        "highlights": [
+          "首记“中华第一瀑”",
+          "喀斯特裂点瀑布",
+          "打狗河峡谷入黔"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1638_qujing",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.7961,
+          25.4903
+        ]
+      },
+      "properties": {
+        "id": "anh_1638_qujing",
+        "sequence": 27,
+        "precision": "county_center",
+        "ancientName": "曲靖（交水、南盤江源考）",
+        "modernName": "云南曲靖市麒麟区",
+        "coordSource": "曲靖市中心坐标（WGS84）",
+        "year": 1638,
+        "ganzhiDate": "戊寅年五月 / 八月",
+        "essayTitle": "《盤江考》《滇遊日記一》",
+        "originalQuote": "交溪南出上橋，前為東界山南繞所扼，輒西南匯為海子，正當石堡南；其東北白石崖龍潭，與東南亦佐之水，合交溪下流於越州，乃西南破峽去。",
+        "xiakeObservation": "跨铁索桥查勘北盘江与南盘江水系分合，撰写《盘江考》，并实地观察曲靖石堡温泉沸泡与高原坝子积水。",
+        "modernGeoScience": "云贵高原珠江（西江）上游南盘江源头区（海拔约1881米），喀斯特断陷盆地与分水岭地带。",
+        "modernComparison": {
+          "scenicOrTransport": "今“珠江源第一市”曲靖，沪昆高铁曲靖北站连通昆明与贵阳。",
+          "imageLicense": "实景照片来源：en.wikipedia.org/wiki/Qujing（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1638_qujing.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1638_qujing.jpg",
+              "caption": "核心实景写真",
+              "license": "en.wikipedia.org/wiki/Qujing"
+            },
+            {
+              "url": "/assets/photos/anh_1638_qujing_3.jpg",
+              "caption": "Canola field in Luoping",
+              "license": "CC BY-SA 3.0 · Fanghong"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "river_source",
+          "karst"
+        ],
+        "elevationMeters": 1881,
+        "companion": "gupu",
+        "eventBadge": "none",
+        "audioAmbience": "river_rush",
+        "modernTranslation": "交溪向南流出上桥，被东山阻挡转向西南汇成海子，然后与北盘江各成干流，理清了盘江源委。",
+        "cameraPreset": {
+          "zoom": 10.6,
+          "pitch": 45,
+          "bearing": -15
+        },
+        "scenicOverview": "曲靖位于云南东部云贵高原分水岭地带（市区海拔约1881米），是珠江干流西江上游——南盘江的发源地，境内兼跨北盘江水系，高原喀斯特盆地（坝子）与地下泉眼星罗棋布，今为“珠江源第一市”及入滇交通东门户。",
+        "xiakeDetailedNarrative": "1638年五月及八月两度经过盘江与曲靖交水时，徐霞客冒雨渡过铁索悬桥，不辞劳苦查勘北盘江与南盘江水系的源流、交汇方向与土司辖区疆界，专门撰成地理名篇《盘江考》以正旧志谬误；同时在曲靖东南寻访石堡温泉，观察池底泉水沸泡滚珠与坝子海子的湖盆成因。",
+        "highlights": [
+          "珠江正源南盘江考",
+          "撰写《盘江考》专论",
+          "实勘石堡沸泉泡珠"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1638_kunming_xishan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.6231,
+          24.9531
+        ]
+      },
+      "properties": {
+        "id": "anh_1638_kunming_xishan",
+        "sequence": 28,
+        "precision": "exact_poi",
+        "ancientName": "昆明滇池、太華山",
+        "modernName": "云南昆明西山太华寺与滇池",
+        "coordSource": "昆明西山太华寺核心坐标（WGS84）",
+        "year": 1638,
+        "ganzhiDate": "戊寅年九月",
+        "essayTitle": "《遊太華山記》",
+        "originalQuote": "舟行深綠間，不復知為滇池巨流，是為草海，草間舟道甚狹，遙望西山繞臂東出，削崖排空，則羅漢寺也，又西十五里抵高嶢，乃捨舟登陸高嶢者，西山中遜處也。",
+        "xiakeObservation": "泛舟滇池草海登西山太华寺，俯瞰五百里滇池水波与螳螂川出水口格局。",
+        "modernGeoScience": "新生代断陷构造湖泊（湖面海拔约1886米，西山太华寺约2167米），西侧断层陡崖形成著名的“西山睡美人”绝壁。",
+        "modernComparison": {
+          "scenicOrTransport": "昆明西山国家级风景名胜区，地铁3号线西山公园站直达。",
+          "imageLicense": "实景照片来源：Wikimedia Commons (CC BY-SA 4.0)（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1638_kunming_xishan.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1638_kunming_xishan.jpg",
+              "caption": "核心实景写真",
+              "license": "Wikimedia Commons (CC BY-SA 4.0)"
+            },
+            {
+              "url": "/assets/photos/anh_1638_kunming_xishan_2.jpg",
+              "caption": "昆明-滇池",
+              "license": "CC BY-SA 3.0 · Troilus"
+            },
+            {
+              "url": "/assets/photos/anh_1638_kunming_xishan_3.jpg",
+              "caption": "Satellite picture of Dian Lake - ISS043-E-162686",
+              "license": "Public domain · Earth Science and Remote Sensing Uni"
+            },
+            {
+              "url": "/assets/photos/anh_1638_kunming_xishan_4.jpg",
+              "caption": "昆明滇池",
+              "license": "CC BY 2.5 · Emit Chan"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "famous_mountain",
+          "river_source"
+        ],
+        "elevationMeters": 2167,
+        "companion": "gupu",
+        "eventBadge": "none",
+        "audioAmbience": "temple_bell",
+        "modernTranslation": "小舟穿行在深绿的苇草间，几乎察觉不到这是浩瀚的滇池巨流，这里叫做草海；向西望去西山峭壁排空。",
+        "cameraPreset": {
+          "zoom": 11.4,
+          "pitch": 55,
+          "bearing": 110
+        },
+        "scenicOverview": "昆明西山（古称太华山、碧鸡山）矗立于云南昆明滇池西岸断层带上，主峰罗汉峰海拔2511米，太华寺居于山腰（约2167米）俯临浩瀚滇池，绝壁千仞倒映湖面，形成“滇中第一佳境”，今可乘地铁与索道轻松揽胜。",
+        "xiakeDetailedNarrative": "崇祯十一年九月入昆明后，徐霞客即乘小舟穿过芦苇摇曳的滇池“草海”，自高峣登西山太华寺与罗汉崖，在《游太华山记》中极写五百里滇池烟波浩渺与金马、碧鸡两山对峙形势；同时查明滇池湖水全部向西南经海口镇、螳螂川流向金沙江的独特高原湖泊出水机制，还留下《滇中花木记》记录昆明珍稀山茶。",
+        "highlights": [
+          "泛舟草海登西山",
+          "俯瞰五百里滇池",
+          "螳螂川出水口勘察"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1638_anning_spring",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.4475,
+          24.9619
+        ]
+      },
+      "properties": {
+        "id": "anh_1638_anning_spring",
+        "sequence": 29,
+        "precision": "exact_poi",
+        "ancientName": "安寧碧玉泉（天下第一湯）",
+        "modernName": "云南昆明安宁市温泉街道碧玉泉",
+        "coordSource": "安宁温泉核心坐标（WGS84）",
+        "year": 1638,
+        "ganzhiDate": "戊寅年十月二十六日",
+        "essayTitle": "《滇遊日記四》",
+        "originalQuote": "池分內外，外固清瑩，內更澄澈，而浴者多就外池。內池中有石，高下不一，俱沉水中，其色如綠玉，映水光豔燁然。余所見溫泉，滇南最多，此水實為第一。",
+        "xiakeObservation": "亲赴安宁碧玉泉沐浴考察（已由底本核实确实到访），极赞池底绿石澄澈映水，誉为滇南第一温泉。",
+        "modernGeoScience": "螳螂川断裂带深循环重碳酸钙镁型天然温热泉（海拔约1750米），水温约42℃–45℃，清澈无硫臭。",
+        "modernComparison": {
+          "scenicOrTransport": "安宁温泉旅游度假区，“天下第一汤”摩崖石刻仍存。",
+          "imageLicense": "实景照片来源：Wikimedia Commons (Public domain)（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1638_anning_spring.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1638_anning_spring.jpg",
+              "caption": "核心实景写真",
+              "license": "Wikimedia Commons (Public domain)"
+            },
+            {
+              "url": "/assets/photos/anh_1638_anning_spring_2.jpg",
+              "caption": "Anning City in night",
+              "license": "CC BY-SA 3.0 · Zhangmoon618"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "volcano_geothermal"
+        ],
+        "elevationMeters": 1750,
+        "companion": "gupu",
+        "eventBadge": "none",
+        "audioAmbience": "river_rush",
+        "modernTranslation": "温泉分为内外两池，外池本就清亮，内池更加澄澈……内池底石色如绿玉，映水生辉。我见过的滇南温泉最多，这泉水实在排第一。",
+        "cameraPreset": {
+          "zoom": 12.0,
+          "pitch": 48,
+          "bearing": -20
+        },
+        "scenicOverview": "安宁温泉位于昆明西郊安宁市温泉街道螳螂川东岸（海拔约1750米），因沿深大断裂带循环涌出重碳酸钙镁型天然温热泉、水质澄澈如玉、水温恒定42–45℃，明代杨慎题赞“天下第一汤”，今为知名生态温泉度假区。",
+        "xiakeDetailedNarrative": "针对原核查清单“是否亲访安宁温泉”，本项目通过《滇游日记四》彻底核实确凿到访：戊寅十月二十六日，徐霞客翻过棋盘山过螳螂川抵温泉，先登冷然亭，随后下崖赴温泉沐浴，细心区分内外两池水质差异，惊叹内池水中绿石映水光艳烨然，直赞「余所见温泉，滇南最多，此水实为第一」，并买柿子啖之，生活气息盎然。",
+        "highlights": [
+          "底本核实确实到访",
+          "“天下第一汤”碧玉泉",
+          "实赞绿玉石澄澈"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1638_jianshui_yan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.9167,
+          23.6333
+        ]
+      },
+      "properties": {
+        "id": "anh_1638_jianshui_yan",
+        "sequence": 30,
+        "precision": "exact_poi",
+        "ancientName": "臨安顏洞（建水燕子洞）",
+        "modernName": "云南红河建水县燕子洞",
+        "coordSource": "建水燕子洞风景区坐标（WGS84）",
+        "year": 1638,
+        "ganzhiDate": "戊寅年十一月",
+        "essayTitle": "《遊顏洞記》",
+        "originalQuote": "城南臨瀘江；此江西自石屏州異龍湖來，東北穿出顏洞；而合郡眾水，亦以此洞為泄水穴也。於是覓一導游者於城東接待寺。顏洞大道，當循城而南，渡瀘江橋；導者從寺前隔江東北小路行，遂不得渡瀘江，東觀三溪會合處。",
+        "xiakeObservation": "游通海秀山后南下临安（建水），专记泸江穿入颜洞溶洞伏流的地下河奇观。",
+        "modernGeoScience": "三叠纪灰岩大型穿洞与伏流地下河系统（海拔约1200米），洞厅宏阔并栖息大量金丝燕。",
+        "modernComparison": {
+          "scenicOrTransport": "国家4A级景区建水燕子洞，昆玉河铁路建水站可达。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/建水（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1638_jianshui_yan.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1638_jianshui_yan.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/建水"
+            },
+            {
+              "url": "/assets/photos/anh_1638_jianshui_yan_2.jpg",
+              "caption": "双龙桥 - 航拍 - 2025-05-04 02",
+              "license": "CC BY-SA 4.0 · 瑞丽江的河水"
+            },
+            {
+              "url": "/assets/photos/anh_1638_jianshui_yan_3.jpg",
+              "caption": "Jianshui Xian - Qujiang Zhen - Guanyi Cun - P1360748",
+              "license": "CC BY-SA 3.0 · User:Vmenkov"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "karst",
+          "river_source"
+        ],
+        "elevationMeters": 1200,
+        "companion": "gupu",
+        "eventBadge": "none",
+        "audioAmbience": "cave_drip",
+        "modernTranslation": "临安府城南临泸江，这条江水从西边石屏州异龙湖流来，向东北穿进颜洞地下再流出。",
+        "cameraPreset": {
+          "zoom": 11.6,
+          "pitch": 50,
+          "bearing": 15
+        },
+        "scenicOverview": "建水燕子洞（明代称临安颜洞）位于云南红河州建水县以东，属三叠纪石灰岩发育的大型地下暗河穿洞，洞高数十米，泸江自石屏异龙湖流来并从洞底奔涌穿出，洞顶栖息数以十万计白腰雨燕，现为国家4A级景区。",
+        "xiakeDetailedNarrative": "戊寅十一月，徐霞客南下通海游秀山，继而抵临安（今建水）考察“颜洞”。他在《游颜洞记》中不畏洞深水激，入洞详察泸江穿入洞腹再涌出山外的完整岩溶地下河通道，测量上中下三层洞腔、天窗采光与钟乳奇状，并用文字生动定格了燕子洞内水洞合一的立体喀斯特生态。",
+        "highlights": [
+          "三叠纪巨型穿洞",
+          "泸江穿洞伏流奇观",
+          "专记金丝燕岩洞生态"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1639_jizushan_1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.3975,
+          25.9425
+        ]
+      },
+      "properties": {
+        "id": "anh_1639_jizushan_1",
+        "sequence": 31,
+        "precision": "exact_poi",
+        "ancientName": "雞足山悉檀寺（初抵瘞骨）",
+        "modernName": "云南大理宾川县鸡足山悉檀寺遗址",
+        "coordSource": "鸡足山天柱峰/悉檀寺片区坐标（WGS84）",
+        "year": 1639,
+        "ganzhiDate": "戊寅十二月廿二—己卯正月",
+        "essayTitle": "《滇遊日記五》《滇遊日記六》",
+        "originalQuote": "同過其寺，以靜聞骨懸之寺中古梅間而入。問仙陀、純白何在，則方監建塔基在其上也。先是余在唐大來處遇二僧，即殷然以瘞骨事相訂。",
+        "xiakeObservation": "历经四千余里终抵鸡足山悉檀寺，将静闻遗骨暂悬古梅间，与僧人选址修塔，履行生死之约。",
+        "modernGeoScience": "横断山南缘古生界石灰岩与变质岩山体（天柱峰3248米），四周三山环抱如鸡爪。",
+        "modernComparison": {
+          "scenicOrTransport": "国家4A级佛教名山景区鸡足山，大丽高速宾川出口直达。",
+          "imageLicense": "实景照片来源：en.wikipedia.org/wiki/Mount Jizu（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1639_jizushan_1.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1639_jizushan_1.jpg",
+              "caption": "核心实景写真",
+              "license": "en.wikipedia.org/wiki/Mount Jizu"
+            },
+            {
+              "url": "/assets/photos/anh_1639_jizushan_1_2.jpg",
+              "caption": "JizuShan",
+              "license": "CC BY-SA 4.0 · NoGhost"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "human_story",
+          "famous_mountain"
+        ],
+        "elevationMeters": 2350,
+        "companion": "gupu",
+        "eventBadge": "burial",
+        "audioAmbience": "temple_bell",
+        "modernTranslation": "一同来到悉檀寺，把静闻的遗骨先悬挂在寺中的古梅树枝间，随即查看在东山建造骨灰塔的塔基。",
+        "cameraPreset": {
+          "zoom": 12.0,
+          "pitch": 58,
+          "bearing": -30
+        },
+        "scenicOverview": "鸡足山位于云南大理州宾川县西北，主峰天柱峰海拔3248米，山体三峰环列如鸡爪。明清时期山上寺庵曾多达百余座，悉檀寺为当年规模最宏伟的首刹之一，现存鸡足山景区与徐霞客纪念馆缅怀先贤。",
+        "xiakeDetailedNarrative": "崇祯十一年腊月廿二，历经四千余里艰险跋涉、肩背静闻骨灰一年有余的徐霞客终于抵达鸡足山！正月初入驻悉檀寺，先将静闻遗骨恭敬暂悬于寺中古梅树梢，随即与弘辨、仙陀诸僧踏勘东山“回龙环顾”的风水坡地，亲手规划修筑静闻骨灰塔基，终于告慰亡友“今日得葬佛国，心愿已毕，生死无憾”！",
+        "highlights": [
+          "万里履约抵鸡足山",
+          "古梅悬骨建静闻塔",
+          "大觉悉檀诸刹纵览"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1639_lijiang_mufu",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.2331,
+          26.8728
+        ]
+      },
+      "properties": {
+        "id": "anh_1639_lijiang_mufu",
+        "sequence": 32,
+        "precision": "exact_poi",
+        "ancientName": "麗江木府（金沙江考）",
+        "modernName": "云南丽江市古城区木府与石鼓长江第一湾",
+        "coordSource": "丽江木府坐标（WGS84），兼联石鼓金沙江转弯段",
+        "year": 1639,
+        "ganzhiDate": "己卯年正月—二月",
+        "essayTitle": "《滇遊日記七》《溯江紀源》",
+        "originalQuote": "故推江源者，必當以金沙為首。不第此也：宋儒謂中國三大龍，而南龍之脈，亦自岷山，瀕大江南岸而下，東渡城陵、湖口而抵金陵，此亦不審大渡、金沙之界斷其中也。",
+        "xiakeObservation": "受丽江土司木增礼遇于解脱林，校勘《云过空》诗稿并深入勘察金沙江水系折向，终成划时代的《溯江纪源》。",
+        "modernGeoScience": "玉龙雪山南麓丽江断陷盆地（木府约2400米，石鼓长江第一湾1850米），实证金沙江流长倍于岷江。",
+        "modernComparison": {
+          "scenicOrTransport": "世界文化遗产丽江古城木府、石鼓镇长江第一湾，大丽铁路丽江站可达。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/木府（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1639_lijiang_mufu.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1639_lijiang_mufu.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/木府"
+            },
+            {
+              "url": "/assets/photos/anh_1639_lijiang_mufu_2.jpg",
+              "caption": "1 lijiang old town 2012a",
+              "license": "CC BY-SA 4.0 · chensiyuan"
+            },
+            {
+              "url": "/assets/photos/anh_1639_lijiang_mufu_3.jpg",
+              "caption": "20240503 Baisha",
+              "license": "CC BY-SA 4.0 · Yumeto"
+            },
+            {
+              "url": "/assets/photos/anh_1639_lijiang_mufu_4.jpg",
+              "caption": "20240503 Clothing shop in Dayan",
+              "license": "CC BY-SA 4.0 · Yumeto"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "river_source",
+          "human_story"
+        ],
+        "elevationMeters": 2400,
+        "companion": "gupu",
+        "eventBadge": "none",
+        "audioAmbience": "river_rush",
+        "modernTranslation": "所以推究长江源头的人，必须以金沙江为正源！至于《禹贡》说“岷山导江”，只是大禹疏导泛滥之始，不是长江发源的源头。",
+        "cameraPreset": {
+          "zoom": 11.0,
+          "pitch": 52,
+          "bearing": -10
+        },
+        "scenicOverview": "丽江古城与木府位于云南丽江坝子（海拔约2400米），北倚玉龙雪山；其西石鼓镇（海拔1850米）为著名的“长江第一湾”，南奔的金沙江在此急转100余度折向东北奔赴四川宜宾。今为世界文化遗产及世界记忆遗产所在地。",
+        "xiakeDetailedNarrative": "己卯（1639年）正月下旬至二月，徐霞客应丽江土司木增之邀北上丽江，下榻雪山南麓解脱林，受木府八十品大肴隆重礼遇并为木增校勘诗集《云过空》。其间他亲赴丽江金沙江河谷与丘塘关考察江流走向与吐纳水量，融汇此前游历中国南北水系积累，最终写出颠覆《禹贡》千年定论的不朽专论《溯江纪源》，力证金沙江为长江正源！",
+        "highlights": [
+          "《溯江纪源》千古翻案",
+          "石鼓长江第一湾实勘",
+          "丽江木增土司礼遇"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1639_dali_cangshan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.0981,
+          25.6489
+        ]
+      },
+      "properties": {
+        "id": "anh_1639_dali_cangshan",
+        "sequence": 33,
+        "precision": "exact_poi",
+        "ancientName": "點蒼山、洱海",
+        "modernName": "云南大理市苍山洱海",
+        "coordSource": "点苍山主峰马龙峰与龙首关一线（WGS84）",
+        "year": 1639,
+        "ganzhiDate": "己卯年三月",
+        "essayTitle": "《滇遊日記八》",
+        "originalQuote": "榆城有風花雪月四大景，下關風，上關花，蒼山雪，洱海月。上關以此花著。按志榆城異產有木蓮花而不著何地，然他處亦不聞豈即此耶？花自正月抵二月終乃謝，時已無餘瓣不能聞香見色，惟撫其本辨其葉而已。",
+        "xiakeObservation": "从上关入大理，逐一纠谬旧志把苍山十九峰自南向北排序颠倒龙首关之误，并亲历三月街与苍山十八溪。",
+        "modernGeoScience": "喜马拉雅造山运动抬升的高原变质岩山脉（马龙峰4122米）与东麓断陷洱海（约1972米），造就典型山地垂直带与山前冲积扇。",
+        "modernComparison": {
+          "scenicOrTransport": "国家级自然保护区苍山洱海，昆楚大铁路大理站直达。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/洱海（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1639_dali_cangshan.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1639_dali_cangshan.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/洱海"
+            },
+            {
+              "url": "/assets/photos/anh_1639_dali_cangshan_3.jpg",
+              "caption": "Lago-erhai-cormoranes-c02",
+              "license": "CC BY-SA 2.5 es"
+            },
+            {
+              "url": "/assets/photos/anh_1639_dali_cangshan_4.jpg",
+              "caption": "Erhai lake, Yunnan, China",
+              "license": "CC BY 2.5 · Ariel Steiner (Asteiner)"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "famous_mountain"
+        ],
+        "elevationMeters": 4122,
+        "companion": "gupu",
+        "eventBadge": "none",
+        "audioAmbience": "mountain_wind",
+        "modernTranslation": "大理有风花雪月四大名景：下关风、上关花、苍山雪、洱海月……旧志把苍山十九峰自南往北排列，反把龙尾当成了龙首。",
+        "cameraPreset": {
+          "zoom": 10.8,
+          "pitch": 58,
+          "bearing": 140
+        },
+        "scenicOverview": "苍山洱海地处云南大理白族自治州，苍山属横断山脉东缘十九座海拔3500米以上的花岗片麻岩峰群（主峰马龙峰4122米），东麓断陷聚水形成百里高原湖泊洱海（海拔约1972米），山前十八溪冲积扇与古城相依。",
+        "xiakeDetailedNarrative": "己卯三月告别丽江后，徐霞客由上关龙首关入大理，在日记中完整录下“下关风、上关花、苍山雪、洱海月”四大奇景。他还登上点苍山感通寺、中和峰察看十八溪出山口与积雪山脊，敏锐指出旧《一统志》把苍山十九峰自南向北排序实乃“以龙尾为龙首”，用实地地理纵横关系纠正了官方志书讹误。",
+        "highlights": [
+          "点苍十九峰排序纠谬",
+          "首记“风花雪月”四景",
+          "三月街与洱海水文"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1639_tengchong_rehai",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.4367,
+          24.948
+        ]
+      },
+      "properties": {
+        "id": "anh_1639_tengchong_rehai",
+        "sequence": 34,
+        "precision": "exact_poi",
+        "ancientName": "騰越（打鷹山、硫黃塘熱海）",
+        "modernName": "云南保山腾冲市热海与火山地热区",
+        "coordSource": "腾冲热海风景区核心坐标（WGS84）",
+        "year": 1639,
+        "ganzhiDate": "己卯年四月—五月",
+        "essayTitle": "《滇遊日記十》",
+        "originalQuote": "一池大四五畝，中窪如釜，水貯於中，止及其半，其色渾白，從下沸騰。作滾湧之狀，而勢更厲，沸泡大如彈丸，百枚齊躍而有聲，其中高且尺餘，亦異觀也。",
+        "xiakeObservation": "深入高黎贡山以西腾越极边，详录打鹰山火山锥、黑色浮石与热海大滚锅沸泉水汽高度。",
+        "modernGeoScience": "欧亚与印度板块碰撞带腾冲新生代火山群与高温水热型地热田（热海海拔约1520米，沸泉水温达96℃以上）。",
+        "modernComparison": {
+          "scenicOrTransport": "国家5A级景区腾冲火山热海，腾冲驼峰机场及保腾高速可达。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/腾冲市（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1639_tengchong_rehai.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1639_tengchong_rehai.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/腾冲市"
+            },
+            {
+              "url": "/assets/photos/anh_1639_tengchong_rehai_2.jpg",
+              "caption": "The sunset in Beihai Wetland, Tengchong, China",
+              "license": "CC BY-SA 4.0 · Windmemories"
+            },
+            {
+              "url": "/assets/photos/anh_1639_tengchong_rehai_3.jpg",
+              "caption": "Rehai 28",
+              "license": "CC BY-SA 4.0 · STW932"
+            },
+            {
+              "url": "/assets/photos/anh_1639_tengchong_rehai_4.jpg",
+              "caption": "Tengchong Volcano Cluster 02",
+              "license": "CC BY-SA 4.0 · STW932"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "volcano_geothermal"
+        ],
+        "elevationMeters": 1520,
+        "companion": "gupu",
+        "eventBadge": "none",
+        "audioAmbience": "mountain_wind",
+        "modernTranslation": "有一个大池约四五亩宽，中间凹陷像大锅，浑白的水从底下剧烈沸腾翻滚，气泡大如弹丸，上百个一起跃起发出声响，水柱高起一尺多。",
+        "cameraPreset": {
+          "zoom": 11.8,
+          "pitch": 52,
+          "bearing": 20
+        },
+        "scenicOverview": "腾冲位于云南西部高黎贡山以西、欧亚与印度板块碰撞边界，是中国最年轻的新生代休眠火山群与高温地热区（热海海拔约1520米）。“大滚锅”泉眼沸水常年96℃以上，周围分布打鹰山、黑空山等数十座典型火山锥与浮石地貌。",
+        "xiakeDetailedNarrative": "己卯四月至五月，徐霞客冒雨翻越高黎贡山天险抵达腾越州（今腾冲）——他一生游历的最西极边。他不仅攀登打鹰山记录山顶凹陷火山口与黑褐色轻质火山浮石，更在倾盆大雨中持伞站在热海硫黄塘“大滚锅”旁，精确观察池阔四五亩、水中百枚弹丸状沸泡齐跃尺余的热泉滚涌奇观，并抄录边防“八关”舆图。",
+        "highlights": [
+          "腾冲新生代火山群",
+          "热海大滚锅沸泉实录",
+          "滇西极边高黎贡翻越"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1639_baoshan_starve",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.1617,
+          25.1119
+        ]
+      },
+      "properties": {
+        "id": "anh_1639_baoshan_starve",
+        "sequence": 35,
+        "precision": "county_center",
+        "ancientName": "永昌（保山絕糧行旅）",
+        "modernName": "云南保山市隆阳区",
+        "coordSource": "保山市区参考坐标（WGS84）",
+        "year": 1639,
+        "ganzhiDate": "己卯年六月十七日",
+        "essayTitle": "《滇遊日記十一》",
+        "originalQuote": "晨起絕糧。計此地去郡不過三十餘里，與前東自小寨歸相似，遂空腹行。仍再上岩殿，再下池軒，一憑眺之。東南里許，過一小室，始有二家當路，是為稅司。",
+        "xiakeObservation": "自腾越东返永昌途中宿卧佛寺遇雨断粮，次日空腹涉险南行；在《滇游》与此前历次行旅中屡历“四次断粮”之苦。",
+        "modernGeoScience": "横断山怒江—澜沧江之间高黎贡东麓盆地（市区海拔约1600米），雨季山洪阻道导致极边补给断绝。",
+        "modernComparison": {
+          "scenicOrTransport": "今大瑞铁路保山站及杭瑞高速贯通，已成滇西交通枢纽。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/保山市（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1639_baoshan_starve.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1639_baoshan_starve.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/保山市"
+            },
+            {
+              "url": "/assets/photos/anh_1639_baoshan_starve_3.jpg",
+              "caption": "Jade Emperor Pavilion 06",
+              "license": "CC BY-SA 4.0 · STW932"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "human_story"
+        ],
+        "elevationMeters": 1600,
+        "companion": "gupu",
+        "eventBadge": "starvation",
+        "audioAmbience": "mountain_wind",
+        "modernTranslation": "早晨起来彻底断了粮食。算算这里离永昌府城不过三十多里……只好空着肚子继续赶路，连番翻过山岭。",
+        "cameraPreset": {
+          "zoom": 10.8,
+          "pitch": 48,
+          "bearing": 35
+        },
+        "scenicOverview": "保山古称永昌府，坐落于横断山怒江与澜沧江两大深切峡谷之间的隆阳高原盆地（市区海拔约1600米）。自古为南方丝绸之路（博南古道）咽喉要津，今已随着大瑞铁路保山段通车迈入现代高铁时代。",
+        "xiakeDetailedNarrative": "六月自腾越东返永昌府途中，正值滇西连绵雨季，山洪阻路、驿站荒寂。六月十六日夜霞客冒雨摸黑宿卧佛寺，次日清晨打开行囊彻底断粮（“晨起绝粮，计此地去郡不过三十余里，遂空腹行”）。即便饥肠辘辘、衣衫尽湿，他仍一路仔细记下沿途岩洞伏流（马家园水伏而再出）与澜沧江、怒江水势宽深比较，尽显赤诚科考韧性。",
+        "highlights": [
+          "“四次断粮”实录之一",
+          "高黎贡东麓雨季孤旅",
+          "怒江澜沧江大峡谷"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "anh_1639_jizushan_final",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.391,
+          25.95
+        ]
+      },
+      "properties": {
+        "id": "anh_1639_jizushan_final",
+        "sequence": 36,
+        "precision": "exact_poi",
+        "ancientName": "雞足山悉檀寺（顧僕叛去、修志終篇）",
+        "modernName": "云南大理宾川县鸡足山悉檀寺",
+        "coordSource": "鸡足山悉檀寺核心片区坐标（WGS84）",
+        "year": 1639,
+        "ganzhiDate": "己卯年八月—九月（庚辰年病归）",
+        "essayTitle": "《滇遊日記十三》《雞山志略一》",
+        "originalQuote": "啟篋而現，所有盡去。體極、弘辨欲為餘急發二寺僧往追，餘止之，謂：“追或不能及。及亦不能強之必來。亦聽其去而已矣。”但離鄉三載，一主一僕，形影相依，一旦棄餘於萬里之外，何其忍也！十一日餘心忡忡。",
+        "xiakeObservation": "静闻骨灰已安葬悉檀寺侧；然随行三载的顾仆却于九月初十乘隙携资物叛逃。霞客强忍悲痛并抱病编撰《鸡山志》，次年因足疾瘫痪由木增派人护送归里。",
+        "modernGeoScience": "鸡足山佛教圣地（约2350米），徐霞客在此完成《游记》现存日记绝笔及中国首部《鸡山志》草稿。",
+        "modernComparison": {
+          "scenicOrTransport": "今鸡足山设有“徐霞客纪念馆”及悉檀寺遗址纪念碑亭，缅怀这位伟大的地理学家。",
+          "imageLicense": "实景照片来源：zh.wikipedia.org/wiki/宾川县（本地核验缓存）",
+          "imageUrl": "/assets/photos/anh_1639_jizushan_final.jpg",
+          "gallery": [
+            {
+              "url": "/assets/photos/anh_1639_jizushan_final.jpg",
+              "caption": "核心实景写真",
+              "license": "zh.wikipedia.org/wiki/宾川县"
+            },
+            {
+              "url": "/assets/photos/anh_1639_jizushan_final_2.jpg",
+              "caption": "1 dali old town yunnan 2012b",
+              "license": "CC BY-SA 4.0 · chensiyuan"
+            },
+            {
+              "url": "/assets/photos/anh_1639_jizushan_final_3.jpg",
+              "caption": "Chongsheng Temple (11050634113)",
+              "license": "CC BY-SA 2.0 · Andrew and Annemarie"
+            },
+            {
+              "url": "/assets/photos/anh_1639_jizushan_final_4.jpg",
+              "caption": "Erhai Lake in January 2023",
+              "license": "CC0 · GeorgeFH"
+            }
+          ]
+        },
+        "phase": "phase3_southwest",
+        "categories": [
+          "human_story",
+          "famous_mountain"
+        ],
+        "elevationMeters": 2350,
+        "companion": "alone",
+        "eventBadge": "robbery",
+        "audioAmbience": "temple_bell",
+        "modernTranslation": "打开箱子一看，所有财物盘缠都被卷走……离家三年，一主一仆形影相依，怎么竟忍心在万里之外抛弃我而去！",
+        "cameraPreset": {
+          "zoom": 12.2,
+          "pitch": 60,
+          "bearing": 15
+        },
+        "scenicOverview": "鸡足山悉檀寺曾为滇西首屈一指的文化名刹（海拔约2350米），藏经楼收藏明廷敕赐《大藏经》等珍籍。今山间设有徐霞客纪念馆、木增诗碑与静闻墓塔遗踪，成为中国地理学史与旅行文化的重要朝圣地。",
+        "xiakeDetailedNarrative": "八月重返鸡足山后，静闻墓塔既已落成，霞客开始受木增所托在悉檀寺静修《鸡山志》（现存《鸡山志略》）。不料左耳左足风疾骤发，九月初十更遭随行三载的忠仆顾奴乘机窃取箱箧银物叛逃大理！强忍背叛打击与病痛的他婉拒僧人追捕（“追或不能及，亦听其去”），写至九月十四日日记搁笔。翌年两足俱废，由木增备竹舆护送还乡，1641年病逝。",
+        "highlights": [
+          "悉檀寺顾仆携资叛逃",
+          "抱病撰成《鸡山志》",
+          "日记绝笔足疾归乡"
+        ]
+      }
+    }
+  ]
+}

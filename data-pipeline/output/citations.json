@@ -1,0 +1,44 @@
+{
+  "datasetComputed": {
+    "anchorCount": 36,
+    "phase1Anchors": 12,
+    "phase2Anchors": 5,
+    "phase3Anchors": 19,
+    "fetchedWikisourceTextsCount": 45,
+    "fetchedWikisourceTotalChars": 571267,
+    "yunnanSectionChars": 233017,
+    "yunnanSharePercent": 40.8
+  },
+  "institutionalAndPublicCitations": [
+    {
+      "metric": "游历总时长",
+      "value": "30 余年（1607/1613–1640）",
+      "source": "故宫博物院、中华书局/书格通行年谱口径"
+    },
+    {
+      "metric": "遗稿总字数",
+      "value": "60 余万字（含散佚后存世校本及附记）",
+      "source": "故宫博物院、书格（注：本项目抓取维基文库45篇主体文本含标点计约 571267 字）"
+    },
+    {
+      "metric": "地貌/水体/动植物/古迹统计",
+      "value": "61 种地貌、24 种水体、170+ 动植物、50+ 文物古迹",
+      "source": "公开学术与媒体报道统计口径"
+    },
+    {
+      "metric": "《滇游日记》篇幅与足迹",
+      "value": "约25万字（约占40%）、在滇1年9个月、10州市46县、3000余公里",
+      "source": "云南省地方志与公开报道统计口径（本项目维基文库云南篇目实测占比 40.8%）"
+    },
+    {
+      "metric": "中国旅游日",
+      "value": "5 月 19 日",
+      "source": "2011年国务院批复，取自《游天台山日记》开篇1613年癸丑三月晦（公历5月19日）"
+    },
+    {
+      "metric": "徐霞客生卒年",
+      "value": "1587年1月5日 — 1641年3月8日（明万历十四年十一月廿七—崇祯十四年正月廿七）",
+      "source": "现代历法换算学界定论（旧谱按农历年号常记为1586–1641）"
+    }
+  ]
+}

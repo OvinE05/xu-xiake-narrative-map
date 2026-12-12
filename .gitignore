@@ -1,0 +1,45 @@
+# ---- 依赖 ----
+node_modules/
+.pnp
+.pnp.js
+
+# ---- 构建产物与缓存 ----
+dist/
+build/
+.vite/
+*.tsbuildinfo
+.cache/
+.eslintcache
+
+# ---- 独立练习目录（不属于主项目） ----
+课堂练习/
+
+# ---- 工具缓存 ----
+.taste-skill/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# ---- 环境变量与密钥 ----
+.env
+.env.*
+!.env.example
+
+# ---- 日志与临时文件 ----
+*.log
+npm-debug.log*
+yarn-error.log*
+*.tmp
+*.bak
+
+# ---- 编辑器与系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

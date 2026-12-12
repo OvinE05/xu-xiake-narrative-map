@@ -1,0 +1,15 @@
+# 适配 2核4G 云服务器的极简 Caddy 配置（自动 HTTPS + Range 请求支持 + Gzip/Zstd 静态压缩）
+# 若暂无域名，可将 :80 保留直接 IP 访问；若有已备案域名，将 :80 替换为您的域名即可自动申请 SSL 证书。
+
+:80 {
+    root * /srv/dist
+    encode zstd gzip
+
+    # 单文件静态资源长缓存
+    @assets path /assets/* /data/*
+    header @assets Cache-Control "public, max-age=604800"
+
+    # SPA 前端路由回退
+    try_files {path} /index.html
+    file_server
+}

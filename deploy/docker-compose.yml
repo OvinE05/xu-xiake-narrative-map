@@ -1,0 +1,21 @@
+services:
+  xiake-map:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: xiake-new-media-map
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+volumes:
+  caddy_data:
+  caddy_config:

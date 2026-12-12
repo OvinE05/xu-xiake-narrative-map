@@ -1,0 +1,562 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+/* ==========================================================================
+   「明代刻本 · 馆藏绢本古舆图」Design System Tokens (Locked 60fps Edition)
+   默认：antique-silk（陈年绢本 · 矿物石绿花青赭石朱砂）
+   切换：data-theme="ming-woodblock"（《广舆图》明刻墨本朱印风）
+   ========================================================================== */
+:root,
+[data-theme="antique-silk"] {
+  color-scheme: light;
+
+  /* 馆藏古绢宣纸层次（实心不透明/96%高对比底托，禁用全屏模糊以保 60fps） */
+  --bg-canvas: #F3EAD7;
+  --bg-panel: rgba(248, 242, 229, 0.96);
+  --bg-panel-solid: #F7F0E0;
+  --bg-elevated: #EFE5D0;
+  --bg-subtle: #E7DAC0;
+  --bg-quote: #EFE4CD;
+  --bg-input: #FAF5E8;
+  --bg-chip: #F4ECDA;
+  --bg-badge-contrast: #F7F0E0;
+
+  /* 徽墨文本对比阶梯 */
+  --text-primary: #221A13;
+  --text-secondary: #4E4032;
+  --text-muted: #766552;
+  --text-inverse: #FAF5E8;
+
+  /* 刻本框线与双边装裱 */
+  --border-subtle: #CBB99B;
+  --border-strong: #8F7655;
+  --border-highlight: rgba(255, 252, 244, 0.72);
+  --reticle-color: rgba(158, 42, 34, 0.58);
+
+  /* 中国传统矿物颜料（石绿 / 花青 / 赭石） */
+  --geo-mountain: #28594B;
+  --geo-mountain-bg: rgba(40, 89, 75, 0.11);
+  --geo-water: #284966;
+  --geo-water-bg: rgba(40, 73, 102, 0.11);
+  --geo-karst: #8A5429;
+  --geo-karst-bg: rgba(138, 84, 41, 0.12);
+
+  /* 印泥朱砂与泥金 */
+  --accent-cinnabar: #9E2A22;
+  --accent-cinnabar-hover: #811F18;
+  --accent-cinnabar-bg: rgba(158, 42, 34, 0.10);
+  --accent-amber: #A67725;
+
+  /* 投影与书帧 */
+  --glow-cyan: 0 2px 8px rgba(40, 89, 75, 0.14);
+  --glow-cinnabar: 0 4px 12px rgba(158, 42, 34, 0.22);
+  --shadow-paper: 0 12px 28px -8px rgba(34, 26, 19, 0.16), 0 2px 6px rgba(34, 26, 19, 0.06);
+  --panel-radius: 5px;
+
+  /* 字体与度量 */
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* 动效曲线（Emil Kowalski 工程标准曲线族） */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+[data-theme="ming-woodblock"] {
+  color-scheme: light;
+
+  --bg-canvas: #F6F1E5;
+  --bg-panel: rgba(250, 246, 237, 0.97);
+  --bg-panel-solid: #FAF6ED;
+  --bg-elevated: #F1EADA;
+  --bg-subtle: #E6DEC9;
+  --bg-quote: #F2EBDC;
+  --bg-input: #FCF9F2;
+  --bg-chip: #F5EFE2;
+  --bg-badge-contrast: #FAF6ED;
+
+  --text-primary: #1B1612;
+  --text-secondary: #463C33;
+  --text-muted: #706458;
+  --text-inverse: #FAF6ED;
+
+  --border-subtle: #B5A78E;
+  --border-strong: #5E5040;
+  --border-highlight: rgba(255, 255, 255, 0.78);
+  --reticle-color: rgba(168, 40, 32, 0.65);
+
+  --geo-mountain: #2A5043;
+  --geo-mountain-bg: rgba(42, 80, 67, 0.10);
+  --geo-water: #25405A;
+  --geo-water-bg: rgba(37, 64, 90, 0.10);
+  --geo-karst: #7B4B24;
+  --geo-karst-bg: rgba(123, 75, 36, 0.11);
+
+  --accent-cinnabar: #A82820;
+  --accent-cinnabar-hover: #891E17;
+  --accent-cinnabar-bg: rgba(168, 40, 32, 0.10);
+  --accent-amber: #9E7122;
+
+  --glow-cyan: 0 2px 8px rgba(42, 80, 67, 0.12);
+  --glow-cinnabar: 0 4px 12px rgba(168, 40, 32, 0.22);
+  --shadow-paper: 0 12px 26px -8px rgba(27, 22, 18, 0.18), 0 2px 6px rgba(27, 22, 18, 0.08);
+  --panel-radius: 4px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  select,
+  input[type="range"] {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background-color: var(--accent-cinnabar-bg);
+    color: var(--accent-cinnabar);
+  }
+}
+
+@layer components {
+  .font-serif-cn {
+    font-family: var(--font-serif);
+  }
+
+  .font-sans-cn {
+    font-family: var(--font-sans);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .writing-vertical-rl {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+  }
+
+  /* 明代绢本宣纸书帧面板（零 backdrop-filter，保证 60fps 丝滑渲染） */
+  .paper-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--panel-radius);
+    box-shadow:
+      inset 0 0 0 2px var(--bg-panel-solid),
+      inset 0 0 0 3px rgba(143, 118, 85, 0.26),
+      var(--shadow-paper);
+  }
+
+  .paper-panel-solid {
+    background: var(--bg-panel-solid);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--panel-radius);
+    box-shadow:
+      inset 0 0 0 3px var(--bg-panel-solid),
+      inset 0 0 0 4px rgba(143, 118, 85, 0.32),
+      var(--shadow-paper);
+  }
+
+  .woodblock-frame {
+    border: 1px solid var(--border-strong);
+    box-shadow:
+      inset 0 0 0 3px var(--bg-panel-solid),
+      inset 0 0 0 4px rgba(143, 118, 85, 0.35);
+  }
+
+  .telemetry-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: calc(var(--panel-radius) - 1px);
+  }
+
+  /* 刻本四周双边角标框 */
+  .atlas-frame:not(.fixed):not(.absolute):not(.sticky) {
+    position: relative;
+  }
+  .atlas-frame::before,
+  .atlas-frame::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--reticle-color);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .atlas-frame::before {
+    top: 5px;
+    left: 5px;
+    border-top: 1.5px solid;
+    border-left: 1.5px solid;
+  }
+  .atlas-frame::after {
+    bottom: 5px;
+    right: 5px;
+    border-bottom: 1.5px solid;
+    border-right: 1.5px solid;
+  }
+}
+
+/* ==========================================================================
+   GPU 纯合成器动效族（仅动画 transform 与 opacity，60fps 零重排重绘）
+   ========================================================================== */
+@keyframes xiake-q-bob-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes xiake-q-hop {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(2deg);
+  }
+}
+
+@keyframes xiake-kenburns {
+  0% {
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale3d(1.06, 1.06, 1) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes xiake-rain-fall {
+  0% {
+    transform: translate3d(18px, -16px, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-44px, 260px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes xiake-snow-drift {
+  0% {
+    transform: translate3d(0, -12px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(24px, 250px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes xiake-steam-rise {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.88);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(10px, -68px, 0) scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes xiake-torch-flicker {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes xiake-boat-rock {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.4deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(1.4deg);
+  }
+}
+
+@keyframes xiake-wave-slide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-40px, 0, 0);
+  }
+}
+
+@keyframes xiake-tiger-blink {
+  0%,
+  44%,
+  52%,
+  100% {
+    transform: scaleY(1);
+  }
+  48% {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes xiake-progress-walk {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@layer components {
+  .xiake-q-bob-gentle {
+    animation: xiake-q-bob-gentle 2.4s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .xiake-q-hop {
+    animation: xiake-q-hop 0.46s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .xiake-kenburns {
+    animation: xiake-kenburns 6s ease-out forwards;
+    will-change: transform;
+  }
+
+  .xiake-rain-streak {
+    animation: xiake-rain-fall 0.9s linear infinite;
+    will-change: transform, opacity;
+  }
+
+  .xiake-snow-flake {
+    animation: xiake-snow-drift 2.8s linear infinite;
+    will-change: transform, opacity;
+  }
+
+  .xiake-steam-puff {
+    animation: xiake-steam-rise 2.6s ease-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .xiake-torch-halo {
+    animation: xiake-torch-flicker 1.1s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .xiake-boat-bob {
+    animation: xiake-boat-rock 2.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .xiake-wave-slide {
+    animation: xiake-wave-slide 3.6s linear infinite;
+    will-change: transform;
+  }
+
+  .xiake-tiger-eyes {
+    animation: xiake-tiger-blink 4.2s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .xiake-interlude-paused,
+  .xiake-interlude-paused * {
+    animation-play-state: paused !important;
+  }
+
+  /* 朱砂方印样式 */
+  .cinnabar-seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--accent-cinnabar);
+    color: var(--accent-cinnabar);
+    background: var(--accent-cinnabar-bg);
+    font-family: var(--font-serif);
+    letter-spacing: 0.08em;
+    border-radius: 3px;
+  }
+
+  .cinnabar-seal-filled {
+    background: var(--accent-cinnabar);
+    color: #FAF5E8;
+    border: 1px solid var(--accent-cinnabar-hover);
+    font-family: var(--font-serif);
+    letter-spacing: 0.08em;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px rgba(255, 248, 236, 0.28), var(--glow-cinnabar);
+  }
+
+  /* 触感按键回馈（仅明确属性过渡，严禁 transition: all） */
+  .tactile-press {
+    transition:
+      transform 140ms var(--ease-out),
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease,
+      opacity 140ms ease;
+  }
+  .tactile-press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* 右侧抽屉（桌面右入 / 手机底入） */
+  .drawer-enter-right {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform 280ms var(--ease-drawer),
+      opacity 200ms var(--ease-out);
+  }
+  @starting-style {
+    .drawer-enter-right {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+    }
+    @media (min-width: 768px) {
+      .drawer-enter-right {
+        opacity: 0;
+        transform: translate3d(20px, 0, 0);
+      }
+    }
+  }
+
+  /* 弹窗由 0.96 轻弹入场 */
+  .modal-enter {
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      transform 200ms var(--ease-out),
+      opacity 160ms var(--ease-out);
+  }
+  @starting-style {
+    .modal-enter {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  /* 悬浮状态胶囊微卡片入场 */
+  .pill-enter {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+      transform 160ms var(--ease-out),
+      opacity 140ms var(--ease-out);
+  }
+  @starting-style {
+    .pill-enter {
+      opacity: 0;
+      transform: translate3d(0, -6px, 0) scale(0.97);
+    }
+  }
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-cinnabar);
+  outline-offset: 2px;
+}
+
+/* MapLibre 控件定制（古籍刻本风，零模糊） */
+.maplibregl-ctrl-group {
+  background: var(--bg-panel-solid) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 5px !important;
+  box-shadow: var(--shadow-paper) !important;
+}
+
+.maplibregl-ctrl-group button {
+  border-bottom-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  width: 34px !important;
+  height: 34px !important;
+}
+
+.maplibregl-ctrl-group button:hover {
+  background-color: var(--bg-elevated) !important;
+}
+
+.maplibregl-ctrl-attrib {
+  background: var(--bg-panel) !important;
+  color: var(--text-secondary) !important;
+  font-size: 10px !important;
+  border-radius: 4px 0 0 0 !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--geo-water) !important;
+}
+
+.scroll-parchment {
+  overscroll-behavior: contain;
+}
+.scroll-parchment::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.scroll-parchment::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-parchment::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+.scroll-parchment::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
