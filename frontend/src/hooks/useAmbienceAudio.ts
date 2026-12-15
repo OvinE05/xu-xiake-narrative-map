@@ -153,7 +153,7 @@ function createPlayer(report: (status: Status) => void) {
   };
 }
 
-export function useAmbienceAudio(scene: Track, reading: boolean) {
+export function useAmbienceAudio(scene: Track, reading: boolean, suspended = false) {
   const [enabled, setEnabled] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
   const [visible, setVisible] = useState(() => !document.hidden);
@@ -190,11 +190,11 @@ export function useAmbienceAudio(scene: Track, reading: boolean) {
     };
   }, []);
   useEffect(() => {
-    void engine.current?.select(track, enabled && visible);
-  }, [track, enabled, visible]);
+    void engine.current?.select(track, enabled && visible && !suspended);
+  }, [track, enabled, visible, suspended]);
   useEffect(() => {
     engine.current?.level(volume, reading);
-  }, [volume, reading, enabled, visible, track]);
+  }, [volume, reading, enabled, visible, track, suspended]);
   useEffect(() => {
     try {
       localStorage.setItem(LEVEL, String(volume));

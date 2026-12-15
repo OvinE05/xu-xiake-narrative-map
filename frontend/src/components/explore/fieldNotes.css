@@ -1,0 +1,32 @@
+.field-note {font-family:var(--font-serif);color:var(--geo-mountain)}
+.field-note h3 {font-size:22px;font-weight:700;margin:0 0 14px;letter-spacing:.045em}
+.field-note dl {position:relative}
+.field-note dl::before {content:'';position:absolute;left:14px;top:10px;bottom:8px;border-left:1px dashed #aa8a55}
+.field-note dt {display:flex;align-items:center;font-weight:700;gap:12px;line-height:1.55}
+.field-note dt b {position:relative;flex:none;width:29px;line-height:29px;background:#99442b;color:#fff3d9;box-shadow:inset 0 0 0 2px #99442b,inset 0 0 0 3px #e5c6a0;text-align:center;border-radius:3px}
+.field-note dt:nth-of-type(2) b {background:#205850;box-shadow:inset 0 0 0 2px #205850,inset 0 0 0 3px #bfd5c9}
+.field-note dd {margin:5px 0 16px 41px;color:var(--text-primary);line-height:1.85}
+.field-screen,.station-screen header {display:flex;align-items:center;gap:14px;padding:13px 18px;color:#fff9e8;background:linear-gradient(98deg,#103d36 16%,#15493fe0 63%,#1138318a),url(/assets/west.webp) 50% 63%/cover}
+.field-screen {width:100%;text-align:left;font-weight:600;outline:1px solid #f0d49885;outline-offset:-5px}
+.field-screen:hover {filter:brightness(1.15)}
+.field-screen span,.station-screen header div {flex:1}
+.field-screen small,.station-screen header small {display:block;color:#f6dbab;font:13px/1.65 var(--font-serif);letter-spacing:.08em}
+.station-screen {margin:auto;width:min(920px,95vw,135dvh);max-height:95dvh;padding:0;border:none;background:var(--vellum,#f9f4e6);color:var(--text-primary);box-shadow:0 24px 72px #070f0deb}
+.station-screen::backdrop {background:#062220c9;backdrop-filter:blur(6px)}
+.station-screen h2 {font:600 clamp(20px,2.5vw,28px)/1.55 var(--font-serif)}
+.station-screen header button {display:grid;place-items:center;width:44px;height:44px}
+.station-player {position:relative;aspect-ratio:16/9;background:#101917;display:grid;place-items:center;color:#fff}
+.station-player iframe {position:absolute;inset:0;width:100%;height:100%;border:0}
+.station-player span,.station-screen footer div,.station-screen a {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.station-screen footer {padding:0 clamp(15px,3vw,30px) 18px}
+.station-screen footer div {min-height:48px;font-size:14px;color:var(--text-secondary);border-bottom:1px solid var(--border-subtle)}
+.station-screen a {color:var(--accent-cinnabar);font-weight:600}
+.station-screen footer button {margin-left:auto;min-height:40px}
+.station-screen footer p {font:16px/1.8 var(--font-serif);margin-top:9px}
+.station-screen footer b {color:var(--geo-mountain)}
+.leaf-links {flex-wrap:wrap}
+.atlas-drawer [aria-label="详录栏目"] .folio-tab {padding-inline:4px;white-space:nowrap}
+@media(max-width:520px){.station-screen footer div span{display:none}.station-screen footer p{font-size:15px}}
+
+.atlas-drawer .hero-film {position:absolute;right:14px;top:12px;font:600 14px var(--font-serif);background:#143e35df;color:#fff5d9;padding:11px 15px;border:1px solid #f8dfaaa8;border-radius:2px}
+.atlas-drawer .hero-film:hover {background:#943620}

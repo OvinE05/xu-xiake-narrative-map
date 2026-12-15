@@ -141,7 +141,7 @@ export function createParchmentMapStyle(
 
   // 地形取自项目晕渲所用的 Mapzen Terrain Tiles。对 z6 的 GeoTIFF 网格离线分层设色，
   // 保留原始 WebMercator 边界，海面及外缘透明。江源对照仅实勘一侧加载地形。
-  if ((atlas || variant === 'xiake') && !enableRelief) {
+  if (!enableRelief) {
     const latitudes = [52.482780222078, 36.597889133070, 16.636191878398];
     for (const i of [0, 1]) for (const j of [0, 1]) {
       const id = 'relief-' + i + j;
@@ -155,8 +155,8 @@ export function createParchmentMapStyle(
       layers.push({
         id, type: 'raster', source: id,
         paint: {
-          'raster-opacity': ['interpolate', ['linear'], ['zoom'], 3, variant==='xiake' ? 0.52 : theme.engraved ? 0.17 : 0.76,
-            6, variant==='xiake' ? 0.64 : theme.engraved ? 0.35 : 0.9],
+          'raster-opacity': ['interpolate', ['linear'], ['zoom'], 3, variant==='yugong' ? 0.34 : variant==='xiake' ? 0.56 : theme.engraved ? 0.17 : 0.76,
+            6, variant==='yugong' ? 0.5 : variant==='xiake' ? 0.64 : theme.engraved ? 0.35 : 0.9],
           'raster-saturation': theme.engraved ? -1 : 0.32,
           'raster-fade-duration': 0,
         },

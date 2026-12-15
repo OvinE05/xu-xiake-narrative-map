@@ -75,17 +75,6 @@
   font-weight: 600;
 }
 .research-pages button.karst-pin[aria-pressed=true] { background: var(--accent-cinnabar); color: var(--text-inverse); }
-.karst-flow path {
-  fill: none;
-  stroke: #b0f2f5;
-  stroke-linecap: round;
-  stroke-width: 10;
-  stroke-dasharray: 1;
-  animation: karst-stream 3.2s ease-in-out both;
-  filter: drop-shadow(0 0 3px #195856);
-}
-.karst-flow path + path { animation-duration: 1.5s; }
-@keyframes karst-stream { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .elevation-travel {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 44px;
@@ -109,4 +98,134 @@
   .research-pages dl dd { font-size: 13px; }
   .research-pages dl dd.text-2xl { font-size: 22px; }
   .research-pages dl dd.text-lg { font-size: 14px; }
+}
+
+/* 同一套纸边、山色与朱砂标记用于四题。 */
+.research-pages .ink-plate,.research-pages .river-frame,.cave-study figure {
+  position:relative;
+  isolation:isolate;
+  border:1px solid #91713f80;
+  box-shadow:0 6px 16px #4f381014;
+  background-color:#f4ecd9;
+}
+.river-frame::after,.cave-study figure::after,.river-sketch::after {
+  content:''; position:absolute; inset:5px; border:1px solid #8e754669;
+  pointer-events:none; box-shadow:0 0 0 5px #fffae540,inset 0 0 22px #45370920;
+}
+.water-modes,.river-legend,.river-caption,.compare-altitude {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.water-modes {justify-content:space-between;gap:6px}
+.river-legend,.river-actions,.river-caption,.compare-altitude {font:15px/1.7 var(--font-serif)}
+.river-legend {color:#176259}
+.river-legend span:first-child {color:#993d2d}
+.river-legend span::before {display:inline-block;content:'';width:28px;border-top:3px solid currentColor;vertical-align:middle;margin-right:8px}
+.river-legend span:first-child::before {border-top-style:dashed}
+.river-legend small {color:var(--text-secondary)}
+.research-sheet .river-frame .river-source {padding:8px 14px;letter-spacing:.09em;box-shadow:0 2px 8px #65461720}
+.research-sheet .river-frame .river-source.right-2 {color:#983a24}
+.research-sheet .river-frame [role=slider] span:first-child {background:#7b562b;box-shadow:0 0 0 2px #ffefbcab}
+.research-sheet .river-frame [role=slider] span+span {border-radius:50%;background:#174941;border:3px double #f7dfa7;color:#fff2c5;box-shadow:0 2px 7px #15342e66}
+.research-pages .river-places button {position:relative;font:600 17px/1.5 var(--font-serif);gap:4px;justify-content:center}
+.research-pages .river-places button span:last-child {font-size:13px;font-weight:400;line-height:1.5}
+.river-places i,.river-sketch button i {background:url(/assets/places.webp) 0 0/400% 300%;mask-image:radial-gradient(ellipse 51% 50%,black 58%,transparent)}
+.river-places i {display:none}
+@media(min-width:1250px){
+  .research-pages .river-places button {padding-left:clamp(60px,5vw,90px)}
+  .river-places i {display:block;position:absolute;width:clamp(56px,4.6vw,80px);aspect-ratio:1;left:2px}
+}
+.river-study .ink-plate {margin-top:16px}
+.river-sketch {height:clamp(310px,48dvh,570px);position:relative;isolation:isolate;overflow:hidden}
+.river-sketch::before,.ridge-plate::before {position:absolute;content:'';inset:0;background:url(/assets/west.webp) center 44%/cover;opacity:.23;z-index:-1}
+.river-sketch svg {width:100%;height:100%;position:absolute;inset:0;filter:drop-shadow(0 2px 3px #28443f42)}
+.river-sketch button,.river-sketch>span,.river-sketch small {position:absolute;font-family:var(--font-serif)}
+.river-sketch button {transform:translate(-50%,-50%);background:#fdf5de;color:#16453d;box-shadow:0 2px 8px #43301538;outline:1px solid #9776438c;outline-offset:-4px;font-size:clamp(14px,1.3vw,21px);font-weight:700;padding:10px 16px}
+.river-sketch button:is(:hover,[aria-pressed=true]) {background:#913824;color:#fff8df;outline-color:#efd598}
+.river-sketch button i {position:absolute;width:clamp(58px,8vw,116px);aspect-ratio:1;bottom:84%;left:50%;transform:translateX(-50%);pointer-events:none}
+.river-sketch>span {font:clamp(20px,2.2vw,38px) var(--brush);letter-spacing:.2em;color:#154b43;text-shadow:0 0 4px #fcf8e5,0 0 12px #fcf8e5}
+.jinsha-key {left:21%;top:54%}
+.river-sketch .min-key {left:77%;top:30%;color:#92331e}
+.river-sketch small {right:16px;bottom:12px;color:#483616}
+.river-caption {border-top:1px solid #bb9d6777;padding:18px 3%;background:#fffaeecc}
+.river-caption strong {font-size:20px;color:var(--geo-mountain)}
+.river-caption p {flex:1;min-width:12em}
+.stream-thread {stroke-dasharray:3 22 22 24;animation:flow-thread 2s linear infinite}
+.drizzle {animation:drizzle 1.25s linear infinite}
+@keyframes flow-thread {to {stroke-dashoffset:-71}}
+@keyframes drizzle {0%{opacity:0}40%{opacity:1}100%{transform:translate(-34px,110px);opacity:0}}
+.cave-water {filter:drop-shadow(0 0 3px #175159)}
+.cave-study figure {padding:5px}
+.cave-study figure>div::before {position:absolute;content:'';right:0;top:0;bottom:0;width:12px;background:repeating-linear-gradient(to bottom,#fff4d5 0 1px,transparent 1px 5%);z-index:2}
+.cave-study .depth-rule div {background:linear-gradient(90deg,#f1c16b,#fff4d1,#f1c16b);box-shadow:0 1px 3px #76291c}
+.cave-study .depth-rule span {right:0;border:1px solid #f8e3aa;box-shadow:0 2px 4px #31180977}
+.research-pages button.karst-pin {outline:1px solid #bc935a9e;outline-offset:-4px;box-shadow:0 3px 12px #24140e61;border-radius:2px;font-family:var(--font-serif);padding-inline:14px}
+.cave-study article {background:linear-gradient(#efe7d2a3,transparent);padding:0 5% 12px;border-top:2px solid #936939}
+.cave-study article>div button {flex:1}
+.cave-study article section p:last-child {color:#165548;background:#3773610e;border-left:2px solid #38665a;padding:10px 12px}
+.cave-study .folio-button,.compare-altitude .folio-button {background:#124e45;color:#fff7dd;border:3px double #e2cd9c}
+.ridge-plate {margin:12px 0;background:linear-gradient(#ebead6,#fffaf1)}
+.ridge-plate::before {opacity:.10}
+.ridge-plate svg {cursor:crosshair;display:block}
+.height-study output {color:var(--geo-mountain);font-weight:600}
+.compare-altitude {color:var(--text-secondary);font-size:14px}
+.compare-altitude button {flex:none}
+.compare-altitude button[aria-pressed=true] {background:#8f3423}
+.height-study .elevation-travel {max-width:none;margin-top:4px}
+.height-study .elevation-travel button {border:1px solid #9d7a4459;border-radius:50%;width:36px;height:36px;justify-self:center}
+.survey-study dl {background:linear-gradient(90deg,#fffaedeb,#f9f2e0d6),url(/assets/east.webp) center 53%/cover}
+.survey-study dl dt {font:600 16px/1.65 var(--font-serif);color:var(--geo-mountain)}
+.survey-study dl dd.text-2xl {font-size:clamp(23px,2.5vw,39px);margin:6px 0}
+.survey-study dl dd:last-child {font-size:14px}
+.survey-study h3::before {content:'◆';color:#a23f26;font-size:12px;margin-right:10px;vertical-align:middle}
+.survey-years {background:linear-gradient(#fff8e7e0,#f5efdbdb),url(/assets/west.webp) center 50%/cover}
+.survey-years button {font-family:var(--font-serif);font-weight:600;border-right:1px solid #8e6d341a}
+.survey-years button:disabled {opacity:.58}
+.survey-years button>span:first-of-type {height:42px;width:84%}
+.survey-years button>span:first-of-type span {clip-path:polygon(0 100%,18% 64%,27% 72%,50% 0,62% 48%,70% 36%,100% 100%);background:linear-gradient(#10453e,#5086759e)}
+.survey-years button[aria-expanded=true]>span:first-of-type span,.survey-years button:enabled:hover>span:first-of-type span {background:linear-gradient(#922f22,#c78852)}
+.survey-study .survey-bar {height:10px;background:#c9ba982e}
+.survey-study .survey-bar span {height:100%;transform:none;translate:none;background:linear-gradient(90deg,#659584,#154b43);border-right:3px solid #b7873d}
+.survey-study button:hover .survey-bar span {background:#983c26}
+@media(max-width:760px) {
+  .water-modes {gap:10px}
+  .river-legend {font-size:13px;gap:8px}
+  .river-legend span::before {width:16px;margin-right:4px}
+  .river-legend small {display:none}
+  .river-study .river-actions {gap:0;font-size:13px}
+  .river-actions .folio-tab {padding-inline:10px}
+  .river-actions input {display:none}
+  .river-actions span {max-width:57%}
+  .river-sketch button {padding:9px 10px}
+  .river-caption {gap:8px}
+  .river-caption p {order:3;flex-basis:100%}
+  .river-caption button {margin-left:auto}
+  .river-sketch button i {width:50px;bottom:90%}
+  .compare-altitude {gap:10px;font-size:13px}
+  .compare-altitude span {flex:1}
+  .cave-study .karst-pin.folio-tab {padding:4px 7px;font-size:12px}
+  .research-pages .river-places button {font-size:15px}
+  .height-study output {font-size:14px;line-height:1.7}
+  .survey-study h3 small {display:block;margin-left:22px}
+
+}
+
+.river-sketch button {white-space:nowrap}
+.river-sketch button:nth-of-type(1) i {width:clamp(48px,13vh,76px)}
+.river-sketch button:nth-of-type(3) i {width:clamp(42px,8vh,62px)}
+.river-sketch button:nth-of-type(4) i {left:84%;width:clamp(48px,10vh,92px)}
+.river-sketch .min-key {left:83%}
+.west-study {display:grid;grid-template-columns:minmax(260px,40%) 1fr;align-items:center;gap:clamp(16px,2vw,38px);margin-top:14px}
+.west-study>svg {width:100%;background:#c3d9d3;max-height:420px}
+.west-study circle {transition:r .2s,fill .2s}
+.west-phases {display:flex;border-block:1px solid var(--border-subtle)}
+.west-phases button {flex:1;font:600 16px/1.65 var(--font-serif);padding:10px 4px}
+.west-phases small {display:block;font-size:14px}
+.west-study p {margin:14px 0;font-size:14px;color:var(--text-secondary)}
+.west-stops {display:flex;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border-subtle);gap:6px}
+.west-stops button {font:15px/1.5 var(--font-serif);padding:7px 10px;color:var(--geo-mountain);background:#205d500b}
+.west-stops button:hover {background:#205d5020}
+.west-stops button[aria-pressed=true] {background:#8d3322;color:#fff4db}
+@media(max-width:950px) {
+  .west-study {grid-template-columns:1fr}
+  .west-study>svg {max-width:490px;margin:auto}
+  .river-sketch .jinsha-key {left:11%}
+  .river-sketch button:nth-of-type(1) i,.river-sketch button:nth-of-type(3) i,.river-sketch button:nth-of-type(4) i {width:52px}
 }

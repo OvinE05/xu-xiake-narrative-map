@@ -1,3 +1,4 @@
+import { ThenAndNow } from './FieldNotes';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Passage } from '../../state/journey';
 import { X } from 'lucide-react';
@@ -8,6 +9,7 @@ import { useDialogFocus } from '../../hooks/useDialogFocus';
 import type { GalleryPhoto } from '../social/HdPhotoLightbox';
 
 interface AnchorInspectorDrawerProps {
+  onFilm: () => void;
   onStory?:()=>void;
   anchor: AnchorFeature | null;
   extraExcerpt?: AnchorExtraExcerpt | null;
@@ -43,7 +45,7 @@ const COMPANION_LABEL = {
 };
 
 export function AnchorInspectorDrawer({
-  onStory,
+  onStory, onFilm,
   anchor,
   extraExcerpt,
   matchedInterlude,
@@ -61,7 +63,7 @@ export function AnchorInspectorDrawer({
   stampedIds,
   onToggleStamp,
 }: AnchorInspectorDrawerProps) {
-  const [activeTab, setActiveTab] = useState<'diary' | 'science' | 'modern'>('diary');
+  const [activeTab, setActiveTab] = useState<'diary' | 'science' | 'modern'>('modern');
   const [showVernacular, setShowVernacular] = useState(true);
   const [heroPhotoIdx, setHeroPhotoIdx] = useState(0);
 
@@ -205,6 +207,7 @@ export function AnchorInspectorDrawer({
                 <ResponsiveImage src={activeHeroPhoto.url} alt={activeHeroPhoto.caption} className="h-32 w-full md:h-44" />
                 <button type="button" onClick={() => onOpenGallery(heroPhotoIdx)}
                   aria-label={`查看图像：${activeHeroPhoto.caption}`} className="absolute inset-0 cursor-zoom-in" />
+                <button type="button" onClick={onFilm} className="hero-film">▶　看影像</button>
                 {gallery.length > 1 && (
                   <div className="absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-black/60 to-transparent pt-2">
                     {gallery.map((photo, index) => (
@@ -228,11 +231,15 @@ export function AnchorInspectorDrawer({
             {onStory && <button type="button" className="folio-link" onClick={onStory}>从这里展开行旅长卷 →</button>}
           </header>
           <nav aria-label="详录栏目" className="sticky top-0 z-10 flex border-y border-[var(--border-subtle)] bg-[var(--bg-panel-solid)] px-4 md:px-5">
-            {([['diary', '行纪'], ['science', '地貌'], ['modern', '古今']] as const).map(([tab, label]) => (
+            {([['modern', '古今对读'], ['diary', '行纪'], ['science', '地貌']] as const).map(([tab, label]) => (
               <button key={tab} type="button" aria-pressed={activeTab === tab} onClick={e => {
                   const viewport = scrollRef.current;
                   const bar = e.currentTarget.parentElement;
-                  if (viewport && bar) viewport.scrollTop = Math.min(viewport.scrollTop, bar.offsetTop);
+                  if (viewport && bar) {
+                    // Sticky 导航吸顶后 offsetTop 随滚动变化，使用正文起点定位。
+                    const body = bar.nextElementSibling as HTMLElement;
+                    viewport.scrollTop = body.offsetTop - bar.offsetHeight;
+                  }
                   setActiveTab(tab);
                 }} className="folio-tab px-4">
                 {label}
@@ -307,6 +314,7 @@ export function AnchorInspectorDrawer({
 
             {activeTab === 'modern' && (
               <>
+                <ThenAndNow anchor={anchor} onFilm={onFilm} />
                 {gallery.length > 0 && (
                   <section>
                     <h3 className="folio-heading mb-2">图像资料</h3>
@@ -321,17 +329,6 @@ export function AnchorInspectorDrawer({
                     </div>
                   </section>
                 )}
-                <section className="folio-rule pt-3">
-                  <h3 className="folio-heading">古今地名</h3>
-                  <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3">
-                    <dt className="text-[var(--text-secondary)]">古名</dt><dd className="font-serif-cn">{p.ancientName}</dd>
-                    <dt className="text-[var(--text-secondary)]">今名</dt><dd>{p.modernName}</dd>
-                  </dl>
-                </section>
-                <section>
-                  <h3 className="folio-heading">今日风貌</h3>
-                  <p className="folio-copy mt-1">{p.modernComparison.scenicOrTransport}</p>
-                </section>
                 <section className="folio-rule pt-3">
                   <h3 className="folio-heading">坐标考订</h3>
                   <div className="mt-1 flex flex-wrap gap-x-3">

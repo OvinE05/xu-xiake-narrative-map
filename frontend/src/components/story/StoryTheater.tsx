@@ -97,6 +97,7 @@ interface StoryTheaterProps {
   onSkipPassage: () => void;
   onReplayInterlude: (interlude: JourneyInterlude) => void;
   onOpenDetailCard: () => void;
+  onFilm: () => void;
   onOpenGallery?: (initialIndex?: number) => void;
   onOpenPoster: () => void;
   onReadingChange: (open: boolean) => void;
@@ -118,7 +119,7 @@ export function StoryTheater({
   matchedInterlude,
   onSelectAnchor, onTravel, onReturnHome, passage, onSkipPassage,
   onReplayInterlude,
-  onOpenDetailCard,
+  onOpenDetailCard, onFilm,
   onOpenGallery,
   onOpenPoster,
   onReadingChange,
@@ -254,6 +255,7 @@ export function StoryTheater({
             <p className="folio-copy">{p.xiakeObservation}</p>
             <div className="leaf-links">
               <button type="button" className="folio-link" onClick={onOpenDetailCard}>古今详录 <ChevronRight size={15} /></button>
+              <button type="button" className="folio-link" onClick={onFilm}><Play size={14} />看影像</button>
               {extraExcerpt && <button type="button" className="folio-link" aria-expanded={showFullSource}
                 onClick={() => setShowFullSource(!showFullSource)}>
                 {showFullSource ? '收起原文' : '原文扩读'} {showFullSource ? <ChevronUp size={15} /> : <ChevronDown size={15} />}

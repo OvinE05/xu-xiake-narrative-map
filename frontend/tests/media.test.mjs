@@ -108,3 +108,18 @@ test('逐站核对发布图册、清单、旧版封面及全部尺寸，拦截�
     }
   }
 });
+
+test('行旅影像逐站对应，均有独立的古今对读与视频编号', () => {
+  const notes = json('src/state/fieldNotes.json');
+  const ids = json('public/data/anchors.geojson').features.map(a => a.id);
+  assert.deepEqual(Object.keys(notes).sort(), ids.sort());
+  const videos = new Set();
+  for (const id of ids) {
+    const { bvid, past, present, label, theme, scope } = notes[id];
+    assert.match(bvid, /^BV[0-9A-Za-z]{10}$/);
+    assert.ok(past && present && past !== present && label && theme, id);
+    assert.ok(['景点', '区域'].includes(scope), id);
+    assert.ok(!videos.has(bvid), id);
+    videos.add(bvid);
+  }
+});

@@ -1,9 +1,11 @@
+import { reliefPoint, ReliefBase } from '../map/FallbackMap';
+import { CaveWater, RiverSketch } from './WaterStudy';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 import { ResponsiveImage } from '../common/ResponsiveImage';
 import { ChevronLeft, ChevronRight, MoveHorizontal, X } from 'lucide-react';
 import './labs.css';
-import { paintPosition } from '../story/waypoints';
+import { names, paintPosition } from '../story/waypoints';
 import { createParchmentMapStyle } from '../../map/parchmentStyle';
 import type { AnchorFeature, BiographyMilestone, ThemeCategory, TravelPhase } from '../../types/xiake';
 import { useAtlasData } from '../../hooks/useAtlasData';
@@ -148,7 +150,7 @@ function positionPins(map: maplibregl.Map, overlay: HTMLDivElement, split: numbe
     const el = overlay.children[i] as HTMLDivElement;
     const { x, y } = map.project(pin.coords);
     el.hidden = x < 0 || x > w || y < 0 || y > h ||
-      (pin.side === 'left' && split === 0) || (pin.side === 'right' && split === 100);
+      (pin.side === 'left' && x > splitX) || (pin.side === 'right' && x < splitX);
     if (el.hidden) return;
     el.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
     const label = el.firstElementChild as HTMLButtonElement;
@@ -197,6 +199,7 @@ function RiverSplitLab({ anchors, onJumpToAnchorOnMap }:
   const lijiang = anchors.find((a) => a.properties.id === 'anh_1639_lijiang_mufu');
   const rivers = useAtlasData<RiverPoint[][][]>('/data/river_debate.geojson', true, upstreamPaths);
   const paths = rivers.data;
+  const [illustrated, setIllustrated] = useState(false);
   const [mapFailed, setMapFailed] = useState(false);
   const [replay, setReplay] = useState(0);
   const trace = useRef<SVGSVGElement>(null);
@@ -250,7 +253,7 @@ function RiverSplitLab({ anchors, onJumpToAnchorOnMap }:
 
   // 与主图同在布局阶段释放上下文，保证切换时先销毁旧地图。
   useLayoutEffect(() => {
-    if (mapFailed || !leftRef.current || !rightRef.current) return;
+    if (illustrated || mapFailed || !leftRef.current || !rightRef.current) return;
 
     // 金沙江在西、岷江在东。对半展开时，让两条主线同时落在各自可见的一侧。
     const rightStyle = createParchmentMapStyle(false, 'yugong');
@@ -259,28 +262,31 @@ function RiverSplitLab({ anchors, onJumpToAnchorOnMap }:
       {
         id: 'old-theory-casing',
         type: 'line',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
         source: 'debate-old',
         filter: ['in', ['get', 'name'], ['literal', ['Min', 'Min Upper']]],
         paint: {
           'line-color': '#FAF5E8',
-          'line-width': 8,
+          'line-width': 7,
           'line-opacity': 0.72,
         },
       },
       {
         id: 'old-theory-line',
         type: 'line',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
         source: 'debate-old',
         filter: ['in', ['get', 'name'], ['literal', ['Min', 'Min Upper']]],
         paint: {
           'line-color': '#9E2A22',
-          'line-width': 4.4,
-          'line-dasharray': [2.2, 1.3],
+          'line-width': 3.4,
+          'line-dasharray': [3, 1.6],
         },
       },
       {
         id: 'downstream-shared-old',
         type: 'line',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
         source: 'debate-old',
         filter: ['all', ['==', ['get', 'role'], 'xiake_true_source'], ['==', ['get', 'name'], 'Chang Jiang']],
         paint: {
@@ -292,6 +298,7 @@ function RiverSplitLab({ anchors, onJumpToAnchorOnMap }:
       {
         id: 'jinsha-mist-ignored',
         type: 'line',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
         source: 'debate-old',
         filter: ['all', ['==', ['get', 'role'], 'xiake_true_source'], ['!=', ['get', 'name'], 'Chang Jiang']],
         paint: {
@@ -309,24 +316,27 @@ function RiverSplitLab({ anchors, onJumpToAnchorOnMap }:
       {
         id: 'true-source-casing',
         type: 'line',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
         source: 'debate-new',
         filter: ['==', ['get', 'role'], 'xiake_true_source'],
         paint: {
           'line-color': '#FAF5E8',
-          'line-width': 8,
+          'line-width': 7,
           'line-opacity': 0.78,
         },
       },
       {
         id: 'true-source-line',
         type: 'line',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
         source: 'debate-new',
         filter: ['==', ['get', 'role'], 'xiake_true_source'],
-        paint: { 'line-color': '#284966', 'line-width': 4.4 },
+        paint: { 'line-color': '#125852', 'line-width': 3.8 },
       },
       {
         id: 'min-tributary-new',
         type: 'line',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
         source: 'debate-new',
         filter: ['==', ['get', 'role'], 'yugong_old_theory'],
         paint: {
@@ -338,6 +348,7 @@ function RiverSplitLab({ anchors, onJumpToAnchorOnMap }:
       {
         id: 'yellow-ref-line',
         type: 'line',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
         source: 'debate-new',
         filter: ['==', ['get', 'role'], 'yellow_river_ref'],
         paint: {
@@ -431,7 +442,7 @@ function RiverSplitLab({ anchors, onJumpToAnchorOnMap }:
       leftMapRef.current = null;
       rightMapRef.current = null;
     };
-  }, [flyBothTo, mapFailed]);
+  }, [flyBothTo, mapFailed, illustrated]);
 
   useEffect(() => {
     const map = leftMapRef.current;
@@ -455,14 +466,33 @@ function RiverSplitLab({ anchors, onJumpToAnchorOnMap }:
     };
   }, [paths, replay]);
 
-  if (mapFailed) {
-    return (
-      <div className="flex min-h-full items-center justify-center gap-4">
-        <p role="status">双图暂不可用</p>
-        <button type="button" className="folio-button" onClick={() => setMapFailed(false)}>重试</button>
+  const modes = (
+    <div className="water-modes">
+      <div>
+        <button type="button" className="folio-tab" aria-pressed={!illustrated && !mapFailed}
+          onClick={() => { setIllustrated(false); setMapFailed(false); }}>{mapFailed ? '重试舆图' : '卷帘对照'}</button>
+        <button type="button" className="folio-tab" aria-pressed={illustrated || mapFailed}
+          onClick={() => {
+            if (illustrated || mapFailed) return;
+            setReplay(0);
+            setActiveNode(RIVER_FOCUS_NODES[3]);
+            applySplitPctDOM(50, true);
+            setIllustrated(true);
+          }}>水系图解</button>
       </div>
-    );
-  }
+      <div className="river-legend">
+        <span>岷江 · 不及千里</span><span>金沙江 · 二千余里</span>
+        <small>据《溯江纪源》</small>
+      </div>
+    </div>
+  );
+  if (mapFailed || illustrated) return (
+    <div className="river-study">
+      {modes}
+      {mapFailed && <p role="status">三维舆图不可用，已切换到水系图解。</p>}
+      <RiverSketch />
+    </div>
+  );
 
   const startTrace = () => {
     if (!paths) return;
@@ -475,22 +505,7 @@ function RiverSplitLab({ anchors, onJumpToAnchorOnMap }:
 
   return (
     <div className="river-study flex min-h-full flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <button type="button" className="folio-primary" disabled={!paths} onClick={startTrace}>{replay ? '重播溯源' : '从叙州溯源'}</button>
-        {rivers.failed && <button type="button" className="folio-link" onClick={rivers.retry}>重载河道</button>}
-        <div className="grid min-w-[min(100%,15rem)] flex-1 grid-cols-[auto_1fr] items-center gap-x-3 font-serif-cn">
-          {['岷江：不及千里', '金沙江：二千余里'].map((label, i) => (
-            <div key={label} className="contents">
-              <span>{label}</span>
-              <span className="flex items-center text-xs" style={{ color: i ? '#284966' : '#9E2A22' }}>
-                <span className="border-t-2 border-current" style={{ width: i ? '88%' : '44%' }} />
-                {i ? '›' : '‹'}
-              </span>
-            </div>
-          ))}
-        </div>
-        <span className="text-[var(--text-secondary)] text-sm">据《溯江纪源》</span>
-      </div>
+      {modes}
       <div ref={containerRef} className="river-frame relative flex-1 overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
         <div ref={leftClipRef} className={`absolute inset-0 isolate ${dragging ? 'pointer-events-none' : ''}`}
           style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}>
@@ -502,7 +517,7 @@ function RiverSplitLab({ anchors, onJumpToAnchorOnMap }:
         </div>
         {replay > 0 && (
           <svg key={replay} ref={trace} aria-label="自叙州上溯岷江与金沙江" className="pointer-events-none absolute inset-0 size-full bg-[var(--bg-panel-solid)]/60">
-            {['#9E2A22', '#284966'].map((color) => (
+            {['#9E2A22', '#125852'].map((color) => (
               <path key={color} className="river-trace" pathLength="1" fill="none" stroke={color} strokeWidth="4" strokeLinecap="round" />
             ))}
           </svg>
@@ -529,7 +544,7 @@ function RiverSplitLab({ anchors, onJumpToAnchorOnMap }:
             </svg>
           </figure>
         )}
-        {!replay && splitPct > 20 && <span className="river-source left-2 text-[var(--geo-water)]">实勘 · 金沙江</span>}
+        {!replay && splitPct > 20 && <span className="river-source left-2 text-[var(--geo-water)]">新说 · 金沙江</span>}
         {!replay && splitPct < 80 && <span className="river-source right-2 text-[var(--accent-cinnabar)]">旧说 · 岷江</span>}
 
         {replay > 0 && <button type="button" className="folio-button absolute right-2 top-2 bg-[var(--bg-panel-solid)]"
@@ -573,20 +588,26 @@ function RiverSplitLab({ anchors, onJumpToAnchorOnMap }:
         </div>
       </div>
 
-      <div hidden={!!replay} className="flex flex-wrap items-center justify-between gap-x-4">
+      <div className="river-actions flex flex-wrap items-center justify-between gap-x-4">
+        <button type="button" className="folio-primary" disabled={!paths} onClick={startTrace}>{replay ? '重播溯源' : '从叙州溯源'}</button>
+        {rivers.failed && <button type="button" className="folio-link" onClick={rivers.retry}>重载河道</button>}
+        {replay > 0 ? <span>从三江口逆流而上 · 朱线为岷江，青线为金沙江</span> : <>
+
         <div className="flex">
-          {([['实勘', 100], ['对半', 50], ['旧说', 0]] as const).map(([label, pct]) => (
+          {([['新说', 100], ['对半', 50], ['旧说', 0]] as const).map(([label, pct]) => (
             <button key={label} type="button" aria-pressed={splitPct === pct} className="folio-tab"
               onClick={() => applySplitPctDOM(pct, true)}>{label}</button>
           ))}
         </div>
         <input type="range" min={0} max={100} value={Math.round(splitPct)} aria-label="卷帘比例"
           onChange={(event) => applySplitPctDOM(Number(event.target.value), true)} className="w-24" />
+        </>}
       </div>
-      <div className="folio-rule grid grid-cols-2 sm:grid-cols-4">
-        {RIVER_FOCUS_NODES.map((node) => (
+      <div className="river-places folio-rule grid grid-cols-2 sm:grid-cols-4">
+        {RIVER_FOCUS_NODES.map((node,i) => (
           <button key={node.id} type="button" aria-pressed={activeNode.id === node.id} onClick={() => flyBothTo(node)}
             className="folio-tab flex flex-col items-start whitespace-normal border-l border-[var(--border-subtle)] first:border-0 px-3 py-2">
+            <i aria-hidden="true" style={{backgroundPosition:paintPosition([15,23,1,17][i])}} />
             <span className="font-serif-cn font-semibold">{node.name}</span>
             <span className="text-[var(--text-secondary)]">{node.desc} · {node.elev}</span>
           </button>
@@ -650,7 +671,7 @@ function KarstCrossSectionLab({
   const jumpAnchor = anchors.find((anchor) => anchor.properties.id === activeStratum.jumpAnchorId);
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr] lg:gap-9">
+    <div className="cave-study grid items-start gap-6 lg:grid-cols-[3fr_2fr] lg:gap-9">
       <div className="min-w-0">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-x-2">
           <h3 className="folio-heading">岩溶水路</h3>
@@ -685,21 +706,16 @@ function KarstCrossSectionLab({
                 style={{ top: low + '%', bottom: Math.max(0, 99 - high) + '%',
                   backgroundColor: i === layer ? 'rgb(255 244 198 / 10%)' : 'rgb(26 20 14 / 22%)' }} />
             ))}
-            {flowRun > 0 && (
-              <svg aria-hidden="true" viewBox="0 0 1376 768" className="karst-flow absolute inset-0 size-full pointer-events-none">
-                <path pathLength={1} d="M1320 304 Q1260 292 1152 325 Q1104 337 1096 398 L1085 609 Q1085 641 976 629 C765 609 709 805 406 674 S356 651 10 540" />
-                <path pathLength={1} d="M732 150 Q718 259 697 308 L675 350 L660 367 L660 440" />
-              </svg>
-            )}
+            {flowRun > 0 && <CaveWater />}
             {KARST_STRATA.map((stratum) => (
               <button key={stratum.id} type="button" aria-pressed={activeStratum.id === stratum.id}
                 onClick={() => moveTo(stratum.defaultDepth)}
                 style={{ left: `${stratum.hotspot.x}%`, top: `${stratum.hotspot.y}%` }}
-                className="karst-pin folio-tab absolute z-10 -translate-x-1/2 -translate-y-1/2 bg-[var(--bg-panel-solid)] font-serif-cn">
+                className="karst-pin folio-tab absolute z-20 -translate-x-1/2 -translate-y-1/2 bg-[var(--bg-panel-solid)] font-serif-cn">
                 {stratum.hotspot.label}
               </button>
             ))}
-            <div className="pointer-events-none absolute inset-0 z-10"
+            <div className="depth-rule pointer-events-none absolute inset-0 z-10"
               style={{ transition: dragging ? 'none' : 'transform 140ms ease-out', transform: `translate3d(0, ${depthPct}%, 0)` }}>
               <div className="-translate-y-1/2 h-0.5 bg-[var(--accent-cinnabar)] shadow-[0_1px_0_#fff8]" />
               <span className="absolute right-0 top-0 -translate-y-1/2 bg-[var(--accent-cinnabar)] px-2 text-white">↕</span>
@@ -752,6 +768,7 @@ const phaseColors = ['var(--geo-mountain)', 'var(--geo-water)', 'var(--accent-ci
 function ElevationSandtableLab({ anchors, onJumpToAnchorOnMap }:
   Pick<EmpiricalLabsModalProps, 'anchors' | 'onJumpToAnchorOnMap'>) {
   const [selectedId, setSelectedId] = useState('anh_1639_dali_cangshan');
+  const [reference, setReference] = useState<AnchorFeature | null>(null);
   const [byYear, setByYear] = useState(false);
   const [focus, setFocus] = useState<TravelPhase | null>(null);
   const [hovered, setHovered] = useState<AnchorFeature | null>(null);
@@ -798,10 +815,20 @@ function ElevationSandtableLab({ anchors, onJumpToAnchorOnMap }:
   const delta = prior != null && r.elevationMeters != null ? r.elevationMeters - prior : null;
   const cursor = points.find((point) => point.anchor === reading)!;
   const p = selected.properties;
+  const base = reference?.properties;
+  const difference = (r.elevationMeters ?? 0) - (base?.elevationMeters ?? 0);
+  // 连接采样点时只在两端之间过渡，不增加虚构的高峰。
+  const ridge = points.map(({x,y},i) => {
+    if (!i) return 'M' + x + ' ' + y;
+    const last = points[i-1];
+    const mid = (x+last.x)/2;
+    return 'C' + mid + ' ' + last.y + ' ' + mid + ' ' + y + ' ' + x + ' ' + y;
+  }).join(' ');
+  const wash = ridge + ' V' + bottom + ' H' + points[0].x + 'Z';
   const cover = p.modernComparison.gallery?.[0]?.url || p.modernComparison.imageUrl;
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="height-study mx-auto max-w-6xl">
       <div className="flex flex-wrap items-center justify-between gap-x-4">
         <div className="flex">
           {['按站序', '按年份'].map((text, i) => (
@@ -814,8 +841,18 @@ function ElevationSandtableLab({ anchors, onJumpToAnchorOnMap }:
           {r.year} · {r.ancientName.split('（')[0]} · {r.elevationMeters ?? '—'} m · 较前站 {delta == null ? '—' : (delta > 0 ? '+' : '') + delta + ' m'}
         </output>
       </div>
-      <div ref={viewport} className="scroll-parchment overflow-x-auto">
-        <svg viewBox="0 0 960 315" className="w-full min-w-[700px]" aria-label="行旅海拔折线图"
+      <div ref={viewport} className="ink-plate ridge-plate scroll-parchment overflow-x-auto">
+        <svg viewBox="0 0 960 315"
+          onClick={event => {
+            if ((event.target as Element).closest('[role=button]')) return;
+            const matrix = event.currentTarget.getScreenCTM();
+            if (!matrix) return;
+            const local = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+            if (local.x < left || local.x > right || local.y < top || local.y > bottom) return;
+            const nearest = points.reduce((a,b) => Math.abs(a.x-local.x) < Math.abs(b.x-local.x) ? a : b);
+            setSelectedId(nearest.anchor.properties.id);
+            setHovered(null);
+          }} className="w-full min-w-[700px]" aria-label="行旅海拔折线图"
           onPointerLeave={() => setHovered(null)}
           onPointerMove={(event) => {
             const matrix = event.currentTarget.getScreenCTM();
@@ -864,13 +901,17 @@ function ElevationSandtableLab({ anchors, onJumpToAnchorOnMap }:
               <stop offset="1" stopColor="var(--geo-mountain)" stopOpacity=".035" />
             </linearGradient>
           </defs>
-          <polygon points={points[0].x+','+bottom+' '+points.map(({ x, y }) => x + ',' + y).join(' ')+' '+points.at(-1)!.x+','+bottom}
-            fill="url(#ridge-wash)" pointerEvents="none" />
-          <polyline points={points.map(({ x, y }) => x + ',' + y).join(' ')} fill="none" stroke="var(--geo-mountain)" strokeWidth="2" pointerEvents="none" />
-          {hovered && (
-            <path stroke="var(--accent-cinnabar)" strokeDasharray="3 4" opacity=".72" pointerEvents="none"
+          <clipPath id="mountain-profile"><path d={wash} /></clipPath>
+          <image href="/assets/west.webp" x={left} y={top} width={right-left} height={bottom-top}
+            preserveAspectRatio="xMidYMid slice" opacity=".67" clipPath="url(#mountain-profile)" pointerEvents="none" />
+          <path d={wash} fill="url(#ridge-wash)" pointerEvents="none" />
+          <path d={ridge} stroke="#fff9e5" strokeWidth="6" fill="none" pointerEvents="none"/>
+          <path d={ridge} stroke="#14584f" strokeWidth="2.6" fill="none" pointerEvents="none"/>
+          {base && <path stroke="#995714" strokeWidth="1.6" pointerEvents="none" strokeDasharray="7 3"
+            d={`M${left} ${yAt(base.elevationMeters ?? 0)}H${right}`} />}
+          <circle cx={cursor.x} cy={cursor.y} r="10" stroke="#a43a24" fill="#f6b37855" pointerEvents="none"/>
+          <path stroke="var(--accent-cinnabar)" strokeDasharray="3 4" opacity=".72" pointerEvents="none"
               d={`M${left} ${cursor.y}H${right} M${cursor.x} ${top}V${bottom}`} />
-          )}
           {points.map(({ anchor, x, y }) => {
             const props = anchor.properties;
             const active = anchor === reading;
@@ -901,6 +942,15 @@ function ElevationSandtableLab({ anchors, onJumpToAnchorOnMap }:
         </svg>
       </div>
 
+      <div className="compare-altitude">
+        <button type="button" className="folio-button" aria-pressed={!!reference}
+          onClick={() => { setHovered(null); setReference(reference ? null : selected); }}>
+          {reference ? '取消对照' : '固定此站比高'}
+        </button>
+        {base ? <span>以{base.ancientName.split('（')[0]}（{base.elevationMeters} m）为准，{r.ancientName.split('（')[0]}
+          {difference === 0 ? '与之等高' : (difference > 0 ? '高 ' : '低 ') + Math.abs(difference) + ' m'}</span>
+          : <span>点击峰线选站，固定一站后可比较两地海拔。曲线连接各站参考值。</span>}
+      </div>
       <div className="elevation-travel">
         <button type="button" aria-label="上一处高程" disabled={selected === visible[0]}
           onClick={() => { setHovered(null); setSelectedId(visible[visible.indexOf(selected) - 1].properties.id); }}>
@@ -949,13 +999,69 @@ const CATEGORY_LABELS: Array<{ id: ThemeCategory; label: string }> = [
 function DistributionBar({ count, total }: { count: number; total: number }) {
   return (
     <>
-      <span className="h-px w-full bg-[var(--border-subtle)]" aria-hidden="true">
+      <span className="survey-bar h-px w-full bg-[var(--border-subtle)]" aria-hidden="true">
         <span className="block h-[3px] -translate-y-px bg-[var(--text-secondary)]" style={{ width: `${(count / Math.max(1, total)) * 100}%` }} />
       </span>
       <span className="whitespace-nowrap text-right">{count} 处</span>
     </>
   );
 }
+function WestwardStudy({ anchors, medians, jump }: {
+  anchors: AnchorFeature[];
+  medians: (number | null)[];
+  jump: (anchor: AnchorFeature) => void;
+}) {
+  const [phase, changePhase] = useState(2);
+  const [highlight, highlightStop] = useState<AnchorFeature | null>(null);
+  const stops = anchors.filter(a => a.properties.phase === phases[phase]);
+  const median = medians[phase];
+  const x = median == null ? null : reliefPoint([median, 0])[0];
+  const focus = highlight && stops.includes(highlight) ? highlight : stops[0];
+  return (
+    <section>
+      <h3 className="folio-heading">行旅重心西移 <small className="font-normal text-[var(--text-secondary)]">切换分期，比较各期收录地的经度中位数</small></h3>
+      <div className="west-study">
+        <svg className="ink-plate" viewBox="98 315 590 470" aria-label="三期游踪分布与经度中位线">
+          <ReliefBase />
+          {x !== null && <>
+            <path d={`M${x} 315 V785`} stroke="#92361d" strokeWidth="2" strokeDasharray="6 6" />
+            <text x={x} y={350} textAnchor="middle" fill="#812518" fontSize="20" stroke="#fbf0db" strokeWidth="5" paintOrder="stroke">{median?.toFixed(1)}°E</text>
+          </>}
+          {anchors.map(a => {
+            const [cx,cy] = reliefPoint(a.geometry.coordinates);
+            const current = a.properties.phase === phases[phase];
+            return <circle key={a.id} cx={cx} cy={cy} r={current ? 7 : 4} stroke="#fff2db" strokeWidth="2"
+              fill={current ? '#105146' : '#98856c'} opacity={current ? 1 : .65} style={{cursor:'pointer'}}
+              onClick={() => { changePhase(phases.indexOf(a.properties.phase)); highlightStop(a); }}>
+              <title>{a.properties.year} · {a.properties.ancientName}</title>
+            </circle>;
+          })}
+          {focus && <circle cx={reliefPoint(focus.geometry.coordinates)[0]} cy={reliefPoint(focus.geometry.coordinates)[1]}
+            r="11" stroke="#ffedd1" strokeWidth="3" fill="#a23b23" pointerEvents="none" />}
+        </svg>
+        <div>
+          <div className="west-phases">
+            {phases.map((item,i) => (
+              <button type="button" className="folio-tab" aria-pressed={phase===i} key={item}
+                onClick={() => { changePhase(i); highlightStop(null); }}>
+                {PHASE_META[item].shortLabel}<small>{medians[i]?.toFixed(1)}°E</small>
+              </button>
+            ))}
+          </div>
+          <p>{PHASE_META[phases[phase]].years}　·　{stops.length} 站　·　朱线标记经度中位数</p>
+          <div className="west-stops">
+            {stops.map(a => <button key={a.id} type="button" aria-pressed={focus === a}
+              onClick={() => highlightStop(a)}>{names[a.properties.sequence-1]}</button>)}
+          </div>
+          {focus && <button className="folio-link" type="button" onClick={() => jump(focus)}>
+            {focus.properties.year} · {focus.properties.ancientName.split('（')[0]}　前往舆图 →
+          </button>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function XiakeAnalyticsLab({
   anchors, biographyTimeline, onJumpToAnchorOnMap, onJumpToCategoryExplore,
 }: Pick<EmpiricalLabsModalProps, 'anchors' | 'biographyTimeline' | 'onJumpToAnchorOnMap' | 'onJumpToCategoryExplore'>) {
@@ -1052,7 +1158,7 @@ function XiakeAnalyticsLab({
   const openStops = analytics.years28.find(({ year }) => year === openedYear)?.list;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
+    <div className="survey-study mx-auto max-w-6xl space-y-8">
       <dl className="grid grid-cols-2 border-y border-[var(--border-subtle)] lg:grid-cols-4 [&>div]:px-4 [&>div]:py-3">
         <div>
           <dt>串联里程</dt>
@@ -1078,7 +1184,7 @@ function XiakeAnalyticsLab({
 
       <section>
         <h3 className="folio-heading mb-3">1613–1640 逐年行旅</h3>
-        <div className="grid grid-cols-4 border-t border-[var(--border-subtle)] sm:grid-cols-7 lg:grid-cols-14">
+        <div className="survey-years grid grid-cols-4 border-t border-[var(--border-subtle)] sm:grid-cols-7 lg:grid-cols-14">
           {analytics.years28.map(({ year, list }) => {
             const hasBio = !!yearNote(year);
             const label = list.length ? list.length + ' 处' : !hasBio ? '未收录' : year === 1640 ? '归里' : '侍母居丧';
@@ -1122,27 +1228,7 @@ function XiakeAnalyticsLab({
         )}
       </section>
 
-      <section>
-        <h3 className="folio-heading">行旅重心西移 <small className="font-normal text-[var(--text-secondary)]">各期收录地经度中位数</small></h3>
-        <div className="mt-2 grid grid-cols-[8rem_1fr] items-center gap-y-2 pr-5 tabular-nums">
-          <span />
-          <div className="relative h-6 border-b border-[var(--border-strong)]">
-            {[95, 100, 105, 110, 115, 120, 125].map((tick, i) => (
-              <span key={tick} className="absolute bottom-0 -translate-x-1/2 text-xs text-[var(--text-secondary)] after:mx-auto after:block after:h-1 after:w-px after:bg-current"
-                style={{ left: i / 6 * 100 + '%' }}>{tick}°</span>
-            ))}
-          </div>
-          {analytics.longitude.map((longitude, i) => longitude != null && (
-            <div key={phases[i]} className="contents">
-              <span className="text-[13px]">{['东南', '北游', '西南'][i]} · {longitude.toFixed(1)}°E</span>
-              <span className="relative h-px bg-[var(--border-subtle)]">
-                <span className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
-                  style={{ left: (longitude - 95) / 30 * 100 + '%', backgroundColor: phaseColors[i] }} />
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <WestwardStudy anchors={anchors} medians={analytics.longitude} jump={onJumpToAnchorOnMap} />
 
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
         <section>
@@ -1183,7 +1269,7 @@ export function EmpiricalLabsModal({
 }: EmpiricalLabsModalProps) {
 
   const studies = {
-    river: ['溯江纪源','两江之中，何者为源？','拖动分界线，对读岷江旧说与金沙江实勘。',5],
+    river: ['溯江纪源','两江之中，何者为源？','拖动分界线对照两说，或打开水系图解，循江上溯。',5],
     karst: ['喀斯特剖面','峰林之下，流水何往？','移动探尺，从地表峰丛进入石灰岩深处。',22],
     elevation: ['行旅高程','从海滨到高山','逐站对照海拔，读他在不同高度留下的记述。',15],
     analytics: ['行程总览','二十八年游踪','选择年份与专题，沿时间找回游记中的地点。',7]

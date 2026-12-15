@@ -1,3 +1,4 @@
+import { StationFilm } from './components/explore/FieldNotes';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
 import type { AnchorFeature, AnchorsCollection, AppMode, CitationsData, HistoricalSourcesBundle, JourneyInterlude, ThemeCategory, UiTheme } from './types/xiake';
 import type { MapInsets } from './components/map/XiakeMapCanvas';
@@ -37,7 +38,7 @@ const HdPhotoLightbox = lazy(() =>
 const STAMP_STORAGE_KEY = 'xiake_map_stamped_ids_v1';
 const THEME_STORAGE_KEY = 'xiake_ui_theme_v3';
 type Transit = Passage & { via: 'story' | 'drawer' | 'tour' | 'segment' | 'home' };
-type FocusLayer = 'lightbox' | 'interlude' | 'poster' | 'archive' | 'prologue' | 'inspector';
+type FocusLayer = 'film' | 'lightbox' | 'interlude' | 'poster' | 'archive' | 'prologue' | 'inspector';
 
 // matchToIds 也含跨年代的相似场景，只用于回看。顺读另核对出发站与到达站。
 const FEATURED_LEGS: Record<string, [string, string, string]> = {
@@ -202,6 +203,7 @@ export default function App() {
   const [storyReading, setStoryReading] = useState(false);
   const [drawerReading, setDrawerReading] = useState(false);
   const [activeInterlude, setActiveInterlude] = useState<InterludeView | null>(null);
+  const [film, setFilm] = useState<AnchorFeature | null>(null);
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [lightbox, setLightbox] = useState<{ anchor: AnchorFeature; index: number } | null>(null);
   const [posterAnchor, setPosterAnchor] = useState<AnchorFeature | null>(null);
@@ -249,7 +251,7 @@ export default function App() {
   const sound = showPrologue ? 'ridge'
     : musicFor(activeAnchor, scene, mode === 'labs' ? labTab : undefined);
   const audio = useAmbienceAudio(sound, !!archiveTab || !!finding || !!scene || (mode === 'story' && storyReading) ||
-    (inspectorOpen && drawerReading));
+    (inspectorOpen && drawerReading), !!film);
   useEffect(() => saveSession('xiake_no_motion', travelEnabled ? '0' : '1'), [travelEnabled]);
   useEffect(() => saveSession(SILENT_KEY, interludeEnabled ? '0' : '1'), [interludeEnabled]);
   const closeInterlude = useCallback(() => setActiveInterlude(null), []);
@@ -412,6 +414,13 @@ export default function App() {
     dispatch({ type: 'filters', filters: patch });
   };
 
+  const openFilm = () => {
+    if (!activeAnchor) return;
+    stopTravel();
+    saveFocus('film');
+    setFilm(activeAnchor);
+  };
+
   const openInspector = () => {
     if (!activeAnchor) return;
     if (!inspectorOpen) saveFocus('inspector');
@@ -485,7 +494,7 @@ export default function App() {
     setStampedIds((previous) => previous.includes(id) ? previous.filter((value) => value !== id) : [...previous, id]);
   };
 
-  const modalOpen = !!(finding || lightbox || activeInterlude?.variant === 'manual' || posterAnchor || archiveTab || showPrologue);
+  const modalOpen = !!(film || finding || lightbox || activeInterlude?.variant === 'manual' || posterAnchor || archiveTab || showPrologue);
   useEffect(() => {
     if (activeInterlude?.variant === 'auto' && (mode !== 'story' || activeAnchor !== activeInterlude.destination ||
         modalOpen || settingsOpen || measureMode || legendExpanded || regionsOpen || !interludeEnabled)) closeInterlude();
@@ -612,7 +621,7 @@ export default function App() {
 
   useEffect(() => {
     const onEscape = (event: KeyboardEvent) => {
-      if (finding) return;
+      if (finding || film) return;
       if (event.key === '/' && !event.isComposing && !event.altKey && !event.metaKey && !event.ctrlKey
           && !lightbox && !activeInterlude && !posterAnchor && !archiveTab && !settingsOpen
           && !(event.target instanceof HTMLElement && event.target.closest('input,textarea,select,[contenteditable]'))) {
@@ -648,7 +657,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onEscape, true);
     return () => window.removeEventListener('keydown', onEscape, true);
-  }, [finding, lightbox, activeInterlude, posterAnchor, archiveTab, passage, isPlaying, roaming, stopTravel, showPrologue, anchors.length, settingsOpen,
+  }, [film, finding, lightbox, activeInterlude, posterAnchor, archiveTab, passage, isPlaying, roaming, stopTravel, showPrologue, anchors.length, settingsOpen,
     drawerVisible, stopPickerOpen, regionsOpen, measureMode, legendExpanded, directoryOpen, mode, closeInterlude, leavePrologue]);
 
   if (!anchors.length && (!showPrologue || startup.failed)) {
@@ -766,7 +775,7 @@ export default function App() {
         {mode === 'story' && <ElevationTrail anchors={anchors} current={story.isEpilogue ? anchors.length : story.cursorSequence}
           onSeek={anchor=>{ closeMapTools(); setInspectorOpen(false); stopTravel(); setOverviewRevision(0); dispatch({ type: 'select', anchor }); }} />}
         {mode === 'story' && (
-          <StoryTheater onReadSource={id=>{stopTravel(); setFinding(id);}} passage={passage} onSkipPassage={skipPassage} stamped={!!activeAnchor && knownStamps.includes(activeAnchor.id)}
+          <StoryTheater onFilm={openFilm} onReadSource={id=>{stopTravel(); setFinding(id);}} passage={passage} onSkipPassage={skipPassage} stamped={!!activeAnchor && knownStamps.includes(activeAnchor.id)}
             onToggleStamp={toggleStamp} onOpenPoster={openPoster} onReadingChange={setStoryReading} mobileExpanded={storyExpanded}
             onExpandedChange={(open) => {
               closeInterlude();
@@ -830,7 +839,7 @@ export default function App() {
             onExpand={() => { stopTravel(); setActiveInterlude({ ...activeInterlude, variant: 'manual' }); }} />
         )}
         {drawerVisible && (
-          <AnchorInspectorDrawer onStory={mode==='explore'?()=>{
+          <AnchorInspectorDrawer onFilm={openFilm} onStory={mode==='explore'?()=>{
               stopTravel();changeMode('story');setStoryExpanded(true);selectAnchor(activeAnchor);
             }:undefined} onReadingChange={setDrawerReading} anchor={activeAnchor} extraExcerpt={activeExtraExcerpt} returnFocus={focusOrigins.current.inspector}
             matchedInterlude={activeMatchedInterlude} isOpen={drawerVisible} onClose={() => { stopTravel(); setInspectorOpen(false); }}
@@ -923,6 +932,7 @@ export default function App() {
           />
         )}
       </Suspense>
+      {film && <StationFilm returnFocus={focusOrigins.current.film} anchor={film} onClose={() => setFilm(null)} />}
     </div>
   );
 }
