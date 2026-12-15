@@ -3,13 +3,49 @@
 
 :80 {
     root * /srv/dist
-    encode zstd gzip
+    # 只压缩文本，JPEG、PNG 和 WebP 直接传输。
+    encode zstd gzip {
+        match {
+            header Content-Type text/*
+            header Content-Type application/javascript*
+            header Content-Type application/json*
+            header Content-Type application/geo+json*
+            header Content-Type image/svg+xml*
+        }
+    }
 
-    # 单文件静态资源长缓存
-    @assets path /assets/* /data/*
-    header @assets Cache-Control "public, max-age=604800"
+    @data path /data /data/*
+    handle @data {
+        @geo path *.geojson
+        header @geo Content-Type "application/geo+json"
+        header Cache-Control "no-cache"
+        file_server
+    }
 
-    # SPA 前端路由回退
-    try_files {path} /index.html
-    file_server
+    @assets path /assets /assets/*
+    handle @assets {
+        @bundles path /assets/*.js /assets/*.css
+        handle @bundles {
+            header Cache-Control "public, max-age=31536000, immutable"
+            file_server
+        }
+        handle {
+            header Cache-Control "public, max-age=86400"
+            file_server
+        }
+    }
+
+    # 根目录的图标、脚本等文件缺失时也不返回页面。
+    @otherFiles path_regexp staticFile \.[^/]+$
+    handle @otherFiles {
+        header Cache-Control "no-cache"
+        file_server
+    }
+
+    # 页面与未版本化数据均保留 file_server 的 ETag，发版后重新验证。
+    handle {
+        header Cache-Control "no-cache"
+        try_files {path} /index.html
+        file_server
+    }
 }

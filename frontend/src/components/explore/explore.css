@@ -1,0 +1,276 @@
+/* 名录与旅程尺共用主图实测的留白。页面滚动始终留给各自的阅读区。 */
+.directory-leaf {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  position: relative;
+}
+.directory-heading,
+.directory-search,
+.directory-trigger,
+.journey-conditions,
+.journey-conditions button,
+.journey-speed,
+.journey-current,
+.journey-progress {
+  display: flex;
+  align-items: center;
+}
+.directory-heading {
+  flex: none;
+  padding-inline: 10px 4px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.directory-heading .folio-tab { font: bold 16px var(--font-serif); }
+.directory-heading .folio-tab[aria-pressed="true"] { box-shadow: inset 0 -2px currentColor; }
+.directory-leaf button, .directory-filters label { min-height: 44px; }
+.directory-leaf .folio-close { width: 44px; }
+.directory-trigger { gap: .3em; }
+.directory-search {
+  flex: none;
+  gap: 9px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-inline: 16px;
+}
+.directory-search input { min-width: 0; flex: 1; min-height: 46px; color: var(--text-primary); }
+.directory-search input::placeholder { color: var(--text-muted); }
+.directory-search:focus-within { border-color: var(--geo-mountain); }
+.directory-list, .directory-filters {
+  position: relative;
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.directory-entry {
+  width: 100%;
+  display: flex;
+  position: relative;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  line-height: 1.65;
+  text-align: left;
+  transition: background-color .16s ease, color .16s ease;
+}
+.directory-entry + .directory-entry::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 16px;
+  height: 1px;
+  background: var(--border-subtle);
+}
+.directory-entry:hover, .journey-place:enabled:hover, .journey-speed button:enabled:hover {
+  background: var(--bg-elevated);
+  color: var(--accent-cinnabar);
+}
+.directory-entry[aria-current] {
+  color: var(--accent-cinnabar);
+  background: var(--accent-cinnabar-bg);
+  box-shadow: inset 3px 0 currentColor;
+}
+.directory-entry:focus-visible { outline-offset: -3px; }
+.directory-photo { width: clamp(52px, 7vw, 68px); height: 48px; flex: none; }
+.directory-photo img { transition: transform .26s ease; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .directory-entry:hover .directory-photo img { transform: scale(1.03); }
+}
+.directory-year { color: var(--geo-mountain); font-family: Georgia, var(--font-serif); font-size: 15px; }
+.directory-entry[aria-current] .directory-year { color: inherit; }
+.directory-filters { padding: 16px 16px 22px; }
+.directory-filters fieldset { min-width: 0; }
+.directory-filters fieldset + fieldset { margin-top: 18px; }
+.directory-filters legend {
+  border-bottom: 1px solid var(--border-subtle);
+  width: 100%;
+  font: bold 16px/2 var(--font-serif);
+}
+.directory-filters label, .directory-filters input { cursor: pointer; }
+.directory-filters input[type="range"] { height: 44px; touch-action: pan-y; }
+.directory-filters input[type="checkbox"] { width: 16px; height: 16px; }
+.directory-filters .folio-tab { padding-inline: 7px; }
+@media (prefers-reduced-motion: no-preference) {
+  .directory-leaf, .directory-filters, .directory-search, .directory-list {
+    animation: directory-appear .18s ease-out;
+  }
+  @keyframes directory-appear { from { opacity: .45; transform: translateY(-3px); } }
+}
+
+.atlas-timeline { container-type: inline-size; }
+.journey-conditions {
+  border-bottom: 1px solid var(--border-subtle);
+  padding-inline: 8px;
+  gap: 6px;
+}
+.journey-conditions > div {
+  min-width: 0;
+  overflow-x: auto;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  overscroll-behavior: contain;
+}
+.journey-conditions button {
+  flex: none;
+  max-width: min(190px, 100%);
+  min-height: 44px;
+  gap: 4px;
+  padding-inline: 5px;
+  white-space: nowrap;
+}
+.journey-conditions > div button { color: var(--geo-mountain); }
+.journey-conditions > div button:hover { color: var(--accent-cinnabar); background: var(--bg-elevated); }
+.journey-controls {
+  display: grid;
+  grid-template: "toggle location rail speed" auto / auto minmax(0, 26%) minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 7px 8px 7px 9px;
+  column-gap: 8px;
+}
+.journey-controls button { min-height: 44px; }
+.journey-controls .folio-primary { grid-area: toggle; gap: .4em; padding-inline: .9em; }
+.journey-speed { grid-area: speed; color: var(--geo-mountain); }
+.journey-speed button { display: grid; place-items: center; width: 44px; border-radius: 4px; }
+.journey-speed button:disabled { opacity: .34; }
+.journey-speed output {
+  min-width: 36px;
+  font: 600 16px/1.25 var(--font-sans);
+  text-align: center;
+  white-space: nowrap;
+}
+.journey-speed small { display: block; font: 12px/1.4 var(--font-sans); color: var(--text-secondary); }
+.journey-place {
+  grid-area: location;
+  text-align: left;
+  padding-inline: 6px;
+  min-width: 0;
+  border-radius: 4px;
+}
+.journey-current { font: bold 15px/1.55 var(--font-serif); gap: 2px; }
+.journey-place svg { flex: none; color: var(--accent-cinnabar); }
+.journey-next { display: block; font: 13px/1.55 var(--font-serif); color: var(--text-secondary); }
+.journey-controls[data-moving="true"] .journey-next { color: var(--geo-mountain); font-weight: 600; }
+.journey-progress {
+  grid-area: rail;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.journey-count strong {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: right;
+  color: var(--geo-mountain);
+  font-size: 15px;
+}
+.journey-rail {
+  --thumb: 18px;
+  --journey-progress: 0%;
+  flex: 1;
+  height: 44px;
+  position: relative;
+  min-width: 0;
+}
+.journey-rail input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  touch-action: none;
+  cursor: pointer;
+}
+.journey-rail input:disabled { cursor: default; }
+.journey-rail input:disabled + .journey-rule { opacity: .45; }
+.journey-rail input:focus-visible { outline-offset: -1px; }
+.journey-rail input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  opacity: 0;
+}
+.journey-rail input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  opacity: 0;
+}
+.journey-rail input::-moz-range-track { background: transparent; }
+.journey-rule {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: calc(var(--thumb) / 2);
+  top: 50%;
+  transform: translateY(-50%);
+  height: 3px;
+  background: linear-gradient(to right, var(--geo-mountain) var(--journey-progress), var(--border-subtle) var(--journey-progress));
+}
+.journey-rule::before {
+  content: "";
+  position: absolute;
+  inset: -2px -1px;
+  background: linear-gradient(to right, var(--border-strong) 1px, transparent 1px) left / 25% 100%;
+  border-right: 1px solid var(--border-strong);
+}
+.journey-rule::after {
+  content: "";
+  position: absolute;
+  left: var(--journey-progress);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--bg-panel-solid);
+  box-shadow: 0 0 0 1px var(--accent-cinnabar);
+  border-radius: 50%;
+  background: var(--accent-cinnabar);
+  transition: box-shadow .16s;
+}
+.journey-rail input:is(:active,:focus-visible) + .journey-rule::after,
+.journey-controls[data-moving="true"] .journey-rule::after {
+  box-shadow: 0 0 0 1px var(--accent-cinnabar), 0 0 0 5px var(--accent-cinnabar-bg);
+}
+@container (width < 562px) {
+  .journey-controls {
+    grid-template: "toggle location speed" auto "rail rail rail" 44px / auto minmax(0, 1fr) auto;
+    padding: 6px 6px 0;
+    column-gap: 4px;
+  }
+  .journey-controls .folio-primary { padding-inline: .6em; }
+  .journey-place { padding-inline: 4px 0; }
+  .journey-progress { padding-inline: 3px 6px; }
+}
+@container (width < 350px) {
+  .journey-controls .folio-primary { width: 44px; padding: 0; }
+  .journey-controls .folio-primary span { position: absolute; clip-path: inset(50%); }
+  .journey-current { font-size: 14px; }
+  .journey-place svg { display: none; }
+  .journey-speed output { min-width: 32px; font-size: 15px; }
+}
+@media (width < 768px) {
+  .directory-search input { font-size: 16px; }
+  .directory-trigger { min-height: 44px; }
+  .directory-entry { padding: 9px 12px; gap: 9px; }
+}
+@media (width < 768px) and (height < 490px) {
+  .directory-leaf { overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 45px; }
+  .directory-heading {
+    position: sticky;
+    top: 0;
+    background: var(--bg-panel-solid);
+    z-index: 1;
+  }
+  .directory-list, .directory-filters { flex: none; overflow: visible; }
+}
+@media (520px <= width < 768px) and (height < 490px) {
+  .atlas-directory[data-expanded="true"] {
+    top: var(--app-top);
+    width: min(330px, 100vw - 255px);
+    max-height: min(54dvh, 100dvh - var(--app-top) - var(--map-bottom));
+  }
+}

@@ -1,187 +1,117 @@
+import { ChevronDown, Maximize2, Minimize2, Pause, Play, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { BookOpen, FastForward, Pause, Play, Sparkles, X } from 'lucide-react';
-import type { AnchorFeature, JourneyInterlude } from '../../types/xiake';
+import type { JourneyInterlude } from '../../types/xiake';
+import { useDialogFocus } from '../../hooks/useDialogFocus';
 import { JourneySceneStage } from './JourneySceneStage';
+import './journey.css';
+
+// 用原文选句定位摘录。史料更新后若文字有变，直接呈现整段。
+const EXCERPTS: Record<string, string> = {
+  int_ninghai_tiantai: '三十里，至梁隍山。聞此於菟夾道，月傷數十人，遂止宿。',
+  int_tiantai_rain: '而雨後新霽，泉聲山色，往復創變，翠叢中山鵑映發，令人攀歷忘苦。',
+  int_huangshan_snow: '折而入山，沿溪漸上，雪且沒趾。',
+  int_wuyi_boat: '流甚駛，舟子跣行溪間以挽舟。',
+  int_huashan_chains: '五里，過寥陽橋，路遂絕。攀鎖鐵鏈上千尺幢，再上百尺峽。',
+  int_xiangjiang_bandit: '入水余最後，足為竹纖所絆，竟同篷倒翻而下，首先及江底，耳鼻灌水一口，急踴而起。',
+  int_guilin_torch: '余攀隙披窾而入，轉崖之東，則兩壁裂而成門，其內上夾參九天，或合或離，俱不過咫尺；下夾墜九淵，或乾或水，俱憑臨數丈。',
+  int_lijiang_river: '余按岷江經成都至敘今之宜賓，不及千里，金沙江經麗江、雲南、烏蒙至敘，共二千餘里，舍遠而宗近，豈其源獨與河異乎？',
+  int_jingwen_hardship: '不及待，往拜吳氏昆仲，不遇，即乘霽出龍泉門，為乾海子之游。',
+  int_tengchong_volcano: '作滾湧之狀，而勢更厲，沸泡大如彈丸，百枚齊躍而有聲，其中高且尺餘，亦異觀也。',
+};
 
 interface JourneyInterludeOverlayProps {
   interlude: JourneyInterlude;
-  fromAnchor: AnchorFeature | null;
-  toAnchor: AnchorFeature;
+  variant: 'auto' | 'manual';
+  banner?: { span: string; date: string; sentence: string };
+  onExpand: () => void;
+  onSilence: () => void;
   onClose: () => void;
+  returnFocus?: HTMLElement;
 }
 
-const AUTO_CLOSE_MS = 4600;
-
 export function JourneyInterludeOverlay({
-  interlude,
-  fromAnchor,
-  toAnchor,
-  onClose,
+  interlude, variant, banner, onClose, onExpand, onSilence, returnFocus,
 }: JourneyInterludeOverlayProps) {
+  const first = useRef<HTMLButtonElement>(null);
   const [paused, setPaused] = useState(false);
-  const [walkerProgress, setWalkerProgress] = useState(6);
-  const closeTimerRef = useRef<number | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [fullText, setFullText] = useState(false);
+  useDialogFocus(first, variant === 'manual', returnFocus);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+    if (variant !== 'auto' || paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setTimeout(onClose, 10000);
+    return () => window.clearTimeout(timer);
+  }, [variant, paused, onClose]);
 
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => setWalkerProgress(92));
-    return () => cancelAnimationFrame(raf);
-  }, [interlude.id]);
-
-  useEffect(() => {
-    if (paused) {
-      if (closeTimerRef.current) {
-        window.clearTimeout(closeTimerRef.current);
-        closeTimerRef.current = null;
-      }
-      return;
-    }
-    closeTimerRef.current = window.setTimeout(onClose, AUTO_CLOSE_MS);
-    return () => {
-      if (closeTimerRef.current) {
-        window.clearTimeout(closeTimerRef.current);
-      }
-    };
-  }, [paused, onClose, interlude.id]);
-
-  const fromLabel = fromAnchor
-    ? fromAnchor.properties.ancientName.split('（')[0]
-    : '江阴故里';
-  const toLabel = toAnchor.properties.ancientName.split('（')[0];
-
-  return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={`旅途过场动画：${interlude.title}`}
-      className="fixed inset-0 z-50 bg-[#1C1610]/68 flex items-center justify-center p-3 sm:p-5 overscroll-contain"
-    >
-      <div className="paper-panel-solid woodblock-frame modal-enter w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
-        {/* 顶栏：Q版徐霞客行进里程缓冲轨 */}
-        <div className="px-4 sm:px-5 py-3 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] space-y-2.5">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="cinnabar-seal-filled px-2 py-0.5 text-[11px] font-bold shrink-0">
-                途次见闻
-              </span>
-              <span className="font-serif-cn text-sm sm:text-base font-bold text-[var(--text-primary)] truncate">
-                {interlude.title}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => setPaused((p) => !p)}
-                className="tactile-press inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-panel-solid)] text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer"
-              >
-                {paused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
-                <span>{paused ? '继续前行' : '驻足细读'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="跳过过场直达目的地"
-                className="tactile-press inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] bg-[var(--accent-cinnabar)] hover:bg-[var(--accent-cinnabar-hover)] text-[#FAF5E8] text-[11px] font-semibold cursor-pointer"
-              >
-                <FastForward className="w-3 h-3" />
-                <span>直达此站</span>
-              </button>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="关闭过场动画"
-                className="tactile-press p-1 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-panel-solid)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Q版小霞客行迹进度条 */}
-          <div className="flex items-center gap-3 text-xs pt-1">
-            <span className="font-serif-cn font-semibold text-[var(--text-secondary)] shrink-0 max-w-[110px] truncate">
-              {fromLabel}
-            </span>
-            <div className="relative flex-1 h-7 flex items-center">
-              <div className="w-full h-1.5 rounded-full bg-[var(--paper-surface)] border border-[var(--border-subtle)] overflow-hidden">
-                <div
-                  className="h-full bg-[var(--accent-cinnabar)]/75"
-                  style={{
-                    width: paused ? '60%' : `${walkerProgress}%`,
-                    transition: paused ? 'none' : `width ${AUTO_CLOSE_MS - 300}ms linear`,
-                  }}
-                />
-              </div>
-              <div
-                className="absolute top-0 -translate-x-1/2 pointer-events-none"
-                style={{
-                  left: paused ? '58%' : `${walkerProgress}%`,
-                  transition: paused ? 'none' : `left ${AUTO_CLOSE_MS - 300}ms linear`,
-                }}
-              >
-                <img
-                  src="/assets/xu_xiake_q.png"
-                  alt=""
-                  className={`w-7 h-7 object-contain drop-shadow-xs ${
-                    paused ? '' : 'xiake-q-hop'
-                  }`}
-                />
-              </div>
-            </div>
-            <span className="font-serif-cn font-bold text-[var(--accent-cinnabar)] shrink-0 max-w-[115px] truncate">
-              {toLabel}
-            </span>
-          </div>
+  if (variant === 'auto' && banner) {
+    return (
+      <section className="travel-note paper-panel-solid" aria-label="途次见闻" aria-live="polite"
+        onMouseEnter={() => setPaused(true)} onMouseLeave={(event) => setPaused(event.currentTarget.matches(':focus-within'))}
+        onFocus={() => setPaused(true)} onBlur={(event) => setPaused(event.currentTarget.matches(':hover'))}>
+        <button type="button" className="travel-expand" onClick={onExpand} aria-label={'观看途次动画，' + interlude.title}>
+          <span><Play size={14} fill="currentColor" />{banner.span}</span>
+          <span>{banner.date}</span>
+          <q>{banner.sentence}</q>
+        </button>
+        <div className="flex items-center justify-between">
+          <button type="button" className="folio-link" onClick={onExpand}>观看动画</button>
+          <button type="button" className="folio-link" onClick={onSilence}>本次不再提示</button>
+          <button type="button" className="folio-close" aria-label="关闭见闻" onClick={onClose}><X size={17} /></button>
         </div>
+      </section>
+    );
+  }
 
-        {/* 主画卷舞台 + 史料考注 */}
-        <div className="p-4 sm:p-5 overflow-y-auto scroll-parchment space-y-3.5">
-          <div className="relative">
-            <JourneySceneStage
-              sceneType={interlude.sceneType}
-              weatherEffect={interlude.weatherEffect}
-              paused={paused}
-            />
-            <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-[4px] bg-[#FAF5E8]/92 border border-[var(--border-strong)] text-[11px] font-medium text-[var(--text-primary)] shadow-xs">
-              {interlude.dateLabel} · <strong className="text-[var(--accent-cinnabar)]">{interlude.weatherOrEventTag}</strong>
-            </div>
-            <div className="hidden sm:flex absolute bottom-2.5 right-2.5 px-2 py-2 rounded-[3px] bg-[var(--accent-cinnabar)] text-[#FAF5E8] font-serif-cn text-[11px] font-bold writing-vertical-rl shadow-md">
-              {interlude.weatherOrEventTag.split(' · ')[0]}
-            </div>
+  const passage = interlude.quote.trim().replace(/^。/, '');
+  const excerpt = EXCERPTS[interlude.id];
+  const start = excerpt ? passage.indexOf(excerpt) : -1;
+  const playback = paused ? '播放动画' : '暂停动画';
+  const zoom = expanded ? '还原画面' : '放大画面';
+  return (
+    <div role="dialog" aria-modal="true" aria-labelledby="interlude-heading"
+      className="journey-curtain" data-expanded={expanded}>
+      <div className="journey-folio paper-panel-solid modal-enter">
+        <header>
+          <h2 id="interlude-heading">{interlude.title}</h2>
+          <div className="scene-place">
+            <span>{interlude.dateLabel}</span>
+            <span>{interlude.locationSpan}</span>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
-            <blockquote className="md:col-span-6 p-3 rounded-[4px] bg-[var(--bg-quote)] border border-[var(--border-subtle)] border-l-3 border-l-[var(--accent-cinnabar)] flex flex-col justify-between gap-2">
-              <p className="font-serif-cn text-[13.5px] leading-[1.78] text-[var(--text-primary)]">
-                「{interlude.quote}」
-              </p>
-              <footer className="text-[11px] text-[var(--text-secondary)] flex items-center justify-between">
-                <span className="inline-flex items-center gap-1 font-medium text-[var(--geo-mountain)]">
-                  <BookOpen className="w-3 h-3" />
-                  《{interlude.sourceBook}》原典
-                </span>
-                <span>{interlude.locationSpan}</span>
-              </footer>
-            </blockquote>
-
-            <div className="md:col-span-6 p-3 rounded-[4px] telemetry-card flex flex-col justify-between gap-2">
-              <p className="text-xs sm:text-[13px] text-[var(--text-primary)] leading-[1.72]">
-                {interlude.vernacularStory}
-              </p>
-              <div className="text-[11px] text-[var(--geo-karst)] flex items-start gap-1.5 pt-1.5 border-t border-[var(--border-subtle)]">
-                <Sparkles className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[var(--accent-amber)]" />
-                <span>{interlude.historicalNote}</span>
+          <div className="scene-controls">
+            <button type="button" className="folio-close journey-play" title={playback} aria-label={playback} onClick={() => setPaused(!paused)}>
+              {paused ? <Play size={18} /> : <Pause size={18} />}
+            </button>
+            <button type="button" className="folio-close journey-zoom" title={zoom} aria-label={zoom} onClick={() => setExpanded(!expanded)}>
+              {expanded ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+            </button>
+            <button ref={first} data-dialog-focus type="button" onClick={onClose} className="folio-close" aria-label="关闭途次见闻" title="关闭">
+              <X size={21} />
+            </button>
+          </div>
+        </header>
+        <div className="journey-spread scroll-parchment">
+          <JourneySceneStage paused={paused} sceneId={interlude.id} sceneType={interlude.sceneType} weatherEffect={interlude.weatherEffect} />
+          <article className="journey-reading" aria-label="见闻与出处">
+            <div className="scroll-parchment" tabIndex={0}>
+              <div className="journey-source">
+                <cite>《{interlude.sourceBook}》</cite>
+                {start >= 0 && (
+                  <button type="button" className="folio-link" aria-expanded={fullText} aria-controls="journey-quote"
+                    onClick={() => setFullText(!fullText)}>
+                    {fullText ? '收起原文' : '展开原文'} <ChevronDown size={15} />
+                  </button>
+                )}
               </div>
+              <blockquote id="journey-quote" lang="zh-Hant">
+                {start < 0 ? passage : fullText
+                  ? <>{passage.slice(0, start)}<mark>{excerpt}</mark>{passage.slice(start + excerpt.length)}</>
+                  : excerpt}
+              </blockquote>
+              <p className="folio-copy">{interlude.vernacularStory}</p>
+              <p className="journey-note"><strong>笺记</strong>{interlude.historicalNote}</p>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </div>

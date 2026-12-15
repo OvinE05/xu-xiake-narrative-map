@@ -1,0 +1,13 @@
+.pilgrim {filter:drop-shadow(0 0 1.5px #fff3cd)}
+.pilgrim .front-leg,.pilgrim .back-leg {transform-origin:0 -28px;transform:rotate(12deg)}
+.pilgrim .back-leg {transform:rotate(-12deg)}
+[data-walk=true] .front-leg,[data-walk=true] .back-leg {animation:stride .76s ease-in-out infinite}
+[data-walk=true] .back-leg {animation-delay:-.38s}
+[data-walk=true] .pilgrim-torso {animation:step-lift .38s ease-in-out infinite}
+[data-walk=true] .staff-arm {transform-origin:3px -56px;animation:plant .76s ease-in-out infinite}
+[data-float=true] .pilgrim-body {animation:swell 1.8s ease-in-out infinite alternate}
+[data-still=true] * {animation-play-state:paused!important}
+@keyframes stride {0%,100%{transform:rotate(-27deg)}50%{transform:rotate(27deg)}75%{transform:translateY(-3px)}}
+@keyframes step-lift {50%{transform:translateY(-2.8px)}}
+@keyframes plant {0%,100%{transform:rotate(11deg)}50%{transform:rotate(-8deg) translateY(-3px)}}
+@keyframes swell {from{transform:rotate(-2deg)}to{transform:rotate(3deg) translateY(-3px)}}

@@ -1,52 +1,102 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
-import { BookMarked, Compass, Ruler, X } from 'lucide-react';
-import { createParchmentMapStyle, getSkySpec, type MapStyleVariant } from '../../map/parchmentStyle';
-import { PHASE_META, resolveAnchorSprite, SYMBOL_CATALOG } from '../../map/symbolMapping';
-import type {
-  AnchorFeature,
-  MapBasemapMode,
-  RouteFeature,
-  SymbolSpriteId,
-  ThemeCategory,
-  TravelPhase,
-} from '../../types/xiake';
+import { ResponsiveImage } from '../common/ResponsiveImage';
+import { LocateFixed, Map as MapIcon, Ruler, X } from 'lucide-react';
+import { names, transport } from '../story/waypoints';
+import { installLandmarks } from './landmarks';
+import { towns } from '../../map/towns';
+import './map.css';
+import { createParchmentMapStyle, getSkySpec } from '../../map/parchmentStyle';
+import { anchorSymbolMeta, PHASE_META, resolveAnchorEvent, SYMBOL_CATALOG } from '../../map/symbolMapping';
+import { actForSequence, isCompanionStop, isScienceStop, JIANGYIN_ID, type StoryState } from '../../state/atlasState';
+import type { AnchorFeature, MapBasemapMode, SymbolSpriteId } from '../../types/xiake';
+import type { Passage } from '../../state/journey';
+import { illustratedRoute, isContinuousLeg, runPassage, stopCamera } from './passageMotion';
+import { FallbackMap } from './FallbackMap';
+import { PassageTrace } from './PassageTrace';
+
+export type MapInsets = Required<maplibregl.PaddingOptions>;
 
 interface XiakeMapCanvasProps {
+  onTrace: (from:AnchorFeature,to:AnchorFeature)=>void;
   anchors: AnchorFeature[];
-  routes: RouteFeature[];
+  visibleAnchors: AnchorFeature[];
   activeAnchor: AnchorFeature | null;
-  maxYear: number;
-  visiblePhases: Record<TravelPhase, boolean>;
-  activeCategory: ThemeCategory | 'all';
-  companionFilter: 'all' | 'jingwen' | 'gupu' | 'events';
+  passage: Passage | null;
+  story: StoryState | null;
   showRoutes: boolean;
   basemapMode: MapBasemapMode;
   reliefEnabled: boolean;
-  hidden?: boolean;
+  onReliefFailure: () => void;
+  toolsRef: (element: HTMLDivElement | null) => void;
   onSelectAnchor: (anchor: AnchorFeature) => void;
-  flyTriggerKey?: number;
-  leftPanelOccupied?: boolean;
-  rightPanelOccupied?: boolean;
-  bottomBarOccupied?: boolean;
+  flyTriggerKey: number;
+  padding: MapInsets;
+  regionsOpen: boolean;
+  onRegionsOpenChange: (open: boolean) => void;
+  rightPanelOccupied: boolean;
+  measureMode: boolean;
+  onMeasureModeChange: (open: boolean) => void;
+  legendExpanded: boolean;
+  onLegendExpandedChange: (open: boolean) => void;
+  stopPickerOpen: boolean;
+  onStopPickerOpenChange: (open: boolean) => void;
+  selectedSpriteFilter: SymbolSpriteId | null;
+  playbackMs?: number;
+  overviewRevision?: number;
+  onManualInteraction?: () => void;
+  onSelectSprite?: (sprite: SymbolSpriteId | null) => void;
 }
 
+const EMPTY_COLLECTION: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
+const ANCHOR_SOURCE = 'xiake-anchors';
+const ROUTE_SOURCE = 'xiake-routes';
+const MEASURE_SOURCE = 'xiake-measure-line';
+const ANCHOR_HIT_LAYER = 'xiake-anchor-hit';
+const JINGWEN_COLOR = '#225580';
+const GUPU_COLOR = '#89631C';
+
 const GEO_LABELS: Array<{ text: string; coords: [number, number]; kind: 'sea' | 'region' | 'river' }> = [
-  { text: '东  海', coords: [124.2, 29.3], kind: 'sea' },
-  { text: '南  海', coords: [115.6, 19.6], kind: 'sea' },
-  { text: '江  南', coords: [119.3, 30.8], kind: 'region' },
-  { text: '横 断 山 脉', coords: [98.9, 28.0], kind: 'region' },
-  { text: '云 贵 高 原', coords: [104.5, 25.3], kind: 'region' },
-  { text: '金 沙 江', coords: [101.4, 26.5], kind: 'river' },
-  { text: '扬 子 江', coords: [116.8, 30.3], kind: 'river' },
+  { text: '东海', coords: [124.2, 29.3], kind: 'sea' },
+  { text: '东海', coords: [122.18, 28.75], kind: 'sea' },
+  { text: '武夷山脉', coords: [116.82, 26.43], kind: 'region' },
+  { text: '秦岭', coords: [108.5, 33.7], kind: 'region' },
+  { text: '太行山脉', coords: [113.83, 37.28], kind: 'region' },
+  { text: '南岭', coords: [113.7, 24.9], kind: 'region' },
+  { text: '四川盆地', coords: [105.6, 30.6], kind: 'region' },
+  { text: '黄河', coords: [111, 36.7], kind: 'river' },
+  { text: '长江', coords: [112.5, 30.2], kind: 'river' },
+  { text: '南海', coords: [115.6, 19.6], kind: 'sea' },
+  { text: '江南', coords: [119.3, 30.8], kind: 'region' },
+  { text: '横断山脉', coords: [98.9, 28.0], kind: 'region' },
+  { text: '云贵高原', coords: [104.5, 25.3], kind: 'region' },
+  { text: '金沙江', coords: [101.4, 26.5], kind: 'river' },
+  { text: '扬子江', coords: [116.8, 30.3], kind: 'river' },
 ];
 
 const REGION_PRESETS = [
-  { id: 'all', label: '全图总览', center: [109.5, 28.5] as [number, number], zoom: 4.35 },
-  { id: 'east', label: '东南名山', center: [118.5, 28.2] as [number, number], zoom: 5.8 },
-  { id: 'north', label: '北游五岳', center: [112.5, 36.8] as [number, number], zoom: 5.5 },
-  { id: 'sw', label: '西南滇黔', center: [103.5, 25.2] as [number, number], zoom: 5.7 },
+  { id: 'all', label: '全图', center: [109.5, 28.5] as [number, number], zoom: 4.35 },
+  { id: 'east', label: '东南', center: [118.5, 28.2] as [number, number], zoom: 5.8 },
+  { id: 'north', label: '北岳', center: [112.5, 36.8] as [number, number], zoom: 5.5 },
+  { id: 'sw', label: '西南', center: [103.5, 25.2] as [number, number], zoom: 5.7 },
 ];
+
+// Use the same projected units as the passage animation. Fit the unobstructed rectangle only once.
+function frameStops(map: maplibregl.Map, stops: AnchorFeature[], padding: MapInsets, duration: number) {
+  if (!stops.length) return;
+  const host = map.getContainer();
+  const width = host.clientWidth - padding.left - padding.right;
+  const height = host.clientHeight - padding.top - padding.bottom;
+  const x = Math.max(0, Math.min(68, width * 0.18));
+  const y = Math.max(0, Math.min(65, height * 0.24));
+  const bounds = stops.reduce((b, a) => b.extend(a.geometry.coordinates), new maplibregl.LngLatBounds());
+  if (width < 8 || height < 8) return;
+  const nw = maplibregl.MercatorCoordinate.fromLngLat(bounds.getNorthWest());
+  const se = maplibregl.MercatorCoordinate.fromLngLat(bounds.getSouthEast());
+  const scale = Math.min((width-2*x)/Math.max(1e-9,se.x-nw.x), (height-2*y)/Math.max(1e-9,se.y-nw.y));
+  const center = new maplibregl.MercatorCoordinate((nw.x+se.x)/2,(nw.y+se.y)/2).toLngLat();
+  map.easeTo({center, padding, zoom: Math.min(7.7,Math.log2(scale/512)), duration, pitch:0, bearing:0});
+}
 
 function haversineKm(a: [number, number], b: [number, number]): number {
   const R = 6371;
@@ -91,818 +141,876 @@ function buildGeodesicArc(a: [number, number], b: [number, number], segments = 3
   return out;
 }
 
-function smoothGeoPath(pts: [number, number][], stepsPerSeg = 8): [number, number][] {
-  if (pts.length <= 2) return pts;
-  const out: [number, number][] = [];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[Math.max(0, i - 1)];
-    const p1 = pts[i];
-    const p2 = pts[i + 1];
-    const p3 = pts[Math.min(pts.length - 1, i + 2)];
-    for (let s = 0; s < stepsPerSeg; s++) {
-      const t = s / stepsPerSeg;
-      const t2 = t * t;
-      const t3 = t2 * t;
-      const x =
-        0.5 *
-        (2 * p1[0] +
-          (-p0[0] + p2[0]) * t +
-          (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 +
-          (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
-      const y =
-        0.5 *
-        (2 * p1[1] +
-          (-p0[1] + p2[1]) * t +
-          (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 +
-          (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
-      out.push([x, y]);
-    }
-  }
-  out.push(pts[pts.length - 1]);
-  return out;
+function routeFeature(
+  from: AnchorFeature,
+  to: AnchorFeature,
+  properties: { kind: string; color: string; opacity: number; width: number },
+): GeoJSON.Feature<GeoJSON.LineString> {
+  return {
+    type: 'Feature',
+    geometry: { type: 'LineString', coordinates: illustratedRoute(from,to) },
+    properties: { fromSeq: from.properties.sequence, toSeq: to.properties.sequence, ...properties },
+  };
 }
 
-const spriteImageCache = new Map<string, ImageData>();
+function buildRoutes(
+  anchors: AnchorFeature[],
+  visible: AnchorFeature[],
+  story: StoryState | null,
+): GeoJSON.FeatureCollection {
+  const reached = new Set(visible);
+  const features: GeoJSON.Feature[] = [];
+  for (let index = 1; index < anchors.length; index += 1) {
+    const from = anchors[index - 1];
+    const to = anchors[index];
+    if (!reached.has(from) || !reached.has(to)) continue;
+    const { phase, sequence: toSeq } = to.properties;
+    // 早年多次出游，分开各年；自 1636 西南行起为连续的长程。
+    if (!isContinuousLeg(from, to)) continue;
+    if (story && !story.isEpilogue && toSeq > story.cursorSequence) {
+      features.push(routeFeature(from, to, {
+        kind: 'ahead', color: '#993d26', opacity: toSeq === story.cursorSequence + 1 ? 0.92 : 0.62, width: 2.2,
+      }));
+      continue;
+    }
+    const pastAct = !!story && !story.isEpilogue && actForSequence(toSeq) < story.actIndex;
+    const current = !!story && !story.isEpilogue && toSeq === story.cursorSequence;
+    features.push(routeFeature(from, to, {
+      kind: 'journey', color: current ? '#B6341A' : pastAct ? '#504034' : PHASE_META[phase].color,
+      opacity: current ? 1 : pastAct ? 0.26 : 1, width: current ? 5.4 : pastAct ? 2.1 : 3.1,
+    }));
+    if (!story || story.isEpilogue || story.actIndex < 2 || story.perspective !== 'human') continue;
+    // 南宁永诀后携骨西行，初至鸡足山瘗骨。顾仆随行至重返鸡足山。
+    if (toSeq >= 19 && toSeq <= 25) {
+      features.push(routeFeature(from, to, { kind: 'jingwen', color: JINGWEN_COLOR, opacity: 0.92, width: 2.8 }));
+    }
+    if (toSeq >= 26 && toSeq <= 31) {
+      features.push(routeFeature(from, to, { kind: 'carried', color: JINGWEN_COLOR, opacity: 0.92, width: 2.9 }));
+    }
+    if (toSeq >= 19 && toSeq <= 36) {
+      features.push(routeFeature(from, to, { kind: 'gupu', color: GUPU_COLOR, opacity: 0.86, width: 2.25 }));
+    }
+  }
+  return { type: 'FeatureCollection', features };
+}
 
-/**
- * 将 12 枚手绘专题符号绘制到宣纸木刻徽章并注入 MapLibre（带内存缓存）
- */
-function loadSpriteAsImageData(url: string, isWoodblock: boolean, size = 128): Promise<ImageData> {
-  const cacheKey = `${url}|${isWoodblock ? 'wb' : 'silk'}|${size}`;
-  const cached = spriteImageCache.get(cacheKey);
-  if (cached) return Promise.resolve(cached);
-
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) {
-        reject(new Error('No 2d canvas context'));
-        return;
-      }
-      ctx.clearRect(0, 0, size, size);
-
-      ctx.beginPath();
-      ctx.arc(size / 2, size / 2 + 2, size * 0.45, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(34, 26, 19, 0.14)';
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(size / 2, size / 2, size * 0.43, 0, Math.PI * 2);
-      ctx.fillStyle = isWoodblock ? '#FAF6ED' : '#F7F0E0';
-      ctx.fill();
-      ctx.lineWidth = 2.6;
-      ctx.strokeStyle = isWoodblock ? '#5E5040' : '#8F7655';
-      ctx.stroke();
-
-      const pad = size * 0.13;
-      ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
-      const data = ctx.getImageData(0, 0, size, size);
-      spriteImageCache.set(cacheKey, data);
-      resolve(data);
-    };
-    img.onerror = (err) => reject(err);
-    img.src = url;
+function installDataLayers(map: maplibregl.Map) {
+  for (const id of [ROUTE_SOURCE, MEASURE_SOURCE, ANCHOR_SOURCE]) {
+    map.addSource(id, { type: 'geojson', data: EMPTY_COLLECTION });
+  }
+  map.addLayer({
+    id: 'xiake-current-route-casing',
+    type: 'line',
+    source: ROUTE_SOURCE,
+    filter: ['==', ['get', 'kind'], 'journey'],
+    layout: { 'line-cap': 'round' },
+    paint: { 'line-color': '#FAF5E8', 'line-width': 6.8, 'line-opacity': 0.85 },
+  });
+  for (const [kind, offset, dash] of [
+    ['ahead', 0, [2, 2]], ['journey', 0, undefined], ['jingwen', -4, undefined], ['carried', -4, [3.5, 3]], ['gupu', 4, undefined],
+  ] as const) {
+    map.addLayer({
+      id: 'xiake-route-' + kind,
+      type: 'line',
+      source: ROUTE_SOURCE,
+      filter: ['==', ['get', 'kind'], kind],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': ['get', 'color'],
+        'line-width': ['get', 'width'],
+        'line-opacity': ['get', 'opacity'],
+        'line-offset': offset,
+        ...(dash ? { 'line-dasharray': [...dash] } : {}),
+      },
+    });
+  }
+  map.addLayer({id:'trace-selection',type:'line',source:ROUTE_SOURCE,
+    filter:['==',['get','fromSeq'],-1],paint:{'line-color':'#f8c56e','line-width':7,'line-opacity':0.97},
+    layout:{'line-cap':'round','line-join':'round'}});
+  map.addLayer({id:'trace-targets',type:'line',source:ROUTE_SOURCE,
+    paint:{'line-color':'#000','line-width':18,'line-opacity':0}});
+  map.addLayer({
+    id: 'xiake-measure-dash', type: 'line', source: MEASURE_SOURCE,
+    paint: { 'line-color': '#9E2A22', 'line-width': 2.6, 'line-dasharray': [2.2, 1.4] },
+  });
+  map.addLayer({
+    id: 'xiake-anchor-dots', type: 'circle', source: ANCHOR_SOURCE,
+    filter: ['!', ['get', 'isActive']],
+    paint: {
+      'circle-color': '#a23c20', 'circle-stroke-color': '#fff6db', 'circle-stroke-width': 1.8,
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 3, 5, 4, 8, 5],
+    },
+  });
+  // 独立透明命中区，保留被碰撞隐藏的站点和相邻重访记录的可选性。
+  map.addLayer({
+    id: ANCHOR_HIT_LAYER, type: 'circle', source: ANCHOR_SOURCE,
+    paint: {
+      'circle-radius': ['interpolate', ['linear'], ['zoom'],
+        4, ['case', ['get', 'isActive'], 24, 9],
+        8, ['case', ['get', 'isActive'], 29, 17]],
+      'circle-opacity': 0,
+    },
   });
 }
 
-export function XiakeMapCanvas({
-  anchors,
-  activeAnchor,
-  maxYear,
-  visiblePhases,
-  activeCategory,
-  companionFilter,
-  showRoutes,
-  basemapMode,
-  reliefEnabled,
-  hidden = false,
-  onSelectAnchor,
-  flyTriggerKey = 0,
-  leftPanelOccupied = false,
-  rightPanelOccupied = false,
-  bottomBarOccupied = false,
-}: XiakeMapCanvasProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const mapRef = useRef<maplibregl.Map | null>(null);
-  const travelerMarkerRef = useRef<maplibregl.Marker | null>(null);
-  const labelMarkerRef = useRef<maplibregl.Marker | null>(null);
-  const geoMarkersRef = useRef<maplibregl.Marker[]>([]);
-
-  const [mapReady, setMapReady] = useState(false);
-  const [hoveredAnchor, setHoveredAnchor] = useState<AnchorFeature | null>(null);
-  const [selectedSpriteFilter, setSelectedSpriteFilter] = useState<SymbolSpriteId | null>(null);
-  const [legendExpanded, setLegendExpanded] = useState(false);
-
-  const [measureMode, setMeasureMode] = useState(false);
-  const [measurePoints, setMeasurePoints] = useState<AnchorFeature[]>([]);
-  const measureModeRef = useRef(measureMode);
-  measureModeRef.current = measureMode;
-
-  const onSelectRef = useRef(onSelectAnchor);
-  onSelectRef.current = onSelectAnchor;
-
-  const filteredAnchors = useMemo(() => {
-    return anchors.filter((feat) => {
-      const p = feat.properties;
-      if (p.year > maxYear) return false;
-      if (!visiblePhases[p.phase]) return false;
-      if (activeCategory !== 'all' && !p.categories.includes(activeCategory)) return false;
-      if (
-        companionFilter === 'jingwen' &&
-        p.companion !== 'jingwen' &&
-        p.companion !== 'both' &&
-        p.eventBadge !== 'burial'
-      ) {
-        return false;
-      }
-      if (companionFilter === 'gupu' && p.companion !== 'gupu' && p.companion !== 'both') {
-        return false;
-      }
-      if (companionFilter === 'events' && (!p.eventBadge || p.eventBadge === 'none')) {
-        return false;
-      }
-      if (selectedSpriteFilter && resolveAnchorSprite(p) !== selectedSpriteFilter) {
-        return false;
-      }
-      return true;
+// 用本地宋体生成注记图像，参与 MapLibre 碰撞检测，无需远端字库。
+function installLabels(map: maplibregl.Map, woodblock: boolean, anchors: AnchorFeature[]) {
+  const source = 'xiake-geography';
+  const sprite = (key: string, text: string, size: number, color: string, bold = false, spacing = 3, town = false) => {
+    const canvas = document.createElement('canvas');
+    const step = size + spacing;
+    canvas.width = step * text.length + 14;
+    canvas.height = size + 14;
+    const ctx = canvas.getContext('2d')!;
+    ctx.font = (bold ? 'bold ' : '') + size + 'px ' +
+      (town ? '"Microsoft YaHei","PingFang SC",sans-serif' : '"Songti SC","SimSun",serif');
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = bold ? 8 : 6;
+    ctx.strokeStyle = woodblock ? '#F7F4EA' : '#F6F0DC';
+    ctx.fillStyle = woodblock ? '#393730' : color;
+    Array.from(text).forEach((char, i) => {
+      const x = 7 + (i + 0.5) * step;
+      ctx.strokeText(char, x, canvas.height / 2);
+      ctx.fillText(char, x, canvas.height / 2);
     });
-  }, [anchors, maxYear, visiblePhases, activeCategory, companionFilter, selectedSpriteFilter]);
+    map.addImage(key, ctx.getImageData(0, 0, canvas.width, canvas.height), { pixelRatio: 2 });
+  };
+  // 当前站使用 HTML 题签。为其登记一个透明的同尺寸碰撞框，防止城镇和站名穿过题签。
+  const blank = document.createElement('canvas');
+  blank.width = 288;
+  blank.height = 72;
+  map.addImage('bookmark-space', blank.getContext('2d')!.getImageData(0, 0, 288, 72), { pixelRatio: 2 });
+  for (const { properties: p } of anchors) {
+    sprite('name-' + p.sequence, p.ancientName.split('（')[0], 28, '#2E3025', true, 2);
+  }
+  const features: GeoJSON.Feature[] = GEO_LABELS.map(({ text, coords, kind }, i) => {
+    const icon = 'geo-' + i;
+    sprite(icon, text, kind === 'river' ? 28 : 39, kind === 'region' ? '#59492D' : '#1A515D', false, 14);
+    return { type: 'Feature', geometry: { type: 'Point', coordinates: coords },
+      properties: { icon, rank: 9, minZoom: i === 1 ? 6 : 3.5, maxZoom: i === 0 ? 6 : 9 } };
+  });
+  towns.forEach(([text, x, y, rank], i) => {
+    const icon = 'town-' + i;
+    sprite(icon, text, rank <= 2 ? 31 : 28, '#343C30', false, 3, true);
+    features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [x, y] },
+      properties: { icon, rank, minZoom: rank <= 2 ? 4.85 : rank <= 5 ? 5.8 : 6.8, maxZoom: 18 } });
+  });
+  map.addSource(source, { type: 'geojson', data: { type: 'FeatureCollection', features } });
+  map.addLayer({
+    id: 'xiake-geographic-names', type: 'symbol', source,
+    filter: ['all', ['>=', ['zoom'], ['get', 'minZoom']], ['<', ['zoom'], ['get', 'maxZoom']]],
+    layout: { 'icon-image': ['get', 'icon'], 'symbol-sort-key': ['get', 'rank'], 'icon-padding': 7 },
+    paint: { 'icon-opacity': ['case', ['==', ['get', 'rank'], 9], 0.73, 0.72] },
+  });
+}
 
-  const enrichedGeoJSON = useMemo<GeoJSON.FeatureCollection>(() => {
-    return {
-      type: 'FeatureCollection',
-      features: filteredAnchors.map((feat) => ({
-        ...feat,
-        properties: {
-          ...feat.properties,
-          spriteId: resolveAnchorSprite(feat.properties),
-          isActive: activeAnchor?.properties.id === feat.properties.id ? 1 : 0,
-        },
-      })),
-    };
-  }, [filteredAnchors, activeAnchor]);
-
-  const dynamicRoutesGeoJSON = useMemo<GeoJSON.FeatureCollection>(() => {
-    if (!showRoutes) return { type: 'FeatureCollection', features: [] };
-    const features: GeoJSON.Feature[] = [];
-    (['phase1_mountains', 'phase2_north_south', 'phase3_southwest'] as TravelPhase[]).forEach((phase) => {
-      if (!visiblePhases[phase]) return;
-      const pts = anchors
-        .filter((a) => a.properties.phase === phase && a.properties.year <= maxYear)
-        .sort((a, b) => a.properties.sequence - b.properties.sequence)
-        .map((a) => a.geometry.coordinates);
-      if (pts.length >= 2) {
-        features.push({
-          type: 'Feature',
-          geometry: { type: 'LineString', coordinates: smoothGeoPath(pts, 10) },
-          properties: {
-            phase,
-            color: PHASE_META[phase].color,
-          },
-        });
-      }
-    });
-    return { type: 'FeatureCollection', features };
-  }, [anchors, maxYear, visiblePhases, showRoutes]);
-
-  const measureLineGeoJSON = useMemo<GeoJSON.FeatureCollection>(() => {
-    if (measurePoints.length < 2) return { type: 'FeatureCollection', features: [] };
-    const arc = buildGeodesicArc(
-      measurePoints[0].geometry.coordinates,
-      measurePoints[1].geometry.coordinates,
-      36
-    );
-    return {
-      type: 'FeatureCollection',
-      features: [
-        {
-          type: 'Feature',
-          geometry: { type: 'LineString', coordinates: arc },
-          properties: {},
-        },
-      ],
-    };
-  }, [measurePoints]);
-
-  const enrichedRef = useRef(enrichedGeoJSON);
-  enrichedRef.current = enrichedGeoJSON;
-  const routesRef = useRef(dynamicRoutesGeoJSON);
-  routesRef.current = dynamicRoutesGeoJSON;
-  const measureRef = useRef(measureLineGeoJSON);
-  measureRef.current = measureLineGeoJSON;
-  const basemapRef = useRef(basemapMode);
-  basemapRef.current = basemapMode;
-  const reliefRef = useRef(reliefEnabled);
-  reliefRef.current = reliefEnabled;
-  const appliedStyleKeyRef = useRef(`${basemapMode}-${reliefEnabled}`);
-
-  const installDataLayersAndSprites = useCallback(
-    async (map: maplibregl.Map, styleVariant: MapStyleVariant, enableRelief: boolean) => {
-      geoMarkersRef.current.forEach((m) => m.remove());
-      geoMarkersRef.current = GEO_LABELS.map((item) => {
-        const el = document.createElement('div');
-        el.className = 'pointer-events-none select-none';
-        const span = document.createElement('span');
-        span.className =
-          item.kind === 'sea'
-            ? 'text-[#3C5B69]/75 tracking-[0.42em] text-sm font-serif-cn italic'
-            : item.kind === 'river'
-            ? 'text-[#284966]/80 tracking-[0.25em] text-[11px] font-serif-cn'
-            : 'text-[#4E4032]/72 tracking-[0.35em] text-xs font-serif-cn';
-        span.style.textShadow = '0 0 4px rgba(247, 240, 224, 0.96)';
-        span.textContent = item.text;
-        el.appendChild(span);
-        return new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(item.coords).addTo(map);
-      });
-
-      if (!map.getSource('xiake-routes')) {
-        map.addSource('xiake-routes', { type: 'geojson', data: routesRef.current });
-      }
-      if (!map.getLayer('xiake-routes-casing')) {
-        map.addLayer({
-          id: 'xiake-routes-casing',
-          type: 'line',
-          source: 'xiake-routes',
-          layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: {
-            'line-color': '#FAF5E8',
-            'line-width': ['interpolate', ['linear'], ['zoom'], 3, 4.4, 8, 6.6],
-            'line-opacity': 0.88,
-          },
-        });
-      }
-      if (!map.getLayer('xiake-routes-line')) {
-        map.addLayer({
-          id: 'xiake-routes-line',
-          type: 'line',
-          source: 'xiake-routes',
-          layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: {
-            'line-color': ['get', 'color'],
-            'line-width': ['interpolate', ['linear'], ['zoom'], 3, 2.2, 8, 3.6],
-            'line-dasharray': [
-              'case',
-              ['==', ['get', 'phase'], 'phase3_southwest'],
-              ['literal', [1, 0]],
-              ['literal', [2.6, 1.4]],
-            ],
-            'line-opacity': 0.9,
-          },
-        });
-      }
-
-      if (!map.getSource('xiake-measure-line')) {
-        map.addSource('xiake-measure-line', { type: 'geojson', data: measureRef.current });
-      }
-      if (!map.getLayer('xiake-measure-dash')) {
-        map.addLayer({
-          id: 'xiake-measure-dash',
-          type: 'line',
-          source: 'xiake-measure-line',
-          paint: {
-            'line-color': '#9E2A22',
-            'line-width': 2.6,
-            'line-dasharray': [2.2, 1.4],
-          },
-        });
-      }
-
-      if (!map.getSource('xiake-anchors')) {
-        map.addSource('xiake-anchors', { type: 'geojson', data: enrichedRef.current });
-      }
-      if (!map.getLayer('xiake-anchor-halo')) {
-        map.addLayer({
-          id: 'xiake-anchor-halo',
-          type: 'circle',
-          source: 'xiake-anchors',
-          paint: {
-            'circle-radius': [
-              'interpolate',
-              ['linear'],
-              ['zoom'],
-              3.5, ['case', ['==', ['get', 'isActive'], 1], 24, 13],
-              8.0, ['case', ['==', ['get', 'isActive'], 1], 34, 19],
-            ],
-            'circle-color': [
-              'case',
-              ['==', ['get', 'isActive'], 1],
-              'rgba(158, 42, 34, 0.22)',
-              'rgba(166, 119, 37, 0.08)',
-            ],
-            'circle-stroke-width': ['case', ['==', ['get', 'isActive'], 1], 2.2, 0],
-            'circle-stroke-color': '#9E2A22',
-          },
-        });
-      }
-
-      const isWoodblock = styleVariant === 'ming-woodblock';
-      await Promise.all(
-        SYMBOL_CATALOG.map(async (sym) => {
-          try {
-            const imgData = await loadSpriteAsImageData(sym.url, isWoodblock, 128);
-            if (map.hasImage(sym.id)) map.removeImage(sym.id);
-            map.addImage(sym.id, imgData, { pixelRatio: 2 });
-          } catch (e) {
-            console.warn('Failed loading sprite:', sym.id, e);
-          }
-        })
-      );
-
-      if (!map.getLayer('xiake-anchor-symbols')) {
-        map.addLayer({
-          id: 'xiake-anchor-symbols',
-          type: 'symbol',
-          source: 'xiake-anchors',
-          layout: {
-            'icon-image': ['get', 'spriteId'],
-            'icon-size': [
-              'interpolate',
-              ['linear'],
-              ['zoom'],
-              3.5, ['case', ['==', ['get', 'isActive'], 1], 0.80, 0.56],
-              7.0, ['case', ['==', ['get', 'isActive'], 1], 0.98, 0.74],
-              11.0, ['case', ['==', ['get', 'isActive'], 1], 1.15, 0.90],
-            ],
-            'icon-allow-overlap': true,
-            'icon-ignore-placement': true,
-            'symbol-sort-key': ['get', 'isActive'],
-          },
-        });
-      }
-
-      try {
-        if (enableRelief && map.getSource('terrain-dem')) {
-          map.setSky(getSkySpec(styleVariant));
-          map.setTerrain({ source: 'terrain-dem', exaggeration: 1.45 });
-        } else {
-          map.setTerrain(null);
-        }
-      } catch {
-        // ignore if unsupported
-      }
+function installSymbols(map: maplibregl.Map) {
+  map.addLayer({
+    id: 'xiake-stop-names', type: 'symbol', source: ANCHOR_SOURCE,
+    filter: ['all', ['!', ['get', 'isActive']], ['>=', ['zoom'], ['get', 'minZoom']]],
+    layout: {
+      'icon-image': ['get', 'spriteId'],
+      'icon-anchor': 'center',
+      'icon-offset': [0,-19],
+      'icon-size': ['interpolate',['linear'],['zoom'],3,0.72,4.6,0.89,6,1.14,8,1.44],
+      'icon-padding': 2,
+      'symbol-sort-key': ['get', 'priority'],
     },
-    []
-  );
+    paint: { 'icon-opacity': ['case', ['get', 'isMuted'], 0.68, 1] },
+  });
+  map.addLayer({
+    id: 'xiake-bookmark-space', type: 'symbol', source: ANCHOR_SOURCE,
+    filter: ['==', ['get', 'reserveLabel'], true],
+    layout: { 'icon-image': 'bookmark-space', 'icon-anchor': 'top', 'icon-offset': [0, 12],
+      'icon-allow-overlap': true },
+  });
+  map.addLayer({
+    id: 'xiake-anchor-current', type: 'symbol', source: ANCHOR_SOURCE,
+    filter: ['==', ['get', 'isActive'], true],
+    layout: {
+      'icon-image': ['get', 'spriteId'],
+      'icon-size': ['interpolate', ['linear'], ['zoom'], 3, 1.03, 6, 1.45, 8, 1.8, 12, 2],
+      'icon-offset':[0,-19],
+      'icon-padding': 1,
+      'icon-allow-overlap': true,
+      'icon-ignore-placement': false,
+    },
+  });
+}
 
-  // Initialize crisp 60fps MapLibre canvas once
+function isDemError(event: { error: Error; sourceId?: string }): boolean {
+  return event.sourceId === 'relief-dem' || event.sourceId === 'terrain-dem' ||
+    /terrarium|elevation-tiles-prod|raster-dem|terrain-dem|relief-dem/i.test(event.error.message);
+}
+
+interface StopPicker {
+  x: number;
+  y: number;
+  ids: string[];
+}
+
+export function XiakeMapCanvas({
+  onTrace,
+  anchors, visibleAnchors, activeAnchor, passage, story, showRoutes, basemapMode, reliefEnabled, onReliefFailure,
+  toolsRef, onSelectAnchor, flyTriggerKey, padding, rightPanelOccupied,
+  regionsOpen, onRegionsOpenChange, measureMode, onMeasureModeChange, legendExpanded, onLegendExpandedChange,
+  stopPickerOpen, onStopPickerOpenChange, selectedSpriteFilter, onSelectSprite, playbackMs, onManualInteraction, overviewRevision = 0,
+}: XiakeMapCanvasProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<maplibregl.Map | null>(null);
+  const traceRef = useRef<SVGSVGElement>(null);
+  const stopPassageRef = useRef<(() => void) | null>(null);
+  const arrivingRef = useRef<Passage | null>(null);
+  const styleEpoch = useRef(0);
+  const cameraRef = useRef<{ revision: number; epilogue: boolean; padding: MapInsets; measuring: boolean; overview: number; framed: boolean; width: number; height: number } | null>(null);
+  const reliefApplied = useRef(false);
+  const labelMarkerRef = useRef<maplibregl.Marker | null>(null);
+  const [readyEpoch, setReadyEpoch] = useState(0);
+  const [retry, setRetry] = useState(0);
+  const [painted, setPainted] = useState(false);
+  const [mapFailed, setMapFailed] = useState(false);
+  const [mapWarning, setMapWarning] = useState<'dem' | 'map' | null>(null);
+  const [span, setSpan] = useState<number|null>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [picker, setPicker] = useState<StopPicker | null>(null);
+  const [measurePoints, setMeasurePoints] = useState<AnchorFeature[]>([]);
+  const [measureCompact, setMeasureCompact] = useState(false);
+
+  // 故事保留未至的地名，测距不受先前的搜索或筛选限制。
+  const displayed = story || measureMode ? anchors : visibleAnchors;
+  const visibleById = useMemo(() => new Map(displayed.map((anchor) => [anchor.properties.id, anchor])), [displayed]);
+  const interaction = useRef({ measureMode, visibleById, onSelectAnchor, onStopPickerOpenChange, reliefEnabled, onReliefFailure, onManualInteraction });
+  useLayoutEffect(() => {
+    interaction.current = { measureMode, visibleById, onSelectAnchor, onStopPickerOpenChange, reliefEnabled, onReliefFailure, onManualInteraction };
+  }, [measureMode, visibleById, onSelectAnchor, onStopPickerOpenChange, reliefEnabled, onReliefFailure, onManualInteraction]);
+
+  const epilogue = story?.isEpilogue ?? false;
+  const mapAnchor = activeAnchor && visibleById.has(activeAnchor.properties.id) ? activeAnchor : null;
+  const emphasis = story && !epilogue && story.actIndex >= 2 ? story.perspective : null;
+  const activeAct = story?.actIndex;
+  const anchorData = useMemo<GeoJSON.FeatureCollection>(() => ({
+    type: 'FeatureCollection',
+    features: displayed.map((anchor) => {
+      const { id, phase, sequence, companion } = anchor.properties;
+      const arriving = id === passage?.to.properties.id;
+      const isActive = epilogue ? id === JIANGYIN_ID : anchor === activeAnchor;
+      const isEmphasized = epilogue ? id === JIANGYIN_ID : emphasis === 'science'
+        ? actForSequence(sequence) === activeAct && isScienceStop(anchor)
+        : emphasis === 'human' && sequence >= 18 && (isCompanionStop(anchor) ||
+          companion === 'both' || companion === 'jingwen' || companion === 'gupu');
+      const { importance, placeGroupId } = anchorSymbolMeta(anchor.properties);
+      const keyStop = isEmphasized && (epilogue || actForSequence(sequence) === activeAct);
+      const event = resolveAnchorEvent(anchor.properties);
+      const rank = keyStop || event ? 0 : importance === 'backbone' ? 1 : importance === 'regional' ? 2 : 3;
+      return {
+        type: 'Feature', geometry: anchor.geometry,
+        properties: {
+          id, phase, sequence, importance, placeGroupId, labelId: 'name-' + sequence,
+          spriteId: (isActive ? 'here-' : 'site-') + sequence,
+          priority: arriving ? -1 : rank * 100 + (keyStop ? 0 : 40) + sequence,
+          minZoom: arriving || rank < 2 || [5,6,7,11,12,14,17,21,24,26,29,32,34].includes(sequence) ? 0 : rank === 2 ? 4.9 : 5.5,
+          isActive, reserveLabel: isActive && !measureMode && !passage, isMuted: !arriving && !!emphasis && !isEmphasized,
+        },
+      };
+    }),
+  }), [displayed, activeAnchor, epilogue, emphasis, activeAct, measureMode, passage]);
+  const routeData = useMemo(() => showRoutes && !measureMode ? buildRoutes(anchors, displayed, story) : EMPTY_COLLECTION,
+    [anchors, displayed, story, showRoutes, measureMode]);
+  const departure = span ? anchors[span-1] : null;
+  const destination = span ? anchors[span] : null;
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(map?.getLayer('trace-selection'))map.setFilter('trace-selection',['==',['get','fromSeq'],span??-1]);
+  },[span,readyEpoch]);
+  useEffect(()=>setSpan(null),[measureMode,legendExpanded,regionsOpen,flyTriggerKey,showRoutes,passage,rightPanelOccupied,visibleAnchors]);
+  const measureData = useMemo<GeoJSON.FeatureCollection>(() => {
+    if (!measureMode || measurePoints.length < 2) return EMPTY_COLLECTION;
+    return { type: 'FeatureCollection', features: [{
+      type: 'Feature', properties: {},
+      geometry: { type: 'LineString', coordinates: buildGeodesicArc(measurePoints[0].geometry.coordinates, measurePoints[1].geometry.coordinates, 36) },
+    }] };
+  }, [measureMode, measurePoints]);
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
+    if (!measureMode) setMeasurePoints((previous) => previous.length ? [] : previous);
+    else setMeasurePoints((previous) => previous.every((anchor) => visibleById.has(anchor.properties.id)) ? previous : []);
+  }, [measureMode, visibleById]);
 
-    const initialVariant: MapStyleVariant = basemapRef.current;
-    const map = new maplibregl.Map({
-      container: containerRef.current,
-      style: createParchmentMapStyle(reliefRef.current, initialVariant),
-      center: [111.0, 28.5],
-      zoom: 4.5,
-      minZoom: 2.4,
-      maxZoom: 15.5,
-      pitch: reliefRef.current ? 34 : 0,
-      bearing: 0,
-      attributionControl: { compact: true },
-    });
+  useLayoutEffect(() => {
+    if (!measureMode || measurePoints.length !== 2) setMeasureCompact(false);
+  }, [measureMode, measurePoints]);
 
-    map.on('error', (e) => {
-      const msg = String(e?.error?.message || '');
-      if (msg.includes('terrarium') || msg.includes('Failed to fetch')) return;
-    });
-
-    map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), 'bottom-right');
-
-    map.once('style.load', async () => {
-      await installDataLayersAndSprites(map, basemapRef.current, reliefRef.current);
-
-      map.on('click', 'xiake-anchor-symbols', (e) => {
-        const feat = e.features?.[0];
-        if (!feat) return;
-        const id = feat.properties?.id;
-        const matched = anchors.find((a) => a.properties.id === id);
-        if (!matched) return;
-
-        if (measureModeRef.current) {
-          setMeasurePoints((prev) => {
-            if (prev.length >= 2) return [matched];
-            return [...prev, matched];
-          });
-          return;
-        }
-        onSelectRef.current(matched);
+  useLayoutEffect(() => {
+    if (!containerRef.current) return;
+    setPainted(false);
+    setMapFailed(false);
+    setMapWarning(null);
+    let map: maplibregl.Map;
+    try {
+      const initial = epilogue ? null : mapAnchor;
+      map = new maplibregl.Map({
+        container: containerRef.current,
+        center: initial?.geometry.coordinates ?? [109.5, 28.5],
+        zoom: initial ? 6.8 : 4.35,
+        minZoom: 2, maxZoom: 13, renderWorldCopies: false,
+        attributionControl: { compact: true },
       });
-
-      map.on('mouseenter', 'xiake-anchor-symbols', (e) => {
-        map.getCanvas().style.cursor = 'pointer';
-        const feat = e.features?.[0];
-        if (!feat) return;
-        const id = feat.properties?.id;
-        setHoveredAnchor(anchors.find((a) => a.properties.id === id) || null);
-      });
-
-      map.on('mouseleave', 'xiake-anchor-symbols', () => {
-        map.getCanvas().style.cursor = '';
-        setHoveredAnchor(null);
-      });
-
-      setMapReady(true);
-    });
+    } catch {
+      containerRef.current.replaceChildren();
+      setMapFailed(true);
+      return;
+    }
 
     mapRef.current = map;
-
-    return () => {
-      geoMarkersRef.current.forEach((m) => m.remove());
-      travelerMarkerRef.current?.remove();
-      labelMarkerRef.current?.remove();
-      map.remove();
-      mapRef.current = null;
-    };
-  }, [anchors, installDataLayersAndSprites]);
-
-  // Hot-swap basemap style (馆藏绢本 ↔ 明刻墨本 ↔ 山川晕渲)
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !mapReady) return;
-
-    const nextKey = `${basemapMode}-${reliefEnabled}`;
-    if (appliedStyleKeyRef.current === nextKey) return;
-    appliedStyleKeyRef.current = nextKey;
-
-    const onStyleReady = async () => {
-      await installDataLayersAndSprites(map, basemapMode, reliefEnabled);
-      if (reliefEnabled) {
-        map.easeTo({ pitch: 38, duration: 550 });
-      } else {
-        map.easeTo({ pitch: 0, duration: 400 });
-      }
-    };
-
-    map.once('style.load', onStyleReady);
-    map.setStyle(createParchmentMapStyle(reliefEnabled, basemapMode));
-
-    return () => {
-      map.off('style.load', onStyleReady);
-    };
-  }, [mapReady, basemapMode, reliefEnabled, installDataLayersAndSprites]);
-
-  // Update dynamic GeoJSON sources
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !mapReady) return;
-    const anchorSrc = map.getSource('xiake-anchors') as maplibregl.GeoJSONSource | undefined;
-    const routeSrc = map.getSource('xiake-routes') as maplibregl.GeoJSONSource | undefined;
-    const measureSrc = map.getSource('xiake-measure-line') as maplibregl.GeoJSONSource | undefined;
-    anchorSrc?.setData(enrichedGeoJSON);
-    routeSrc?.setData(dynamicRoutesGeoJSON);
-    measureSrc?.setData(measureLineGeoJSON);
-  }, [mapReady, enrichedGeoJSON, dynamicRoutesGeoJSON, measureLineGeoJSON]);
-
-  // Smooth native map.flyTo + Cute Q-version Xu Xiake marker placement (locked 60fps, zero per-frame setData!)
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !mapReady || !activeAnchor) return;
-
-    const targetCoords = activeAnchor.geometry.coordinates;
-
-    if (!travelerMarkerRef.current) {
-      const el = document.createElement('div');
-      el.className = 'pointer-events-none flex flex-col items-center';
-      el.innerHTML = `
-        <div class="relative flex flex-col items-center">
-          <img src="/assets/xu_xiake_q.png" alt="Q版徐霞客行旅像" class="w-14 h-14 object-contain xiake-q-bob-gentle drop-shadow-[0_4px_8px_rgba(34,26,19,0.32)]" />
-          <div class="w-3.5 h-3.5 rounded-full bg-[#9E2A22] border-2 border-[#FAF5E8] shadow-xs -mt-1.5"></div>
-        </div>
-      `;
-      travelerMarkerRef.current = new maplibregl.Marker({ element: el, anchor: 'bottom' })
-        .setLngLat(targetCoords)
-        .addTo(map);
-    } else {
-      travelerMarkerRef.current.setLngLat(targetCoords);
-    }
-
-    if (!labelMarkerRef.current) {
-      const lbl = document.createElement('div');
-      lbl.className = 'pointer-events-none';
-      const box = document.createElement('div');
-      box.className =
-        'px-2.5 py-1 rounded-[4px] border shadow-md text-center whitespace-nowrap bg-[#F7F0E0] border-[#9E2A22]';
-      const titleDiv = document.createElement('div');
-      titleDiv.className = 'font-serif-cn text-xs font-bold leading-tight text-[#221A13]';
-      titleDiv.dataset.role = 'title';
-      const metaDiv = document.createElement('div');
-      metaDiv.className = 'font-mono-num text-[10px] leading-tight mt-0.5 text-[#9E2A22]';
-      metaDiv.dataset.role = 'meta';
-      box.append(titleDiv, metaDiv);
-      lbl.appendChild(box);
-      labelMarkerRef.current = new maplibregl.Marker({ element: lbl, anchor: 'top', offset: [0, 8] })
-        .setLngLat(targetCoords)
-        .addTo(map);
-    } else {
-      labelMarkerRef.current.setLngLat(targetCoords);
-    }
-
-    const labelEl = labelMarkerRef.current.getElement();
-    const titleNode = labelEl.querySelector('[data-role="title"]');
-    const metaNode = labelEl.querySelector('[data-role="meta"]');
-    if (titleNode) titleNode.textContent = activeAnchor.properties.ancientName.split('（')[0];
-    if (metaNode) {
-      metaNode.textContent = `${activeAnchor.properties.year} · ${
-        activeAnchor.properties.elevationMeters ?? '—'
-      }m`;
-    }
-
-    const isDesktop = window.innerWidth >= 768;
-    const rawLeft = leftPanelOccupied ? Math.min(426, Math.floor(window.innerWidth * 0.34)) : 40;
-    const rawRight = rightPanelOccupied ? Math.min(446, Math.floor(window.innerWidth * 0.36)) : 40;
-    const padding: maplibregl.PaddingOptions = isDesktop
-      ? {
-          left: rawLeft,
-          right: rawRight,
-          top: 84,
-          bottom: bottomBarOccupied ? 120 : 48,
+    const reveal = () => { if (mapRef.current === map) setPainted(true); };
+    map.once("load", reveal);
+    const timeout = window.setTimeout(reveal, 2600);
+    map.on('error', (event) => {
+      if (mapRef.current !== map) return;
+      if (isDemError(event)) {
+        if (interaction.current.reliefEnabled) {
+          interaction.current.reliefEnabled = false;
+          setMapWarning('dem');
+          interaction.current.onReliefFailure();
         }
-      : {
-          left: 20,
-          right: 20,
-          top: 76,
-          bottom: leftPanelOccupied || bottomBarOccupied ? 260 : 40,
-        };
-
-    const preset = activeAnchor.properties.cameraPreset;
-    const targetZoom = preset ? Math.min(preset.zoom, 7.6) : 6.4;
-    const targetPitch = reliefEnabled ? Math.max(32, Math.min(48, preset?.pitch ?? 38)) : 0;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    map.flyTo({
-      center: targetCoords,
-      zoom: targetZoom,
-      pitch: targetPitch,
-      bearing: 0,
-      padding,
-      duration: prefersReduced ? 0 : 1000,
-      essential: true,
+        return;
+      }
+      setMapWarning((warning) => warning === 'dem' ? warning : 'map');
+      console.warn('舆图图层载入异常', event.error);
     });
-  }, [
-    mapReady,
-    activeAnchor,
-    flyTriggerKey,
-    leftPanelOccupied,
-    rightPanelOccupied,
-    bottomBarOccupied,
-    reliefEnabled,
-  ]);
+    map.on('webglcontextlost', () => {
+      if (mapRef.current === map) setMapFailed(true);
+    });
+    map.on('webglcontextrestored', () => {
+      if (mapRef.current === map) setMapFailed(false);
+    });
 
-  const jumpToRegion = (preset: (typeof REGION_PRESETS)[number]) => {
-    mapRef.current?.flyTo({
-      center: preset.center,
-      zoom: preset.zoom,
-      pitch: reliefEnabled ? 34 : 0,
-      bearing: 0,
-      duration: 850,
+    map.addControl(new maplibregl.ScaleControl({maxWidth:88,unit:'metric'}), 'bottom-left');
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), 'bottom-right');
+    const manual = () => {
+      stopPassageRef.current?.();
+      arrivingRef.current = null;
+      if (cameraRef.current) cameraRef.current.framed = false;
+      interaction.current.onManualInteraction?.();
+    };
+    map.on('dragstart', manual);
+    map.on('mouseenter','trace-targets',()=>{map.getCanvas().style.cursor='pointer';});
+    map.on('mouseleave','trace-targets',()=>{map.getCanvas().style.cursor='';});
+    map.on('movestart', (event) => {
+      if (event.originalEvent) manual();
+      setHoveredId(null);
+      interaction.current.onStopPickerOpenChange(false);
+    });
+    map.on('click', (event) => {
+      manual();
+      const { visibleById, onStopPickerOpenChange, measureMode } = interaction.current;
+      if (!map.getLayer(ANCHOR_HIT_LAYER)) return;
+      const { x, y } = event.point;
+      // Route strokes take precedence over transparent corners of the painted icons,
+      // except within the dot's touch radius. Clicking a place still opens its drawer.
+      const route = !measureMode && map.getLayer('trace-targets')
+        ? map.queryRenderedFeatures([x,y],{layers:['trace-targets']})[0] : undefined;
+      const atDot = route && map.queryRenderedFeatures([x,y],{layers:[ANCHOR_HIT_LAYER]}).some(f=>{
+        if(f.geometry.type!=='Point')return false;
+        const center=map.project(f.geometry.coordinates as [number,number]);
+        return Math.hypot(center.x-x,center.y-y)<15;
+      });
+      if(route&&!atDot) {
+        setSpan(route.properties.fromSeq);onStopPickerOpenChange(false);return;
+      }
+      setSpan(null);
+      const labels = map.getLayer('xiake-stop-names') ? map.queryRenderedFeatures([x, y], { layers: ['xiake-stop-names','xiake-anchor-current'] }) : [];
+      const features = labels.length ? labels : map.queryRenderedFeatures([[x - 6, y - 6], [x + 6, y + 6]], { layers: [ANCHOR_HIT_LAYER] });
+      const hitIds = new Set(features.map(({ properties }) => properties.id));
+      const groups = new Set(features.map(({ properties }) => properties.placeGroupId).filter(Boolean));
+      const matches = [...visibleById.values()]
+        .filter(({ properties }) => hitIds.has(properties.id) || groups.has(anchorSymbolMeta(properties).placeGroupId))
+        .sort((a, b) => a.properties.sequence - b.properties.sequence);
+      if (!matches.length) {
+        onStopPickerOpenChange(false);
+        return;
+      }
+      if (matches.length > 1) {
+        setPicker({ x, y, ids: matches.map((anchor) => anchor.properties.id) });
+        onStopPickerOpenChange(true);
+        return;
+      }
+      onStopPickerOpenChange(false);
+      if (!measureMode) interaction.current.onSelectAnchor(matches[0]);
+      else setMeasurePoints((previous) => recordMeasurePoint(previous, matches[0]));
+    });
+    map.on('mousemove', ANCHOR_HIT_LAYER, (event) => {
+      map.getCanvas().style.cursor = 'pointer';
+      if (window.matchMedia('(hover: hover)').matches) setHoveredId(event.features?.[0]?.properties.id ?? null);
+    });
+    map.on('mouseleave', ANCHOR_HIT_LAYER, () => {
+      map.getCanvas().style.cursor = '';
+      setHoveredId(null);
+    });
+    map.on('mousemove', 'xiake-stop-names', (event) => {
+      map.getCanvas().style.cursor = 'pointer';
+      if (window.matchMedia('(hover: hover)').matches) setHoveredId(event.features?.[0]?.properties.id ?? null);
+    });
+    map.on('mouseleave', 'xiake-stop-names', () => {
+      map.getCanvas().style.cursor = '';
+      setHoveredId(null);
+    });
+    return () => {
+      stopPassageRef.current?.();
+      arrivingRef.current = null;
+      styleEpoch.current += 1;
+      window.clearTimeout(timeout);
+      mapRef.current = null;
+      cameraRef.current = null;
+      reliefApplied.current = false;
+      labelMarkerRef.current?.remove();
+      labelMarkerRef.current = null;
+      map.remove();
+    };
+  }, [retry]);
+
+  useLayoutEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const epoch = ++styleEpoch.current;
+    const current = () => mapRef.current === map && styleEpoch.current === epoch;
+    const reportDemFailure = () => {
+      if (!current() || !interaction.current.reliefEnabled) return;
+      interaction.current.reliefEnabled = false;
+      setMapWarning('dem');
+      interaction.current.onReliefFailure();
+    };
+    const onStyleLoad = () => {
+      if (!current()) return;
+      // Lines of water printed beneath the land, tied to the map rather than the viewport.
+      const tile=document.createElement('canvas');
+      tile.width=tile.height=128;
+      const water=tile.getContext('2d')!;
+      water.strokeStyle=basemapMode==='ming-woodblock'?'#65574630':'#fdf1d948';
+      water.lineWidth=1.2;
+      for(let row=0;row<8;row++){
+        const y=8+row*16;
+        water.beginPath();
+        water.moveTo(0,y);
+        water.bezierCurveTo(32,y-7,32,y+7,64,y);
+        water.bezierCurveTo(96,y-7,96,y+7,128,y);
+        water.stroke();
+      }
+      map.addImage('river-silk',water.getImageData(0,0,128,128),{pixelRatio:2});
+      map.addLayer({id:'water-lines',type:'background',paint:{'background-pattern':'river-silk','background-opacity':0.58}},'land-background');
+      installDataLayers(map);
+      installLabels(map, basemapMode === 'ming-woodblock', anchors);
+      setReadyEpoch(epoch);
+      try {
+        if (reliefEnabled) {
+          for (const id of ['relief-dem', 'terrain-dem']) {
+            const source = map.getSource(id) as (maplibregl.Source & maplibregl.Evented) | undefined;
+            source?.on('error', reportDemFailure);
+          }
+          map.setSky(getSkySpec(basemapMode));
+          map.setTerrain({ source: 'terrain-dem', exaggeration: 1.45 });
+        } else map.setTerrain(null);
+        if (reliefApplied.current !== reliefEnabled) {
+          reliefApplied.current = reliefEnabled;
+          map.easeTo({ pitch: reliefEnabled ? 38 : 0, duration: 400 });
+        }
+      } catch {
+        if (reliefEnabled) reportDemFailure();
+      }
+      void installLandmarks(map,anchors,basemapMode==='ming-woodblock',current).then(()=>{
+        if(current()) installSymbols(map);
+      });
+    };
+    map.once('style.load', onStyleLoad);
+    try {
+      map.setStyle(createParchmentMapStyle(reliefEnabled, basemapMode), { diff: false });
+    } catch (error) {
+      console.warn('舆图底图初始化失败', error);
+      setMapFailed(true);
+    }
+    return () => {
+      styleEpoch.current += 1;
+      map.off('style.load', onStyleLoad);
+    };
+  }, [retry, basemapMode, reliefEnabled]);
+
+  useEffect(() => {
+    (mapRef.current?.getSource(ANCHOR_SOURCE) as maplibregl.GeoJSONSource | undefined)?.setData(anchorData);
+  }, [readyEpoch, anchorData]);
+  useEffect(() => {
+    (mapRef.current?.getSource(ROUTE_SOURCE) as maplibregl.GeoJSONSource | undefined)?.setData(routeData);
+  }, [readyEpoch, routeData]);
+  useEffect(() => {
+    (mapRef.current?.getSource(MEASURE_SOURCE) as maplibregl.GeoJSONSource | undefined)?.setData(measureData);
+  }, [readyEpoch, measureData]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !measureMode || mapFailed) return;
+    const pins = measurePoints.map((point, index) => {
+      const element = document.createElement('div');
+      element.className = 'measure-stop';
+      element.textContent = index ? '终' : '起';
+      return new maplibregl.Marker({ element }).setLngLat(point.geometry.coordinates).addTo(map);
+    });
+    return () => { pins.forEach(pin => pin.remove()); };
+  }, [measurePoints, measureMode, mapFailed, retry]);
+
+  useLayoutEffect(() => {
+    const map = mapRef.current;
+    if (!map || !measureMode) return;
+    if (!measureCompact) {
+      map.setPadding(padding);
+      return;
+    }
+    const panel = map.getContainer().parentElement?.querySelector('.measure-sheet')?.getBoundingClientRect();
+    if (!panel) return;
+    // 收拢测距浮层，避让两端的起、终标记。
+    frameStops(map, measurePoints, { ...padding, top: panel.bottom + 5 }, 0);
+  }, [measureMode, measureCompact, measurePoints, padding]);
+
+  useLayoutEffect(() => {
+    const map = mapRef.current;
+    const place = epilogue ? anchors.find(a => a.properties.id === JIANGYIN_ID) : mapAnchor;
+    if (!map || !place || mapFailed || measureMode || map.getContainer().clientHeight - padding.top - padding.bottom < 110) {
+      labelMarkerRef.current?.remove();
+      labelMarkerRef.current = null;
+      return;
+    }
+    if (!labelMarkerRef.current) {
+      const label = document.createElement('div');
+      label.className = 'map-bookmark pointer-events-none';
+      labelMarkerRef.current = new maplibregl.Marker({ element: label, anchor: 'top', offset: [0, 12] })
+        .setLngLat(place.geometry.coordinates).addTo(map);
+    }
+    const marker = labelMarkerRef.current;
+    marker.setLngLat(place.geometry.coordinates);
+    marker.getElement().textContent = epilogue ? '江阴 · 归乡' : names[place.properties.sequence-1] + ' · ' + place.properties.year;
+  }, [mapAnchor, epilogue, mapFailed, retry, measureMode, padding, anchors]);
+
+  useLayoutEffect(() => {
+    const map = mapRef.current;
+    const overlay = traceRef.current;
+    if (!passage || !overlay || !map || mapFailed || measureMode || readyEpoch !== styleEpoch.current) return;
+    arrivingRef.current = passage;
+    if (cameraRef.current) cameraRef.current.framed = false;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce.matches || passage.duration <= 0) return;
+    const cancel = runPassage(map, passage, padding, reliefEnabled, overlay);
+    const stop = () => {
+      if (stopPassageRef.current !== stop) return;
+      stopPassageRef.current = null;
+      reduce.removeEventListener('change', stop);
+      cancel();
+    };
+    stopPassageRef.current = stop;
+    reduce.addEventListener('change', stop);
+    return stop;
+  }, [passage, readyEpoch, padding, mapFailed, measureMode, reliefEnabled, basemapMode, retry]);
+
+  useLayoutEffect(() => {
+    const map = mapRef.current;
+    if (!map || !readyEpoch || readyEpoch !== styleEpoch.current || mapFailed || passage) return;
+    // 等 React 提交后的实测占位，避免先用旧面板宽度起飞。
+    const frame = requestAnimationFrame(() => {
+      const previous = cameraRef.current;
+      const { clientWidth: width, clientHeight: height } = map.getContainer();
+      const changed = previous?.revision !== flyTriggerKey && !(previous?.epilogue && epilogue);
+      const arriving = !!mapAnchor && arrivingRef.current?.to.properties.id === mapAnchor.properties.id;
+      arrivingRef.current = null;
+      const overview = !!overviewRevision && overviewRevision !== previous?.overview;
+      if (!changed && !overview && previous?.padding === padding && previous.width === width && previous.height === height
+         && previous.measuring === measureMode) {
+        previous.overview = overviewRevision;
+        return;
+      }
+      const framed = epilogue || overview || (!changed && !!previous?.framed);
+      cameraRef.current = { revision: flyTriggerKey, epilogue, padding, measuring: measureMode, overview: overviewRevision, framed, width, height };
+      const duration = !previous || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0
+        : Math.min(780, (playbackMs ?? 1600) * 0.58);
+      if (framed) {
+        frameStops(map, displayed.length ? displayed : anchors, padding, changed || overview ? duration : 0);
+        return;
+      }
+      if (!changed || !mapAnchor) {
+        map.setPadding(padding);
+        return;
+      }
+      const camera = stopCamera(mapAnchor, padding, width, reliefEnabled);
+      // App 提交新站可能与最后一个渲染帧错开。校正终点，不发起第二次飞行。
+      if (!arriving) {
+        map.flyTo({ ...camera, duration });
+        return;
+      }
+      const insets = map.getPadding();
+      if (map.getCenter().distanceTo(maplibregl.LngLat.convert(camera.center)) > 1 || Math.abs(map.getZoom() - camera.zoom) > 0.001 ||
+          Math.abs(map.getPitch() - camera.pitch) > 0.01 || Math.abs(map.getBearing()) > 0.01 ||
+          insets.left !== padding.left || insets.top !== padding.top || insets.right !== padding.right || insets.bottom !== padding.bottom) {
+        map.jumpTo(camera);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [readyEpoch, mapAnchor, flyTriggerKey, padding, reliefEnabled, mapFailed, epilogue, anchors,
+      displayed, playbackMs, overviewRevision, measureMode, passage]);
+
+  const jumpToRegion = (preset?: (typeof REGION_PRESETS)[number]) => {
+    const map = mapRef.current;
+    if (!map) return;
+    stopPassageRef.current?.();
+    arrivingRef.current = null;
+    onManualInteraction?.();
+    if (regionsOpen) onRegionsOpenChange(false);
+    const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 680;
+    if (cameraRef.current) cameraRef.current.framed = preset?.id === 'all';
+    if (preset?.id === 'all') {
+      frameStops(map, displayed.length ? displayed : anchors, padding, duration);
+      return;
+    }
+    const center = preset?.center ?? mapAnchor?.geometry.coordinates;
+    if (!center) return;
+    map.flyTo({
+      center, padding, zoom: preset?.zoom ?? 6.86,
+      pitch: reliefEnabled ? 34 : 0, bearing: 0, duration,
     });
   };
 
   const measureSummary = useMemo(() => {
     if (measurePoints.length < 2) return null;
     const [a, b] = measurePoints;
-    const km = Math.round(haversineKm(a.geometry.coordinates, b.geometry.coordinates));
-    const mingDays = Math.max(1, Math.round(km / 22));
+    const km = Number(haversineKm(a.geometry.coordinates, b.geometry.coordinates).toFixed(1));
+    const mingDays = Math.ceil(km / 22);
     const highSpeedHours = (km / 260).toFixed(1);
-    const flightMinutes = Math.max(25, Math.round((km / 780) * 60));
+    const flightMinutes = Math.round(km / 780 * 60);
     return { a, b, km, mingDays, highSpeedHours, flightMinutes };
   }, [measurePoints]);
 
+
+  const pickerAnchors = stopPickerOpen && picker
+    ? picker.ids.map((id) => visibleById.get(id)).filter((anchor): anchor is AnchorFeature => !!anchor)
+    : [];
+  const hoveredAnchor = !span && !passage && !stopPickerOpen && !legendExpanded && !measureMode && hoveredId ? visibleById.get(hoveredId) : undefined;
+  const hoveredEvent = hoveredAnchor && resolveAnchorEvent(hoveredAnchor.properties);
+  const hoveredPhoto = hoveredAnchor?.properties.modernComparison.gallery?.[0];
+  const previewUrl = hoveredPhoto?.url ?? hoveredAnchor?.properties.modernComparison.imageUrl;
+
+  const regions = REGION_PRESETS.map((region) => (
+    <button key={region.id} type="button" onClick={() => jumpToRegion(region)}
+      className="folio-tab px-2">{region.label}</button>
+  ));
+
   return (
-    <div
-      className={`relative w-full h-full overflow-hidden overscroll-contain bg-[var(--bg-canvas)] ${
-        hidden ? 'invisible pointer-events-none' : ''
-      }`}
-    >
-      <div ref={containerRef} className="w-full h-full" aria-label="徐霞客游记历史地理古舆图" />
-
-      {/* 右上角：区域快捷视角 + 古今里距测尺 */}
-      <div className="hidden sm:flex fixed right-5 top-20 z-20 flex-col items-end gap-2 pointer-events-none">
-        <div className="pointer-events-auto paper-panel p-1 flex items-center gap-0.5">
-          <Compass className="w-3.5 h-3.5 text-[var(--accent-cinnabar)] ml-1.5 mr-1" />
-          {REGION_PRESETS.map((reg) => (
-            <button
-              key={reg.id}
-              type="button"
-              onClick={() => jumpToRegion(reg)}
-              className="tactile-press px-2.5 py-1 text-[11px] font-serif-cn font-medium rounded-[4px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer"
-            >
-              {reg.label}
-            </button>
-          ))}
+    <div data-passing={!!passage} className="atlas-map relative h-full w-full overflow-hidden overscroll-contain bg-[var(--bg-canvas)]">
+      {!mapFailed && <div className="map-arrival" data-painted={painted} aria-hidden="true"><div><img src="/peaks.svg" alt=""/>展图中</div></div>}
+      <div ref={containerRef} className="size-full" aria-label="徐霞客游记历史地理古舆图" />
+      {departure && destination && !passage && !rightPanelOccupied && !measureMode && <div className="span-preview map-preview paper-panel-solid fixed z-30">
+        <div>
+          <strong>{names[departure.properties.sequence-1]} → {names[destination.properties.sequence-1]}</strong>
+          <p>{transport(departure,destination)}示意 · 直距约 {Math.round(haversineKm(departure.geometry.coordinates,destination.geometry.coordinates))} km</p>
         </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            setMeasureMode((v) => !v);
-            setMeasurePoints([]);
-          }}
-          className={`pointer-events-auto tactile-press paper-panel px-2.5 py-1.5 flex items-center gap-1.5 text-[11px] font-medium cursor-pointer ${
-            measureMode
-              ? 'bg-[var(--accent-cinnabar)] text-[#FAF5E8] border-[var(--accent-cinnabar)]'
-              : 'text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
-          }`}
-          title="点击舆图任意两处古迹，计算古今行旅耗时对照"
-        >
-          <Ruler className="w-3.5 h-3.5" />
-          <span>{measureMode ? '退出量尺' : '古今里程尺'}</span>
-        </button>
-      </div>
-
-      {/* 古今测距结果卡 */}
-      {measureMode && (
-        <div className="fixed top-44 right-5 z-30 w-80 paper-panel-solid atlas-frame p-4 space-y-2.5 text-xs">
-          <div className="flex items-center justify-between">
-            <span className="font-serif-cn font-bold text-[var(--accent-cinnabar)] flex items-center gap-1.5">
-              <Ruler className="w-3.5 h-3.5" />
-              <span>舆图大圆弧 · 古今行旅对照</span>
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                setMeasureMode(false);
-                setMeasurePoints([]);
-              }}
-              aria-label="关闭古今里程尺"
-              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-          {measurePoints.length === 0 && (
-            <p className="text-[var(--text-secondary)]">请在舆图上依次点选第 1 处与第 2 处古迹标记。</p>
+        <button type="button" className="folio-primary" onClick={()=>{setSpan(null);onTrace(departure,destination);}}>重走此段</button>
+        <button type="button" className="folio-close" aria-label="关闭路段" onClick={()=>setSpan(null)}><X size={16}/></button>
+      </div>}
+      {passage && <PassageTrace key={passage.id} passage={passage} svgRef={traceRef} />}
+      {mapFailed && <FallbackMap stops={displayed} focus={mapAnchor} routes={routeData} select={onSelectAnchor}
+        onRetry={()=>setRetry(value=>value+1)}/>}
+      {!rightPanelOccupied && !mapFailed && mapWarning && (
+        <div className="map-preview paper-panel-solid fixed z-[35] px-3 py-2" role="status">
+          <p>{mapWarning === 'dem' ? '地形载入失败，已关闭山川晕渲。' : '部分底图载入失败。'}</p>
+          {mapWarning === 'map' && (
+            <button type="button" className="folio-link" onClick={() => setRetry((value) => value + 1)}>重试舆图</button>
           )}
-          {measurePoints.length === 1 && (
-            <p className="text-[var(--text-primary)]">
-              起点：<strong>{measurePoints[0].properties.ancientName.split('（')[0]}</strong>，请续点终点…
-            </p>
-          )}
-          {measureSummary && (
-            <div className="space-y-2 pt-1.5 border-t border-[var(--border-subtle)]">
-              <div className="font-semibold text-[var(--text-primary)] font-serif-cn">
-                {measureSummary.a.properties.ancientName.split('（')[0]} ↔{' '}
-                {measureSummary.b.properties.ancientName.split('（')[0]}
-              </div>
-              <div className="grid grid-cols-2 gap-2 font-mono-num">
-                <div className="p-2 rounded-[4px] telemetry-card">
-                  <div className="text-[10px] text-[var(--text-secondary)]">直线距离</div>
-                  <div className="text-sm font-bold text-[var(--text-primary)]">{measureSummary.km} km</div>
-                </div>
-                <div className="p-2 rounded-[4px] telemetry-card">
-                  <div className="text-[10px] text-[var(--text-secondary)]">明代山道徒步</div>
-                  <div className="text-sm font-bold text-[var(--accent-cinnabar)]">
-                    约 {measureSummary.mingDays} 日
-                  </div>
-                </div>
-                <div className="p-2 rounded-[4px] telemetry-card">
-                  <div className="text-[10px] text-[var(--text-secondary)]">当代高铁对照</div>
-                  <div className="text-sm font-bold text-[var(--geo-mountain)]">
-                    {measureSummary.highSpeedHours} h
-                  </div>
-                </div>
-                <div className="p-2 rounded-[4px] telemetry-card">
-                  <div className="text-[10px] text-[var(--text-secondary)]">民航直飞对照</div>
-                  <div className="text-sm font-bold text-[var(--geo-water)]">
-                    {measureSummary.flightMinutes} min
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
+          {!mapFailed && <button type="button" className="folio-button" onClick={() => setMapWarning(null)}>关闭提示</button>}
         </div>
       )}
 
-      {/* 右下角：交互式「12 枚手绘专题符号」图鉴快筛条 */}
-      <div className="hidden md:block fixed bottom-36 right-5 z-25 pointer-events-auto">
-        {!legendExpanded ? (
-          <button
-            type="button"
-            onClick={() => setLegendExpanded(true)}
-            className="tactile-press paper-panel px-3 py-1.5 flex items-center gap-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer"
-          >
-            <BookMarked className="w-3.5 h-3.5 text-[var(--accent-cinnabar)]" />
-            <span>
-              {selectedSpriteFilter
-                ? `已筛选：${SYMBOL_CATALOG.find((s) => s.id === selectedSpriteFilter)?.label}`
-                : '十二枚古迹符号图鉴'}
-            </span>
-          </button>
-        ) : (
-          <div className="paper-panel-solid atlas-frame p-3 w-[348px] space-y-2.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-serif-cn font-bold text-[var(--text-primary)]">
-                古迹符号图鉴（点击筛图）
-              </span>
-              <div className="flex items-center gap-2">
-                {selectedSpriteFilter && (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedSpriteFilter(null)}
-                    className="text-[11px] text-[var(--accent-cinnabar)] underline cursor-pointer"
-                  >
-                    显示全部
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setLegendExpanded(false)}
-                  className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-                  aria-label="收起符号图鉴"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
+      <div className="atlas-tools" onBlur={(event) => {
+        if (regionsOpen && !event.currentTarget.contains(event.relatedTarget)) onRegionsOpenChange(false);
+      }}>
+        <div ref={toolsRef} data-occupied="tools" className="tool-row" hidden={rightPanelOccupied || mapFailed}>
+          <nav aria-label="视野" className="paper-panel relative region-list">{regions}</nav>
+          {mapAnchor && !epilogue && <button type="button" className="folio-button locate-stop" title="回到当前站" aria-label="回到当前站"
+            onClick={() => jumpToRegion()}><LocateFixed size={17} /></button>}
+          <button type="button" aria-expanded={regionsOpen} aria-controls="region-menu"
+            className="folio-button mobile-only" onClick={() => onRegionsOpenChange(!regionsOpen)}>视野</button>
+          <button type="button" aria-pressed={measureMode} className="folio-button"
+            onClick={() => onMeasureModeChange(!measureMode)}><Ruler size={16} />测距</button>
+          <button type="button" className="folio-button" aria-expanded={legendExpanded} aria-controls="map-legend"
+            onClick={() => onLegendExpandedChange(!legendExpanded)}><MapIcon size={16} />图例</button>
+        </div>
+        {regionsOpen && (
+          <nav id="region-menu" aria-label="视野" className="tool-sheet paper-panel grid grid-cols-2 mobile-only">{regions}</nav>
+        )}
+        {!rightPanelOccupied && !mapFailed && (
+          <>
+            {measureMode && (
+              <section aria-label="两地测距" className="tool-sheet measure-sheet paper-panel w-[300px] px-3 pb-3 scroll-parchment">
+                <header className="flex items-center justify-between">
+                  {measureCompact && measureSummary
+                    ? <button type="button" className="folio-link" onClick={() => setMeasureCompact(false)}>{measureSummary.km} km · 展开</button>
+                    : <h2 className="folio-heading">两地测距</h2>}
+                  <button type="button" disabled={!measurePoints.length} className="folio-link" onClick={() => setMeasurePoints([])}>清空</button>
+                  <button type="button" aria-label="关闭测距" className="folio-close"
+                    onClick={() => { onMeasureModeChange(false); }}><X size={17} /></button>
+                </header>
+                <div hidden={measureCompact}>
+                  <select className="distance-picker" aria-label={measurePoints.length === 1 ? '选择终点' : '选择起点'} value=""
+                    onChange={event => {
+                      const next = visibleById.get(event.target.value);
+                      if (next) setMeasurePoints(previous => recordMeasurePoint(previous, next));
+                    }}>
+                    <option value="">{measurePoints.length === 1 ? '选终点' : '选起点'} · 全部 {anchors.length} 站</option>
+                    {anchors.map(a => <option key={a.id} value={a.properties.id}
+                      disabled={measurePoints.length === 1 && measurePoints[0] === a}>
+                      {a.properties.sequence}　{a.properties.ancientName} · {a.properties.year}
+                    </option>)}
+                  </select>
+                  <div aria-live="polite" className="text-[var(--text-secondary)]">
+                    {measurePoints.length === 0 && <p>也可在图上依次点选两地</p>}
+                    {measurePoints.length === 1 && <p>已选 {measurePoints[0].properties.ancientName.split('（')[0]}，再点一处</p>}
+                    {measureSummary && (
+                      <>
+                        <p className="font-serif-cn">{measureSummary.a.properties.ancientName.split('（')[0]} 至 {measureSummary.b.properties.ancientName.split('（')[0]}</p>
+                        <dl className="mt-2 grid grid-cols-2">
+                          {[
+                            ['直线距离', `${measureSummary.km} km`],
+                            ['步行 · 每日22公里', measureSummary.km < 22 ? '不足一日' : `约 ${measureSummary.mingDays} 日`],
+                            ...(measureSummary.km >= 80 ? [['高铁 · 260 km/h', `约 ${measureSummary.highSpeedHours} 小时`]] : []),
+                            ...(measureSummary.km >= 500 ? [['飞机 · 780 km/h', `约 ${measureSummary.flightMinutes} 分钟`]] : []),
+                          ].map(([label, value], index) => (
+                            <div key={label} className={`folio-rule px-2 py-1.5 ${index % 2 ? 'border-l border-[var(--border-subtle)]' : ''}`}>
+                              <dt>{label}</dt>
+                              <dd className="font-semibold text-[var(--text-primary)]">{value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                        <p className="mt-2 text-xs">按两地直线距离匀速估算，未计道路、地势及换乘。</p>
+                        <button type="button" className="folio-link" onClick={() => setMeasureCompact(true)}>在图上看两地</button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </section>
+            )}
+            {legendExpanded && (
+              <div id="map-legend" className="tool-sheet paper-panel w-[360px] px-2 pb-2 scroll-parchment">
+                <header className="flex items-center justify-between">
+                  <h2 className="folio-heading">图例</h2>
+                  {selectedSpriteFilter && <button type="button" className="folio-link"
+                    onClick={() => onSelectSprite?.(null)}>显示全部</button>}
+                  <button type="button" className="folio-close" aria-label="关闭图例"
+                    onClick={() => onLegendExpandedChange(false)}><X size={17} /></button>
+                </header>
+                  <div className="map-legend-note folio-rule">
+                    {story && !epilogue ? '实线为已行，虚线为将行。' : '线色按行旅分期。'}曲线仅示同次行旅的站序，点线可重走该段。双环表示重访。
+                    {onSelectSprite && '点图例筛选。'}
+                    {(!story || epilogue) && (
+                      <ul className="flex flex-wrap gap-x-3 mt-1">
+                        {Object.values(PHASE_META).map(phase => (
+                          <li key={phase.years} className="flex items-center gap-1">
+                            <span aria-hidden="true" className="w-4 border-t-2" style={{ borderColor: phase.color }} />{phase.shortLabel}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                  {emphasis === 'human' && (
+                    <ul className="folio-rule flex flex-wrap gap-x-3 px-1 py-2">
+                      <li className="flex items-center gap-1"><span className="w-4 border-t-2" style={{ borderColor: JINGWEN_COLOR }} />静闻同行</li>
+                      <li className="flex items-center gap-1"><span className="w-4 border-t-2 border-dashed" style={{ borderColor: JINGWEN_COLOR }} />负骨西行</li>
+                      <li className="flex items-center gap-1"><span className="w-4 border-t-2" style={{ borderColor: GUPU_COLOR }} />顾仆随行</li>
+                    </ul>
+                  )}
+                  <div className="grid grid-cols-3 md:grid-cols-4">
+                  {SYMBOL_CATALOG.map((symbol) => (
+                    <button key={symbol.id} type="button" title={symbol.description}
+                      aria-pressed={selectedSpriteFilter === symbol.id}
+                      disabled={!onSelectSprite}
+                      onClick={() => onSelectSprite?.(selectedSpriteFilter === symbol.id ? null : symbol.id)}
+                      className="folio-tab flex flex-col items-center gap-1 px-0 py-2 disabled:opacity-100">
+                      <ResponsiveImage src={symbol.url} alt="" variant="thumb" contain className="size-8" />
+                      {symbol.label}
+                    </button>
+                  ))}
+                  </div>
+                  <div className="map-legend-note folio-rule">
+                    今地名与水系取自 Natural Earth，省界据 DataV。地形据
+                    <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noreferrer"> Mapzen Terrain Tiles </a>
+                    （USGS / NOAA）。
+                  </div>
               </div>
-            </div>
-            <div className="grid grid-cols-4 gap-1.5">
-              {SYMBOL_CATALOG.map((sym) => {
-                const active = selectedSpriteFilter === sym.id;
-                return (
-                  <button
-                    key={sym.id}
-                    type="button"
-                    onClick={() => setSelectedSpriteFilter(active ? null : sym.id)}
-                    title={sym.description}
-                    className={`tactile-press p-1.5 rounded-[4px] border flex flex-col items-center text-center cursor-pointer ${
-                      active
-                        ? 'bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)] ring-1 ring-[var(--accent-cinnabar)]'
-                        : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]'
-                    }`}
-                  >
-                    <div className="w-8 h-8 rounded-full bg-[#FAF5E8] p-0.5 flex items-center justify-center border border-[var(--border-subtle)]">
-                      <img src={sym.url} alt={sym.label} className="w-full h-full object-contain" />
-                    </div>
-                    <span className="text-[10px] text-[var(--text-primary)] mt-1 leading-tight">
-                      {sym.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+            )}
+          </>
         )}
       </div>
-
-      {/* 古典子午指南罗经（静态零开销） */}
-      {!rightPanelOccupied && !legendExpanded && !measureMode && (
-        <div className="hidden lg:flex fixed bottom-48 right-5 z-20 pointer-events-none paper-panel px-2.5 py-2 items-center gap-2.5">
-          <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0" aria-hidden="true">
-            <circle cx="18" cy="18" r="15" fill="none" stroke="var(--border-strong)" strokeWidth="1" />
-            <circle
-              cx="18"
-              cy="18"
-              r="11"
-              fill="none"
-              stroke="var(--geo-mountain)"
-              strokeDasharray="2 2"
-              strokeWidth="0.9"
-              opacity="0.7"
-            />
-            <polygon points="18,4 21,18 18,15 15,18" fill="var(--accent-cinnabar)" />
-            <polygon points="18,32 21,18 18,21 15,18" fill="var(--geo-mountain)" opacity="0.75" />
-            <circle cx="18" cy="18" r="1.8" fill="var(--accent-amber)" />
-          </svg>
-          <div className="leading-tight">
-            <div className="font-serif-cn text-[10.5px] font-bold text-[var(--text-primary)] tracking-wider">
-              子午正针 · 北坎
-            </div>
-            <div className="font-mono-num text-[9.5px] text-[var(--text-secondary)]">
-              明代游记舆图考订
-            </div>
-          </div>
-        </div>
+      {!mapWarning && epilogue && hoveredAnchor?.properties.id === JIANGYIN_ID && (
+        <p className="map-preview pointer-events-none fixed z-30 paper-panel-solid px-3 py-2 font-serif-cn">江阴 · 归乡</p>
       )}
-
-      {/* 悬停古迹预览笺注卡片 */}
-      {hoveredAnchor && hoveredAnchor.properties.id !== activeAnchor?.properties.id && (
-        <div className="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-30 paper-panel-solid pill-enter p-2.5 flex items-center gap-3 max-w-sm">
-          {hoveredAnchor.properties.modernComparison.imageUrl && (
-            <img
-              src={hoveredAnchor.properties.modernComparison.imageUrl}
-              alt={hoveredAnchor.properties.modernName}
-              className="w-16 h-12 object-cover rounded-[4px] border border-[var(--border-subtle)] shrink-0"
+      {!mapWarning && hoveredAnchor && hoveredAnchor.properties.id !== activeAnchor?.properties.id &&
+        !(epilogue && hoveredAnchor.properties.id === JIANGYIN_ID) && (
+        <div className="map-preview pointer-events-none fixed z-30 paper-panel-solid pill-enter p-2.5 flex items-center gap-3">
+          {previewUrl && (
+            <ResponsiveImage variant="thumb"
+              src={previewUrl}
+              alt={hoveredPhoto?.caption || hoveredAnchor.properties.modernName}
+              className="w-16 h-12 shrink-0"
             />
           )}
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="cinnabar-seal px-1.5 py-0.5 text-[10px] font-bold">
+              <span className="text-[var(--text-secondary)]">
                 {hoveredAnchor.properties.year}
               </span>
               <span className="font-serif-cn text-sm font-bold text-[var(--text-primary)] truncate">
                 {hoveredAnchor.properties.ancientName}
               </span>
             </div>
-            <div className="text-[11px] text-[var(--text-secondary)] truncate mt-0.5">
-              {hoveredAnchor.properties.modernName} · {hoveredAnchor.properties.elevationMeters ?? '—'}m
+            <div className="text-[12px] text-[var(--text-secondary)] truncate mt-0.5">
+              {hoveredAnchor.properties.modernName} · {hoveredEvent?.label ?? (hoveredAnchor.properties.elevationMeters ?? '—') + ' m'}
             </div>
           </div>
         </div>
       )}
+      {picker && pickerAnchors.length > 0 && !mapFailed && (
+        <section aria-label="重访选站" className="paper-panel-solid absolute z-[45] overflow-auto scroll-parchment"
+          style={{
+            width: Math.min(288, window.innerWidth - padding.left - padding.right),
+            maxHeight: Math.min(240, Math.max(0, window.innerHeight - padding.top - padding.bottom)),
+            left: Math.max(padding.left, Math.min(picker.x - 22, window.innerWidth - padding.right - 288)),
+            top: Math.max(padding.top, Math.min(picker.y + 12, window.innerHeight - padding.bottom - 240)),
+          }}>
+          <header className="flex items-center justify-between px-3">
+            <h2 className="folio-heading">选站</h2>
+            <button type="button" aria-label="关闭选站" className="folio-close" onClick={() => onStopPickerOpenChange(false)}><X size={16} /></button>
+          </header>
+          <ul className="max-h-[min(12rem,32dvh)] overflow-auto scroll-parchment">
+            {pickerAnchors.map((anchor) => {
+              const { id, year, essayTitle, ancientName } = anchor.properties;
+              const event = resolveAnchorEvent(anchor.properties);
+              if (epilogue && id === JIANGYIN_ID && !measureMode) {
+                return <li key={id} className="folio-rule px-3 py-2 font-serif-cn">江阴 · 归乡</li>;
+              }
+              return (
+                <li key={id} className="folio-rule">
+                  <button type="button" className="folio-tab w-full px-3 text-left whitespace-normal" onClick={() => {
+                    onStopPickerOpenChange(false);
+                    if (measureMode) setMeasurePoints((previous) => recordMeasurePoint(previous, anchor));
+                    else onSelectAnchor(anchor);
+                  }}>
+                    <span className="block font-serif-cn">{year} · {ancientName.split('（')[0]}</span>
+                    <span className="block text-[var(--text-secondary)]">{essayTitle}{event && ' · ' + event.label}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
     </div>
   );
+}
+
+function recordMeasurePoint(previous: AnchorFeature[], anchor: AnchorFeature) {
+  if (previous.length >= 2) return [anchor];
+  return previous[0] === anchor ? previous : [...previous, anchor];
 }

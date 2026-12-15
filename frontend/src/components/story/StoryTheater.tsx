@@ -1,596 +1,325 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import gsap from 'gsap';
-import {
-  BookOpen,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ChevronUp,
-  Compass,
-  Film,
-  Mountain,
-  Sparkles,
-  Users,
-  ZoomIn,
-} from 'lucide-react';
-import type { AnchorExtraExcerpt, AnchorFeature, JourneyInterlude } from '../../types/xiake';
-import { resolveAnchorSprite, SYMBOL_CATALOG } from '../../map/symbolMapping';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { names } from './waypoints';
+import type { Passage } from '../../state/journey';
+import { ResponsiveImage } from '../common/ResponsiveImage';
+import { BookOpen, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, ChevronsUp, Stamp, Images, Play, Route, Mountain } from 'lucide-react';
+import type { AnchorExtraExcerpt, AnchorFeature, HistoricalSourcesBundle, JourneyInterlude } from '../../types/xiake';
+import { actForSequence, EPILOGUE_INDEX, isCompanionStop, isScienceStop, type Perspective, type StoryState } from '../../state/atlasState';
+import { resolveAnchorEvent } from '../../map/symbolMapping';
+import type { ArchiveTab } from '../social/CitationsModal';
 
 interface StoryAct {
   id: string;
   numeral: string;
   title: string;
   years: string;
-  subtitle: string;
-  anchorId: string;
   dualHelix?: {
-    scienceLabel: string;
-    scienceAnchorId: string;
     scienceSummary: string;
-    humanLabel: string;
-    humanAnchorId: string;
     humanSummary: string;
   };
   narrative: string;
 }
 
-const STORY_ACTS: StoryAct[] = [
+export const STORY_ACTS: StoryAct[] = [
   {
     id: 'act1',
     numeral: '壹',
-    title: '意气初征 · 东南名山',
+    title: '东南名山',
     years: '1613–1623',
-    subtitle: '以双足丈量天台、雁荡、黄山与五岳脊梁',
-    anchorId: 'anh_1613_ninghai',
     narrative:
       '二十七岁那年春末，徐霞客告别江阴晴山堂，从浙江宁海西门跨出万里游历的第一步。十年间他数次踏雪攀登黄山莲花峰与天都峰、探源武夷九曲、并冒风雪奔走中岳嵩山与西岳华山，最后采武当榔梅赶归为老母祝寿。',
   },
   {
     id: 'act2',
     numeral: '贰',
-    title: '山河壮游 · 重游纠谬',
+    title: '重游名山',
     years: '1628–1635',
-    subtitle: '二游闽地、三登雁荡绝顶、北上五台与恒山',
-    anchorId: 'anh_1632_yandang2',
     narrative:
-      '面对友人对旧记的疑问，徐霞客毅然三返雁荡山，登上雁湖岗实测查明大龙湫水源，立下“不盲从旧志、惟实地互订”的科考准则。随后他出京越龙泉关登临华北最高峰五台山北台，并折入恒山金龙峡。',
+      '面对友人对旧记的疑问，徐霞客毅然三返雁荡山，登上雁湖岗实测查明大龙湫水源，并订正旧记。随后他出京越龙泉关登临华北最高峰五台山北台，并折入恒山金龙峡。',
   },
   {
     id: 'act3',
     numeral: '叁',
-    title: '万里遐征 · 科学 × 生死双线',
+    title: '湘桂行旅',
     years: '1636–1638',
-    subtitle: '湘江夜劫、桂林探洞与南宁永诀',
-    anchorId: 'anh_1637_guilin_qixing',
     dualHelix: {
-      scienceLabel: '科学线：桂林岩溶实证',
-      scienceAnchorId: 'anh_1637_guilin_qixing',
       scienceSummary:
-        '持火把深入桂林七星岩等百余溶洞，实测石钟乳、峰林与地下伏流关系，比欧洲同类岩溶专论早近两百年。',
-      humanLabel: '人文线：遇盗与静闻托骨',
-      humanAnchorId: 'anh_1637_nanning_jingwen',
+        '他举火进入桂林七星岩等洞穴，记录石钟乳、峰林与地下水道。',
       humanSummary:
         '湘江夜泊遇盗焚舟，静闻誓死护血经受创，后病逝南宁崇善寺。霞客悲痛承诺，携其骨灰与血经继续西行。',
     },
     narrative:
-      '崇祯九年九月，五十岁的徐霞客携僧人静闻与顾仆自江阴放舟启程。这段西南壮游交织着中国古代地理学最辉煌的喀斯特考察，与最沉痛的生死同行记忆。点击下方开关可即时切换两种视角。',
+      '崇祯九年九月，五十岁的徐霞客携僧人静闻与顾仆自江阴放舟启程。他沿湘江入广西，考察桂林的峰林与洞穴，后继续向西。',
   },
   {
     id: 'act4',
     numeral: '肆',
-    title: '天涯滇游 · 极边实证巅峰',
+    title: '滇中行旅',
     years: '1638–1639',
-    subtitle: '四成篇幅所在：江源辩证、火山热海与鸡山修志',
-    anchorId: 'anh_1639_lijiang_mufu',
     dualHelix: {
-      scienceLabel: '科学线：溯江纪源与火山热海',
-      scienceAnchorId: 'anh_1639_tengchong_rehai',
       scienceSummary:
-        '在丽江考定金沙江为长江正源，颠覆千年《禹贡》旧说；西抵腾越亲测打鹰山火山与热海沸泉滚涌奇观。',
-      humanLabel: '人文线：鸡足山瘞骨与顾仆叛去',
-      humanAnchorId: 'anh_1639_jizushan_final',
+        '在丽江考定金沙江为长江正源；西抵腾越，记下打鹰山的地貌与热海的沸泉。',
       humanSummary:
         '终将静闻遗骨安葬于鸡足山悉檀寺旁；然患难三载的顾仆竟携资潜逃，霞客抱病草创《鸡山志》直至足疾废行。',
     },
     narrative:
-      '在云南的一年九个月里，徐霞客走遍十州市，写下二十五万字《滇游日记》，占全书存世篇幅四成以上。这里既是《溯江纪源》与地热考察的科学高峰，也是他一生行旅的灵魂终点。',
+      '在云南的一年九个月里，徐霞客走遍十州市，写下二十五万字《滇游日记》，占全书存世篇幅四成以上。他在丽江考察江源，在腾越记录沸泉，最后回到鸡足山。',
   },
   {
     id: 'act5',
     numeral: '伍',
-    title: '大江尾闾 · 四百年回响',
+    title: '归乡与成书',
     years: '1640–今',
-    subtitle: '从一部手抄奇书到 5 月 19 日中国旅游日',
-    anchorId: 'anh_1636_jiangyin',
     narrative:
       '崇祯十三年，双脚俱废的徐霞客由丽江木增派人护送返归江阴，翌年病逝。经陈函辉、季梦良与李寄辗转抢救抄录，《徐霞客游记》终成传世巨著；四百年后，他开篇启程的日子成为全国性的「中国旅游日」。',
   },
 ];
 
 interface StoryTheaterProps {
+  onReadSource: (id: string) => void;
+  stamped: boolean;
+  onToggleStamp: (id: string) => void;
   anchors: AnchorFeature[];
-  activeAnchor: AnchorFeature;
+  mobileExpanded: boolean;
+  onExpandedChange: (expanded: boolean) => void;
+  activeAnchor: AnchorFeature | null;
+  story: StoryState;
+  historicalArchive?: HistoricalSourcesBundle['historicalArchive'];
+  onSelectAct: (actIndex: number, anchor?: AnchorFeature) => void;
+  onSelectPerspective: (perspective: Perspective) => void;
+  onOpenArchive: (tab: ArchiveTab) => void;
   extraExcerpt?: AnchorExtraExcerpt | null;
   matchedInterlude?: JourneyInterlude | null;
-  onSelectAnchor: (anchor: AnchorFeature, triggerInterlude?: boolean) => void;
-  onReplayInterlude: (interlude: JourneyInterlude, toAnchor: AnchorFeature) => void;
+  onSelectAnchor: (anchor: AnchorFeature) => void;
+  onTravel: (anchor: AnchorFeature) => void;
+  onReturnHome: () => void;
+  passage: Passage | null;
+  onSkipPassage: () => void;
+  onReplayInterlude: (interlude: JourneyInterlude) => void;
   onOpenDetailCard: () => void;
   onOpenGallery?: (initialIndex?: number) => void;
+  onOpenPoster: () => void;
+  onReadingChange: (open: boolean) => void;
   onJumpToLabs: () => void;
 }
 
 export function StoryTheater({
+  onReadSource, stamped, onToggleStamp,
   anchors,
+  mobileExpanded,
+  onExpandedChange,
   activeAnchor,
+  story,
+  historicalArchive,
+  onSelectAct,
+  onSelectPerspective,
+  onOpenArchive,
   extraExcerpt,
   matchedInterlude,
-  onSelectAnchor,
+  onSelectAnchor, onTravel, onReturnHome, passage, onSkipPassage,
   onReplayInterlude,
   onOpenDetailCard,
   onOpenGallery,
+  onOpenPoster,
+  onReadingChange,
   onJumpToLabs,
 }: StoryTheaterProps) {
-  const [actIndex, setActIndex] = useState(0);
-  const [helixChoice, setHelixChoice] = useState<'science' | 'human'>('science');
-  const [mobileExpanded, setMobileExpanded] = useState(true);
+  const { actIndex, perspective, cursorSequence, isEpilogue } = story;
+  const [full, setFull] = useState(false);
+  const [indexOpen, setIndexOpen] = useState(false);
   const [showFullSource, setShowFullSource] = useState(false);
-  const actCardRef = useRef<HTMLDivElement | null>(null);
-
-  const currentAct = STORY_ACTS[actIndex];
-
-  const actAnchors = useMemo(() => {
-    if (actIndex === 0) return anchors.filter((a) => a.properties.phase === 'phase1_mountains');
-    if (actIndex === 1) return anchors.filter((a) => a.properties.phase === 'phase2_north_south');
-    if (actIndex === 2)
-      return anchors.filter(
-        (a) =>
-          a.properties.phase === 'phase3_southwest' &&
-          a.properties.year <= 1638 &&
-          a.properties.sequence <= 26
-      );
-    if (actIndex === 3) return anchors.filter((a) => a.properties.sequence >= 27);
-    return [anchors.find((a) => a.properties.id === 'anh_1636_jiangyin') || anchors[0]];
-  }, [anchors, actIndex]);
-
-  const activateAct = (nextIdx: number, helix: 'science' | 'human' = helixChoice) => {
-    const clamped = Math.max(0, Math.min(STORY_ACTS.length - 1, nextIdx));
-    setActIndex(clamped);
-    const act = STORY_ACTS[clamped];
-    const targetId = act.dualHelix
-      ? helix === 'science'
-        ? act.dualHelix.scienceAnchorId
-        : act.dualHelix.humanAnchorId
-      : act.anchorId;
-    const found = anchors.find((a) => a.properties.id === targetId);
-    if (found) onSelectAnchor(found, true);
+  const content = useRef<HTMLDivElement>(null);
+  const grip = useRef<{ id: number; y: number } | null>(null);
+  const dragged = useRef(false);
+  const level = !mobileExpanded ? 0 : full ? 2 : 1;
+  const setLevel = (next: number) => {
+    setFull(next === 2);
+    onExpandedChange(next > 0);
   };
+  const currentAct = STORY_ACTS[actIndex];
+  const actAnchors = anchors.filter(a => actForSequence(a.properties.sequence) === actIndex);
+  const cursor = anchors.findIndex(a => a.properties.sequence === cursorSequence);
+  const previous = isEpilogue ? anchors.at(-1) : anchors[cursor - 1];
+  const next = isEpilogue ? undefined : anchors[cursor + 1];
+  const nextInAct = next && actForSequence(next.properties.sequence) === actIndex;
+  const nextInPerspective = actAnchors.find(a => a.properties.sequence > cursorSequence &&
+    (perspective === 'science' ? isScienceStop(a) : isCompanionStop(a)));
+  const milestone = historicalArchive?.biographyTimeline.find(entry => entry.year === '1640–1641');
+  const p = activeAnchor?.properties;
+  const [name, detail] = p?.ancientName.split('（') ?? [];
+  const photos = p?.modernComparison.gallery ?? [];
+  const cover = photos[0]?.url || p?.modernComparison.imageUrl;
+  const event = p && resolveAnchorEvent(p);
+
+  useLayoutEffect(() => {
+    setShowFullSource(false);
+    setIndexOpen(false);
+    if (content.current) content.current.scrollTop = 0;
+  }, [activeAnchor, actIndex]);
 
   useEffect(() => {
-    if (actCardRef.current) {
-      actCardRef.current.scrollTop = 0;
-    }
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !actCardRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.from('.act-reveal', {
-        opacity: 0,
-        y: 8,
-        duration: 0.22,
-        stagger: 0.02,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
-    }, actCardRef);
-    return () => ctx.revert();
-  }, [actIndex]);
-
-  const activeSpriteId = resolveAnchorSprite(activeAnchor.properties);
-  const activeSpriteMeta = SYMBOL_CATALOG.find((s) => s.id === activeSpriteId);
-
-  const elevPoints = useMemo(() => {
-    const maxEl = 4200;
-    const w = 300;
-    const h = 48;
-    return anchors.map((a, i) => {
-      const x = (i / Math.max(1, anchors.length - 1)) * w;
-      const y = h - ((a.properties.elevationMeters ?? 200) / maxEl) * (h - 10) - 5;
-      return { x, y, seq: a.properties.sequence, id: a.properties.id };
-    });
-  }, [anchors]);
-
-  const elevPolyline = elevPoints.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-  const elevArea = `0,48 ${elevPolyline} 300,48`;
-  const activeElevPoint = elevPoints.find((p) => p.id === activeAnchor.properties.id);
+    onReadingChange(mobileExpanded && showFullSource && !!extraExcerpt && !isEpilogue);
+    return () => onReadingChange(false);
+  }, [mobileExpanded, showFullSource, extraExcerpt, isEpilogue, onReadingChange]);
 
   return (
-    <aside
-      aria-label="行纪故事：五幕山河史卷"
-      className="fixed z-30 left-3 right-3 bottom-3 md:left-5 md:top-20 md:bottom-5 md:right-auto md:w-[358px] lg:w-[422px] flex flex-col pointer-events-none"
-    >
-      <div className="paper-panel atlas-frame pointer-events-auto flex flex-col max-h-[54vh] md:max-h-full overflow-hidden">
-        {/* 五幕卷次进度条 */}
-        <div className="px-4 py-3 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex items-center justify-between gap-2">
-          <div
-            className="flex items-center gap-1.5"
-            role="tablist"
-            aria-label="五幕剧情切换"
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                activateAct(actIndex + 1);
-              } else if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                activateAct(actIndex - 1);
-              }
-            }}
-          >
-            {STORY_ACTS.map((act, idx) => {
-              const isCurrent = idx === actIndex;
-              return (
-                <button
-                  key={act.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isCurrent}
-                  onClick={() => activateAct(idx)}
-                  className={`tactile-press px-2.5 py-1 rounded-[4px] text-xs font-serif-cn font-bold cursor-pointer min-h-[34px] min-w-[34px] ${
-                    isCurrent
-                      ? 'bg-[var(--accent-cinnabar)] text-[#FAF5E8] shadow-xs'
-                      : idx < actIndex
-                      ? 'bg-[var(--geo-mountain-bg)] text-[var(--geo-mountain)] border border-[var(--geo-mountain)]/40'
-                      : 'bg-[var(--bg-panel-solid)] text-[var(--text-secondary)] border border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {act.numeral}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="font-mono-num text-[11px] font-semibold text-[var(--text-secondary)]">
-              {currentAct.years}
-            </span>
-            <button
-              type="button"
-              onClick={() => setMobileExpanded((v) => !v)}
-              className="md:hidden p-1.5 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-panel-solid)] text-[var(--text-primary)] cursor-pointer"
-              aria-label={mobileExpanded ? '收起故事面板' : '展开故事面板'}
-            >
-              {mobileExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
-            </button>
-          </div>
-        </div>
-
-        {/* 可滚动正文 */}
-        <div
-          ref={actCardRef}
-          className={`scroll-parchment overflow-y-auto px-5 py-4 space-y-4 ${
-            mobileExpanded ? 'block' : 'hidden md:block'
-          }`}
-        >
-          <div className="act-reveal relative">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute -top-2 right-0 font-serif-cn text-6xl font-black text-[var(--geo-karst)]/14 leading-none"
-            >
-              {currentAct.numeral}
-            </span>
-            <h2 className="font-serif-cn text-xl font-bold text-[var(--text-primary)] leading-snug pr-12">
-              {currentAct.title}
-            </h2>
-            <p className="text-xs text-[var(--geo-mountain)] font-medium mt-1.5">{currentAct.subtitle}</p>
-          </div>
-
-          <p className="act-reveal text-[13.5px] text-[var(--text-primary)] leading-[1.8]">
-            {currentAct.narrative}
-          </p>
-
-          {currentAct.dualHelix && (
-            <div className="act-reveal p-3.5 rounded-[5px] telemetry-card space-y-2.5">
-              <div className="text-[11px] font-semibold tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[var(--accent-amber)]" />
-                <span>双线互勘开关（联动舆图与史料）</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setHelixChoice('science');
-                    activateAct(actIndex, 'science');
-                  }}
-                  className={`tactile-press px-2.5 py-2 rounded-[4px] text-xs font-medium text-left border cursor-pointer flex items-center gap-1.5 min-h-[36px] ${
-                    helixChoice === 'science'
-                      ? 'bg-[var(--geo-mountain)] text-[#FAF5E8] border-[var(--geo-mountain)] font-semibold'
-                      : 'bg-[var(--bg-panel-solid)] text-[var(--text-primary)] border-[var(--border-subtle)]'
-                  }`}
-                >
-                  <Mountain className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">科学实证线</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setHelixChoice('human');
-                    activateAct(actIndex, 'human');
-                  }}
-                  className={`tactile-press px-2.5 py-2 rounded-[4px] text-xs font-medium text-left border cursor-pointer flex items-center gap-1.5 min-h-[36px] ${
-                    helixChoice === 'human'
-                      ? 'bg-[var(--accent-cinnabar)] text-[#FAF5E8] border-[var(--accent-cinnabar)] font-semibold'
-                      : 'bg-[var(--bg-panel-solid)] text-[var(--text-primary)] border-[var(--border-subtle)]'
-                  }`}
-                >
-                  <Users className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">人文生死线</span>
-                </button>
-              </div>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                {helixChoice === 'science'
-                  ? currentAct.dualHelix.scienceSummary
-                  : currentAct.dualHelix.humanSummary}
-              </p>
-            </div>
-          )}
-
-          {/* 当前驻足站位实景 + 史料卡片 */}
-          <div className="act-reveal pt-3 border-t border-[var(--border-subtle)] space-y-3">
-            {activeAnchor.properties.modernComparison.imageUrl &&
-              (() => {
-                const galleryList = activeAnchor.properties.modernComparison.gallery?.length
-                  ? activeAnchor.properties.modernComparison.gallery
-                  : [
-                      {
-                        url: activeAnchor.properties.modernComparison.imageUrl,
-                        caption: activeAnchor.properties.modernName,
-                        license:
-                          activeAnchor.properties.modernComparison.imageLicense || 'Wikimedia Commons',
-                      },
-                    ];
-                const photoCount = galleryList.length;
-                return (
-                  <div className="p-1.5 rounded-[5px] telemetry-card space-y-1.5">
-                    <div className="relative h-32 w-full rounded-[4px] overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] group">
-                      <button
-                        type="button"
-                        onClick={onOpenDetailCard}
-                        aria-label={`打开「${activeAnchor.properties.ancientName}」古今详录与图文笔记`}
-                        className="relative block h-full w-full text-left cursor-pointer"
-                      >
-                        <img
-                          src={activeAnchor.properties.modernComparison.imageUrl}
-                          alt={activeAnchor.properties.modernName}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <div
-                          className="absolute inset-0 flex items-end justify-between p-2.5 gap-2"
-                          style={{
-                            background:
-                              'linear-gradient(180deg, rgba(24,18,12,0.12) 0%, transparent 40%, rgba(24,18,12,0.85) 100%)',
-                          }}
-                        >
-                          <span className="text-[11px] text-[#FAF5E8] font-medium truncate">
-                            今景对照：{activeAnchor.properties.modernName.split('（')[0]}
-                          </span>
-                          <span className="px-2 py-0.5 rounded-[3px] bg-[var(--accent-cinnabar)] text-[#FAF5E8] text-[10px] font-medium shrink-0">
-                            {photoCount} 张高清图 · 详录 →
-                          </span>
-                        </div>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => (onOpenGallery ? onOpenGallery(0) : onOpenDetailCard())}
-                        aria-label={`全屏高清放大预览 ${photoCount} 张实景照片`}
-                        className="tactile-press absolute top-2 right-2 z-10 px-2 py-1 rounded-[3px] bg-[#221A13]/85 hover:bg-[var(--accent-cinnabar)] text-[#FAF5E8] border border-[#FAF5E8]/25 text-[10px] font-medium inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        <ZoomIn className="w-3 h-3" />
-                        <span>大图 ({photoCount})</span>
-                      </button>
-                    </div>
-
-                    {galleryList.length > 1 && (
-                      <div className="grid grid-cols-4 gap-1.5">
-                        {galleryList.slice(0, 4).map((g, gIdx) => (
-                          <button
-                            key={g.url}
-                            type="button"
-                            onClick={() => (onOpenGallery ? onOpenGallery(gIdx) : onOpenDetailCard())}
-                            aria-label={`放大预览第 ${gIdx + 1} 张实景图：${g.caption}`}
-                            className="tactile-press relative h-11 rounded-[3px] overflow-hidden border border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)] bg-[var(--bg-subtle)] cursor-pointer group/thumb"
-                          >
-                            <img
-                              src={g.url}
-                              alt={g.caption}
-                              loading="lazy"
-                              className="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300"
-                            />
-                            <span className="absolute bottom-0.5 right-0.5 px-1 rounded-[2px] bg-[#221A13]/82 text-[#FAF5E8] font-mono-num text-[8px]">
-                              0{gIdx + 1}
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })()}
-
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-2.5 min-w-0">
-                {activeSpriteMeta && (
-                  <div className="w-11 h-11 rounded-[5px] border border-[var(--border-strong)] bg-[#FAF5E8] p-1 shrink-0 flex items-center justify-center shadow-xs">
-                    <img
-                      src={activeSpriteMeta.url}
-                      alt={activeSpriteMeta.label}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                )}
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="cinnabar-seal px-1.5 py-0.5 text-[10px] font-bold">
-                      {activeAnchor.properties.year}
-                    </span>
-                    <span className="text-[11px] text-[var(--text-secondary)] truncate">
-                      {activeAnchor.properties.essayTitle}
-                    </span>
-                  </div>
-                  <h3 className="font-serif-cn text-base font-bold text-[var(--text-primary)] mt-1 truncate">
-                    {activeAnchor.properties.ancientName}
-                  </h3>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={onOpenDetailCard}
-                className="tactile-press shrink-0 px-2.5 py-1.5 text-xs font-medium rounded-[4px] border border-[var(--geo-mountain)] text-[var(--geo-mountain)] hover:bg-[var(--geo-mountain)] hover:text-[#FAF5E8] cursor-pointer"
-              >
-                详览古今
-              </button>
-            </div>
-
-            {matchedInterlude && (
-              <button
-                type="button"
-                onClick={() => onReplayInterlude(matchedInterlude, activeAnchor)}
-                className="tactile-press w-full px-3 py-2 rounded-[4px] border border-[var(--geo-water)]/45 bg-[var(--geo-water-bg)] text-[var(--geo-water)] hover:bg-[var(--geo-water)] hover:text-[#FAF5E8] text-xs font-semibold flex items-center justify-between cursor-pointer"
-              >
-                <span className="flex items-center gap-1.5 truncate">
-                  <Film className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">重温Q版旅途过场：{matchedInterlude.title}</span>
-                </span>
-                <span className="text-[11px] shrink-0">播放 →</span>
-              </button>
-            )}
-
-            <blockquote className="font-serif-cn text-[13px] text-[var(--text-primary)] leading-[1.82] pl-3.5 pr-3 py-2.5 border-l-3 border-[var(--accent-cinnabar)] bg-[var(--bg-quote)] rounded-r-[4px]">
-              「{activeAnchor.properties.originalQuote}」
-            </blockquote>
-
-            {extraExcerpt && (
-              <div className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-panel-solid)]">
-                <button
-                  type="button"
-                  onClick={() => setShowFullSource((v) => !v)}
-                  className="w-full px-3 py-2 flex items-center justify-between text-xs font-medium text-[var(--geo-karst)] hover:bg-[var(--bg-elevated)] cursor-pointer"
-                >
-                  <span className="inline-flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5" />
-                    <span>典籍原文扩读（《{extraExcerpt.book}》· {extraExcerpt.dateNote}）</span>
-                  </span>
-                  <span>{showFullSource ? '收起' : '展开'}</span>
-                </button>
-                {showFullSource && (
-                  <p className="px-3 pb-3 pt-1 text-xs font-serif-cn text-[var(--text-secondary)] leading-[1.85] border-t border-[var(--border-subtle)]">
-                    「{extraExcerpt.text}」
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* 本幕沿线站位快跳 */}
-          <div className="act-reveal">
-            <div className="text-[11px] text-[var(--text-secondary)] mb-2 flex items-center justify-between">
-              <span>本幕时空停驻锚点（点击看途次过场并寻迹）</span>
-              <span className="font-mono-num">{actAnchors.length} 处</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {actAnchors.map((stop) => {
-                const isSel = stop.properties.id === activeAnchor.properties.id;
-                return (
-                  <button
-                    key={stop.properties.id}
-                    type="button"
-                    onClick={() => onSelectAnchor(stop, true)}
-                    className={`tactile-press px-2.5 py-1 text-[11px] rounded-[4px] border cursor-pointer min-h-[28px] ${
-                      isSel
-                        ? 'bg-[var(--text-primary)] text-[#FAF5E8] border-[var(--text-primary)] font-semibold'
-                        : 'bg-[var(--bg-panel-solid)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                    }`}
-                  >
-                    {stop.properties.ancientName.split('（')[0]}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 山川高程年谱联动条 */}
-          <div className="act-reveal pt-3 border-t border-[var(--border-subtle)]">
-            <div className="flex items-center justify-between text-[11px] text-[var(--text-secondary)] mb-1.5">
-              <span>三十四年山川高程年谱</span>
-              <span className="font-mono-num text-[var(--accent-cinnabar)] font-semibold">
-                当前：{activeAnchor.properties.elevationMeters ?? '—'} m
-              </span>
-            </div>
-            <svg viewBox="0 0 300 48" className="w-full h-12 overflow-visible" aria-hidden="true">
-              <defs>
-                <linearGradient id="elevFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--geo-mountain)" stopOpacity="0.34" />
-                  <stop offset="100%" stopColor="var(--geo-mountain)" stopOpacity="0.02" />
-                </linearGradient>
-              </defs>
-              <polygon points={elevArea} fill="url(#elevFill)" />
-              <polyline fill="none" stroke="var(--geo-mountain)" strokeWidth="1.6" points={elevPolyline} />
-              {activeElevPoint && (
-                <>
-                  <line
-                    x1={activeElevPoint.x}
-                    y1={0}
-                    x2={activeElevPoint.x}
-                    y2={48}
-                    stroke="var(--accent-cinnabar)"
-                    strokeDasharray="2 2"
-                    strokeWidth="1.1"
-                  />
-                  <circle
-                    cx={activeElevPoint.x}
-                    cy={activeElevPoint.y}
-                    r="4.2"
-                    fill="var(--accent-cinnabar)"
-                    stroke="var(--bg-panel-solid)"
-                    strokeWidth="1.5"
-                  />
-                </>
-              )}
-            </svg>
-          </div>
-        </div>
-
-        {/* 底部上一幕 / 下一幕 */}
-        <div className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex items-center justify-between gap-2">
-          <button
-            type="button"
-            disabled={actIndex === 0}
-            onClick={() => activateAct(actIndex - 1)}
-            className="tactile-press inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-panel-solid)] text-[var(--text-primary)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed min-h-[36px]"
-          >
-            <ChevronLeft className="w-3.5 h-3.5" />
-            <span>上一幕</span>
-          </button>
-
-          {actIndex === STORY_ACTS.length - 1 ? (
-            <button
-              type="button"
-              onClick={onJumpToLabs}
-              className="tactile-press inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-[4px] bg-[var(--geo-mountain)] text-[#FAF5E8] hover:opacity-90 cursor-pointer min-h-[36px]"
-            >
-              <Compass className="w-3.5 h-3.5" />
-              <span>进入格物考据斋</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => activateAct(actIndex + 1)}
-              className="tactile-press inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-semibold rounded-[4px] bg-[var(--accent-cinnabar)] text-[#FAF5E8] hover:bg-[var(--accent-cinnabar-hover)] cursor-pointer min-h-[36px]"
-            >
-              <span>下一幕 · {STORY_ACTS[actIndex + 1].numeral}</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
+    <aside aria-label="行纪" data-occupied="story" data-epilogue={isEpilogue} data-level={level} data-expanded={mobileExpanded}
+      className="story-leaf paper-panel fixed z-30 flex flex-col overflow-hidden">
+      <div className="mobile-only leaf-handle">
+        <button type="button" aria-label={level === 2 ? '缩回半页' : '展开阅读'}
+          onClick={e => {
+            if (!dragged.current || e.detail === 0) setLevel(level === 2 ? 1 : level + 1);
+          }}
+          onPointerDown={e => {
+            if (!e.isPrimary || e.button !== 0) return;
+            dragged.current = false;
+            grip.current = { id: e.pointerId, y: e.clientY };
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerCancel={() => { grip.current = null; }}
+          onPointerUp={e => {
+            if (grip.current?.id !== e.pointerId) return;
+            const dy = e.clientY - grip.current.y;
+            grip.current = null;
+            if (Math.abs(dy) < 18) return;
+            setLevel(dy < 0 ? Math.min(level + 1, 2) : Math.max(level - 1, 0));
+            // 忽略本轮拖动补发的点击。下一次按下时立即恢复。
+            dragged.current = true;
+          }}><span /></button>
       </div>
+      <div className="story-expanded leaf-top">
+        <nav aria-label="行纪五幕">
+          {STORY_ACTS.map((act, i) =>
+            <button key={act.id} type="button" title={act.years + ' · ' + act.title}
+              aria-label={act.numeral + ' ' + act.title + ' ' + act.years}
+              aria-current={i === actIndex ? 'page' : undefined}
+              onClick={() => { if (i === actIndex) setIndexOpen(!indexOpen); else onSelectAct(i); }}>
+              {act.numeral}
+            </button>)}
+        </nav>
+        <button type="button" className="leaf-index" aria-expanded={indexOpen} onClick={() => {setIndexOpen(!indexOpen);if(content.current)content.current.scrollTop=0;}}>
+          <Route size={15} /> 卷目
+        </button>
+        <button type="button" className="mobile-only folio-close" aria-label="收起行纪" onClick={() => setLevel(0)}><ChevronDown size={18} /></button>
+      </div>
+      <div key={indexOpen ? 'index' : 'stop'} ref={content} className="story-expanded leaf-scroll scroll-parchment">
+        <div className="leaf-meta">
+          
+          <div><strong>卷{currentAct.numeral} · {currentAct.title}</strong><small>{currentAct.years}</small></div>
+        </div>
+        {indexOpen ? (
+          <>
+            <h2 className="folio-heading">第{currentAct.numeral}卷 · {currentAct.title}</h2>
+            <p className="folio-copy mt-3">{currentAct.narrative}</p>
+            <ol className="itinerary mt-4 font-serif-cn">
+              {actAnchors.map(stop => (
+                <li key={stop.id}>
+                  <button type="button" onClick={() => { setIndexOpen(false); onSelectAnchor(stop); }}
+                    data-read={stop.properties.sequence < cursorSequence} aria-current={p?.id === stop.id ? 'step' : undefined}>
+                    {stop.properties.ancientName.split('（')[0]}
+                    <span className="ml-auto">{stop.properties.year}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <button type="button" onClick={() => setIndexOpen(false)} className="folio-link mt-3">返回阅读</button>
+          </>
+        ) : isEpilogue ? (
+          <>
+            <h2 className="stop-name">归里与遗稿</h2>
+            <p className="folio-copy mt-4">{currentAct.narrative}</p>
+            {milestone && <p className="folio-quote my-5">{milestone.detail}</p>}
+            <p className="folio-copy">乾隆四十一年，徐镇等辑成首部刻本。</p>
+            <div className="my-4 flex flex-wrap gap-4">
+              <button type="button" className="folio-link" onClick={() => onOpenArchive('timeline')}>生平年谱</button>
+              <button type="button" className="folio-link" onClick={() => onOpenArchive('methodology')}>抄本流传</button>
+            </div>
+            <button type="button" className="folio-button" onClick={onOpenPoster}>收存此行</button>
+          </>
+        ) : p && (
+          <article key={p.id} className="stop-entry">
+            <div className="flex items-center gap-2 justify-between">
+              <h2 className="stop-name" title={p.ancientName} data-long={names[cursor].length>5}>{names[cursor]}</h2>
+              <button type="button" className="leaf-stamp" aria-pressed={stamped} onClick={() => onToggleStamp(p.id)}>
+                <Stamp size={16} />{stamped ? '已盖印' : '盖印'}
+              </button>
+            </div>
+            <p className="leaf-byline"><b>{p.year}</b> 年 {event ? '· ' + event.label : detail ? '· ' + detail.replace('）','') : ''}　<Mountain size={16}/> {p.elevationMeters ?? '—'} m</p>
+            <blockquote className="leaf-quote">
+              {p.originalQuote}
+              <cite><button type="button" onClick={()=>onReadSource(p.id)} title="定位到原书引文">
+                <BookOpen size={15}/>{p.essayTitle} <ChevronRight size={15}/>
+              </button></cite>
+            </blockquote>
+            <p className="folio-copy">{p.xiakeObservation}</p>
+            <div className="leaf-links">
+              <button type="button" className="folio-link" onClick={onOpenDetailCard}>古今详录 <ChevronRight size={15} /></button>
+              {extraExcerpt && <button type="button" className="folio-link" aria-expanded={showFullSource}
+                onClick={() => setShowFullSource(!showFullSource)}>
+                {showFullSource ? '收起原文' : '原文扩读'} {showFullSource ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+              </button>}
+            </div>
+            {showFullSource && extraExcerpt && (
+              <div className="pb-5">
+                <p className="font-serif-cn text-[var(--text-secondary)]">《{extraExcerpt.book}》 · {extraExcerpt.dateNote}</p>
+                <p className="folio-quote mt-2">{extraExcerpt.text}</p>
+              </div>
+            )}
+            {matchedInterlude && <button type="button" className="leaf-scene" onClick={() => onReplayInterlude(matchedInterlude)}>
+              <Play size={16} />{matchedInterlude.title}
+            </button>}
+            {cover && (
+              <div className="leaf-photo">
+                <ResponsiveImage src={cover} alt={photos[0]?.caption || p.modernName} className="size-full" />
+                <button type="button" onClick={() => onOpenGallery?.(0)} aria-label={'打开' + name + '图册'}>
+                  <span><Images size={15} /> 图册 · {photos.length || 1}</span>
+                </button>
+              </div>
+            )}
+            {currentAct.dualHelix && (
+              <section className="folio-rule mt-5 pt-3">
+                {([['science', '地理实勘'], ['human', '同行生死']] as const).map(([choice, label]) => (
+                  <button key={choice} type="button" aria-pressed={perspective === choice} className="fold-tab"
+                    onClick={() => onSelectPerspective(choice)}>{label}</button>
+                ))}
+                <p className="folio-copy mt-3">{perspective === 'science' ? currentAct.dualHelix.scienceSummary : currentAct.dualHelix.humanSummary}</p>
+                <button type="button" className="folio-link" disabled={!nextInPerspective}
+                  onClick={() => nextInPerspective && onTravel(nextInPerspective)}>
+                  {nextInPerspective ? (perspective === 'science' ? '下一处实勘' : '下一段同行') : '本卷已读完此线索'}
+                </button>
+              </section>
+            )}
+            <details className="chapter-note folio-rule mt-5">
+              <summary>本卷提要 · {currentAct.title}</summary>
+              <p className="folio-copy">{currentAct.narrative}</p>
+            </details>
+          </article>
+        )}
+      </div>
+      <footer className="leaf-turn">
+        {passage && <span key={passage.id+'-'+passage.startedAt+'-'+passage.pausedAt} aria-hidden="true" className="reading-progress" data-freeze={passage.pausedAt!==undefined}
+          style={{ animationDuration: passage.duration + 'ms',animationDelay: '-' + ((passage.pausedAt??performance.now())-passage.startedAt)+'ms',animationPlayState:passage.pausedAt!==undefined?'paused':'running' }} />}
+        {!mobileExpanded && (
+          <button type="button" className="mobile-only flex min-w-0 items-center gap-1" aria-label="展开行纪"
+            onClick={() => setLevel(1)}><ChevronsUp size={17} /><span className="truncate">{isEpilogue ? currentAct.title : name}</span></button>
+        )}
+        <button type="button" disabled={!previous || !!passage} className="story-expanded leaf-back" aria-label="上一站"
+          onClick={() => {
+            if (!previous) return;
+            if (isEpilogue) onSelectAct(EPILOGUE_INDEX - 1, previous);
+            else onTravel(previous);
+          }}><ChevronLeft size={16} />上一站</button>
+        <span aria-live="polite" className="story-expanded leaf-counter">
+          {passage ? '行进中' : isEpilogue ? '尾声' : String(cursorSequence).padStart(2, '0') + ' / ' + anchors.length}
+        </span>
+        <button type="button" className="folio-primary" title={passage ? '跳过行进动画' : next?.properties.ancientName}
+          onClick={() => {
+            if (passage) onSkipPassage();
+            else if (isEpilogue) onJumpToLabs();
+            else if (next) onTravel(next);
+            else onReturnHome();
+          }}>{passage ? '跳过' : isEpilogue ? '格物考据' : nextInAct ? '下一站' : '下一卷'}<ChevronRight size={16} /></button>
+      </footer>
     </aside>
   );
 }

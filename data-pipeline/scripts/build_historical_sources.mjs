@@ -63,7 +63,7 @@ const qGuifeng = extractWindow('江右遊日記.txt', '遙望一峰中剖如門'
 const qHengshanS = extractWindow('楚遊日記.txt', '始見祝融北峙', 25, 220);
 const qXiangjiang = extractWindow('楚遊日記.txt', '群盜喊殺入舟', 45, 240);
 const qGuilin = extractWindow('粵西遊日記一.txt', '以火炬數枚，僧負而導之', 35, 240);
-const qYangshuo = extractWindow('粵西遊日記一.txt', '木龍南洞', 15, 220);
+const qYangshuo = extractWindow('粵西遊日記一.txt', '陽朔縣北自龍頭山', 0, 220);
 const qNanning = extractWindow('粵西遊日記三.txt', '入崇善寺', 15, 220);
 const qHuangguoshu = extractWindow('黔遊日記一.txt', '遙聞水聲轟轟', 20, 240);
 const qQujing = extractWindow('盤江考.txt', '交溪南出上橋', 0, 220);
@@ -269,7 +269,7 @@ const anchorExtraExcerpts = {
   anh_1637_hengshan_s: { book: '楚遊日記', dateNote: '崇祯十年正月', text: qHengshanS },
   anh_1637_xiangjiang_rob: { book: '楚遊日記', dateNote: '崇祯十年二月', text: qXiangjiang },
   anh_1637_guilin_qixing: { book: '粵西遊日記一', dateNote: '崇祯十年五月', text: qGuilin },
-  anh_1637_yangshuo_li: { book: '粵西遊日記一', dateNote: '崇祯十年六月', text: qYangshuo },
+  anh_1637_yangshuo_li: { book: '粵西遊日記一', dateNote: '崇祯十年五月二十二日', text: qYangshuo },
   anh_1637_nanning_jingwen: { book: '粵西遊日記三', dateNote: '崇祯十年十月', text: qNanning },
   anh_1638_huangguoshu: { book: '黔遊日記一', dateNote: '崇祯十一年四月', text: qHuangguoshu },
   anh_1638_qujing: { book: '盤江考', dateNote: '崇祯十一年五月', text: qQujing },

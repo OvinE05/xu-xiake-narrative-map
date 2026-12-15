@@ -2,30 +2,37 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="徐霞客游记 · 舆图志" />
+    <meta property="og:description" content="从宁海到鸡足山，循着三十六站行迹读游记。" />
+    <meta property="og:image" content="/scroll-share.jpg" />
+    <link rel="icon" href="/peaks.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/notoserifsc-cover.woff2" as="font" type="font/woff2" crossorigin />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>徐霞客游记 · 新媒体交互叙事舆图（1613–1640）</title>
+    <title>徐霞客游记 · 舆图志（1613–1640）</title>
     <meta
       name="description"
-      content="明代地理文献的时空叙事重构：三十四载万里遐征、科学实证与人文行旅双螺旋交互地图。"
+      content="从宁海到鸡足山，沿地图走过徐霞客笔下的三十六处山川古迹，对照游记原文与今日实景。"
     />
-    <meta name="theme-color" content="#070B12" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap"
-      />
-    </noscript>
+    <meta name="theme-color" content="#F3ECE0" />
+    <style>html { background: #F3ECE0 } html[data-theme="ming-woodblock"] { background: #F7F3EA }</style>
+    <script>
+      (() => {
+        let ink = false;
+        try { ink = localStorage.getItem('xiake_ui_theme_v3') === 'ming-woodblock'; } catch {}
+        document.documentElement.dataset.theme = ink ? 'ming-woodblock' : 'antique-silk';
+        document.querySelector('meta[name="theme-color"]').content = ink ? '#F7F3EA' : '#F3ECE0';
+      })();
+    </script>
   </head>
   <body class="bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased selection:bg-[var(--accent-cinnabar)]/20 selection:text-[var(--accent-cinnabar)]">
     <div id="root"></div>
+    <noscript>请启用 JavaScript 以阅读《徐霞客游记》交互舆图。</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+

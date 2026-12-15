@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/peaks.svg"><title>全程播放验收</title>
+<style>
+body{margin:0;font:15px/1.55 system-ui}iframe{display:block;width:100%;height:100dvh;border:0}
+pre{position:fixed;left:0;top:0;max-width:84vw;margin:0;padding:14px;background:#fffcf1f5;color:#164c41;white-space:pre-wrap;pointer-events:none}
+</style>
+<iframe title="受测页面" src="/#mode=explore"></iframe>
+<pre>舆图自动播放 · 全程
+</pre>
+<script type="module">
+const frame=document.querySelector('iframe');
+const out=document.querySelector('pre');
+const log=text=>out.textContent+=text+'\n';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const q=sel=>frame.contentDocument.querySelector(sel);
+const stations=await fetch('/data/anchors.geojson').then(r=>r.json()).then(x=>x.features.sort((a,b)=>a.properties.sequence-b.properties.sequence));
+const wait=async (test,label,timeout=10000)=>{
+  const start=performance.now();
+  while(performance.now()-start<timeout) {
+    if(test())return;
+    await sleep(60);
+  }
+  throw Error(label);
+};
+const click=async sel=>{await wait(()=>q(sel)&&!q(sel).disabled,sel);q(sel).click();await sleep(90)};
+try{
+  await wait(()=>q('.maplibregl-canvas'),'载入地图');
+  await sleep(1000);
+  await click('[aria-label="加速"]');
+  await click('.journey-controls .folio-primary');
+  const start=performance.now();
+  const seen=new Set();
+  for(let i=1;i<stations.length;i++){
+    await wait(()=>q('.route-caption'),'未出发 '+i);
+    if(i===1) {
+      await click('#atlas-settings-trigger');
+      await click('#atlas-settings-trigger');
+      if(!q('.route-caption'))throw Error('设置打断了行进');
+    }
+    await wait(()=>q('[data-traveler]')?.hasAttribute('transform'),'缺少行者 '+i);
+    await wait(()=>+q('.journey-count strong').textContent===i+1 && !q('.route-caption'),'未抵达 '+(i+1));
+    const params=new URLSearchParams(frame.contentWindow.location.hash.slice(1));
+    if(params.get('anchor')!==stations[i].id) throw Error('站点与链接不符 '+(i+1));
+    seen.add(stations[i].id);
+    if(i%7===0) log('✓ 已到第 '+(i+1)+' 站');
+  }
+  await sleep(3500);
+  if(seen.size!==stations.length-1 || !q('.journey-controls .folio-primary').textContent.includes('重播')) throw Error('终点状态');
+  log('✓ 全程 '+seen.size+' 段，终点停留');
+  await click('.journey-controls .folio-primary');
+  await wait(()=>q('.route-caption') && q('.journey-count strong').textContent==='1','重播');
+  await click('.journey-controls .folio-primary');
+  log('✓ 重新起程\nPASS · '+Math.round((performance.now()-start)/1000)+' s');
+} catch(error) {
+  out.style.color='maroon';
+  log('FAIL '+error.message);
+}
+</script></html>

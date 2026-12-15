@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/peaks.svg">
+<title>舆图交互回归</title>
+<style>
+body{margin:0;font:15px/1.5 system-ui}
+iframe{border:0;width:100%;height:100dvh;display:block}
+pre{position:fixed;left:0;top:0;margin:0;background:#fffef5f5;color:#184636;padding:12px;white-space:pre-wrap;pointer-events:none}
+</style>
+<iframe title="受测页面"></iframe>
+<pre></pre>
+<script type="module">
+// 用单独的本地浏览器配置打开，允许对盖印和过场执行写入并在结束时还原。
+// npm run dev 后访问 /tests/flows.html。测试页不属于生产入口。
+const frame = document.querySelector('iframe');
+const out = document.querySelector('pre');
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const storage = [
+  [localStorage, 'xiake_bookmark'], [localStorage, 'xiake_map_stamped_ids_v1'], [localStorage, 'xiake_ui_theme_v3'],
+  [sessionStorage, 'xiake_no_motion'], [localStorage, 'xiake_music_volume'], [localStorage, 'xiake_music_choice'],
+  [sessionStorage, 'xiake_interludes_seen_v4'], [sessionStorage, 'xiake_interludes_silent_v4']
+].map(([s, k]) => [s, k, s.getItem(k)]);
+const log = text => out.textContent += text + '\n';
+const query = sel => frame.contentDocument.querySelector(sel);
+const buttons = () => [...frame.contentDocument.querySelectorAll('button')];
+const visible = el => el && el.getClientRects().length && !el.closest('[inert]') && !el.disabled;
+async function waitFor(test, name) {
+  for (let n = 0; n < 120; n++) {
+    const result = test();
+    if (result) return result;
+    await sleep(50);
+  }
+  throw new Error(name);
+}
+async function click(selector) {
+  const btn = await waitFor(() => {
+    const el = selector.startsWith('=') ? buttons().find(b => visible(b) && b.innerText.trim() === selector.slice(1)) : query(selector);
+    return visible(el) && el;
+  }, selector);
+  btn.scrollIntoView({block:'nearest'});
+  btn.focus({preventScroll:true});
+  btn.click();
+  await sleep(70);
+}
+const verify = async (name, test) => { await waitFor(test, name); log('✓ '+name); };
+const select = async id => {
+  const el = query('.distance-picker');
+  el.value = id;
+  el.dispatchEvent(new Event('change', {bubbles:true}));
+  await sleep(70);
+};
+async function openMenuAction(label) {
+  if (frame.clientWidth < 900) await click('#atlas-settings-trigger');
+  await click('=' + label);
+}
+try {
+  for (const [s,k] of storage) s.removeItem(k);
+  frame.src = '/';
+  log('窗口宽度 ' + frame.clientWidth);
+  await click('#cover-start');
+  await verify('首站与地图', () => query('.stop-name')?.innerText.includes('宁海') && query('.paint-world'));
+  if (frame.clientWidth < 768) {
+    await click('.leaf-handle button');
+    await verify('扩展为整页', () => query('.story-leaf[data-level="2"]'));
+    await click('.leaf-handle button');
+  }
+  await click('.leaf-stamp');
+  await verify('盖印', () => query('.leaf-stamp[aria-pressed="true"]'));
+  await click('.leaf-photo button');
+  await click('[aria-label="关闭高清预览"]');
+  await verify('图册返回', () => frame.contentDocument.activeElement.matches('.leaf-photo button'));
+  await click('=古今详录');
+  await click('[aria-label="关闭详录"]');
+  await click('.leaf-turn .folio-primary');
+  await verify('先行进，后换正文', () => query('.passage-trace') && query('.stop-name')?.innerText.includes('宁海'));
+  await click('[aria-label="暂停行进"]');
+  const slider=query('.roll-caption input');
+  slider.value='720';
+  slider.dispatchEvent(new Event('input',{bubbles:true}));
+  await sleep(250);
+  await verify('长卷定格与拖动',()=>slider.value==='720' && query('.roll-caption[data-paused=true]'));
+  await click('[aria-label="继续行进"]');
+  await verify('天台山与途次', () => query('.stop-name')?.innerText.includes('天台') && query('.travel-note'));
+  await click('.travel-expand');
+  await click('[aria-label="暂停动画"]');
+  await verify('暂停途次', () => query('[aria-label="播放动画"]'));
+  await click('[aria-label="关闭途次见闻"]');
+  await click('.leaf-index');
+  await click('.itinerary li:first-child button');
+  await verify('卷目跳转', () => query('.stop-name')?.innerText.includes('宁海'));
+  await openMenuAction('典籍');
+  await click('=生平年谱');
+  await verify('年谱正文和站点链接', () => query('.archive-copy')?.innerText.includes('1640') && query('.years-links button'));
+  await click('[aria-label="关闭典籍与年谱"]');
+  await click('.scroll-switch button');
+  await verify('按经纬度定位',()=>query('.maplibregl-canvas'));
+  await click('=测距');
+  await select('anh_1613_ninghai');
+  await select('anh_1613_tiantai');
+  await verify('两地测距', () => /[0-9.]+ km/.test(query('.measure-sheet')?.innerText));
+  await click('[aria-label="关闭测距"]');
+  await verify('测距后恢复阅读', () => visible(query('.journey-controls .folio-primary')));
+  await click('=舆图');
+  if (query('.directory-trigger')) await click('.directory-trigger');
+  const input = await waitFor(() => query('.directory-search input'), '搜索框');
+  const setter = Object.getOwnPropertyDescriptor(frame.contentWindow.HTMLInputElement.prototype, 'value').set;
+  setter.call(input, '黃山');
+  input.dispatchEvent(new Event('input', {bubbles:true}));
+  await verify('繁体搜索与重访', () => [...frame.contentDocument.querySelectorAll('.directory-entry .font-bold')].filter(node => node.textContent === '黃山').length === 2);
+  await click('[aria-label="清空搜索"]');
+  await click('.directory-entry');
+  await click('[aria-label="关闭详录"]');
+  await click('.journey-controls .folio-primary');
+  await verify('播放', () => query('.journey-controls .folio-primary')?.innerText.includes('暂停'));
+  await click('.journey-controls .folio-primary');
+  await click('[aria-label="加速"]');
+  await click('.journey-controls .folio-primary');
+  await verify('走笔出现', () => query('[data-ink]')?.getAttribute('d'));
+  await click('.journey-controls .folio-primary');
+  await verify('中途暂停', () => query('.route-caption[data-paused="true"]'));
+  const before = query('.journey-rail').style.getPropertyValue('--journey-progress');
+  await sleep(400);
+  await verify('进度保持', () => query('.journey-rail').style.getPropertyValue('--journey-progress') === before);
+  await click('.journey-controls .folio-primary');
+  await verify('继续到站', () => query('.journey-count strong')?.textContent === '2' && !query('.route-caption'));
+  await click('.journey-controls .folio-primary');
+  await click('=行纪');
+  await click('.leaf-turn .folio-primary');
+  await click('.route-slip button');
+  await verify('跳过行进', () => query('.leaf-counter')?.innerText.includes('03 / 36'));
+  await click('#atlas-settings-trigger');
+  const controls = [...frame.contentDocument.querySelectorAll('#atlas-settings label')];
+  controls.find(el=>el.textContent.includes('行进动画')).querySelector('input').click();
+  await sleep(100);
+  await click('#atlas-settings-trigger');
+  await click('.leaf-back');
+  await verify('关闭行进动画', () => query('.leaf-counter')?.innerText.includes('02 / 36') && !query('.route-caption'));
+  await click('=舆图');
+  await click('=考据');
+  await click('=喀斯特剖面');
+  await verify('剖面探尺', () => query('[aria-label="剖面探尺位置"]'));
+  await click('=行旅高程');
+  await verify('高程图', () => query('[aria-label="行旅海拔折线图"]'));
+  await click('=行程总览');
+  await verify('行程总览', () => query('.research-pages')?.innerText.includes('专题分布'));
+  await click('[aria-label="关闭格物考据"]');
+  await verify('返回舆图', () => query('.journey-controls'));
+  await click('.atlas-mark');
+  await verify('重开扉页', () => query('#cover-start')?.getBoundingClientRect().bottom < frame.clientHeight);
+  await click('.cover-chapters button:last-child');
+  await verify('归乡与成书', () => query('.leaf-counter')?.innerText === '尾声');
+  await click('=收存此行');
+  await click('[aria-label="关闭行迹签"]');
+  log('PASS');
+} catch(error) {
+  out.style.color = 'maroon';
+  log('FAIL ' + error.message);
+} finally {
+  for (const [s,k,value] of storage) value === null ? s.removeItem(k) : s.setItem(k,value);
+}
+</script></html>

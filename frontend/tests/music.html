@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>配乐离线渲染测试</title>
+<style>
+body{margin:0;font:15px/1.55 system-ui} iframe{display:block;width:100%;height:100dvh;border:0}
+pre{position:fixed;left:0;top:0;margin:0;padding:14px;background:#fffcf1f5;color:#164c41;white-space:pre-wrap}
+</style>
+<iframe src="/#mode=story" title="受测页面"></iframe>
+<pre>配乐与切曲测试 · OfflineAudioContext
+</pre>
+<script type="module">
+// 单独的测试页。用浏览器原生离线音频图接收应用输出，检查每次换曲后的波形，不向设备扬声器播放。
+const frame = document.querySelector('iframe');
+const out = document.querySelector('pre');
+const log = text => out.textContent += text + '\n';
+const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
+const query = selector => frame.contentDocument.querySelector(selector);
+const wait = async (ready,label) => {
+  for(let i=0;i<200;i++){ if(ready()) return; await sleep(35); }
+  throw Error(label);
+};
+const keys=['xiake_music_choice','xiake_music_volume'];
+const saved=keys.map(k=>localStorage.getItem(k));
+try {
+  await wait(()=>query('.quick-music'), '配乐入口');
+  const rate=44100;
+  const ctx = new OfflineAudioContext(2,rate*13,rate);
+  const decoded=[];
+  frame.contentWindow.AudioContext = class TestOutput {
+    get currentTime() { return ctx.currentTime; }
+    get state() { return 'running'; }
+    get destination() { return ctx.destination; }
+    async resume() {}
+    async suspend() {}
+    async close() {}
+    createGain() { return ctx.createGain(); }
+    createBufferSource() { return ctx.createBufferSource(); }
+    async decodeAudioData(data) {
+      const b = await ctx.decodeAudioData(data);
+      decoded.push(b.duration);
+      return b;
+    }
+  };
+  query('#atlas-settings-trigger').click();
+  await wait(()=>query('.music-mode select'), '设置');
+  const choose=async (key,expected) => {
+    const prior=decoded.length;
+    const el = query('.music-mode select');
+    el.value=key;
+    el.dispatchEvent(new Event('change',{bubbles:true}));
+    await wait(()=>decoded.length===prior+1 && query('.quick-music').dataset.status==='playing' &&
+      query('.quick-music').title.includes(expected), expected);
+    log('✓ '+expected+' · '+decoded.at(-1).toFixed(1)+' s');
+  };
+  await choose('ridge','晴岚');
+  const times=[2,5,8,11].map(time=>ctx.suspend(time));
+  const rendering=ctx.startRendering();
+  for(const [index,[key,title]] of [['river','兰舟'],['grotto','石泉'],['cloister','松庭']].entries()){
+    await times[index];
+    await choose(key,title);
+    await ctx.resume();
+  }
+  await times[3];
+  query('#music-enabled').click();
+  await wait(()=>query('.quick-music').dataset.status==='idle', '静音');
+  await sleep(100);
+  await ctx.resume();
+  const samples=(await rendering).getChannelData(0);
+  function rms(a,b) {
+    const part=samples.subarray(a*rate,b*rate);
+    return Math.sqrt(part.reduce((sum,x)=>sum+x*x,0)/part.length);
+  }
+  for(const t of [0,2,5,8]){
+    const amplitude=rms(t,t+2);
+    if(!(amplitude>.002 && amplitude<.4)) throw Error('音量异常 '+amplitude);
+    log('✓ 第 '+t+' 秒起均方根 '+amplitude.toFixed(4));
+  }
+  if(rms(12,13)>.00005 || decoded.length!==4) throw Error('静音或换曲异常 '+rms(12,13)+' '+decoded.length);
+  log('✓ 渐弱至静音\nPASS');
+} catch(error) {
+  out.style.color='maroon';
+  log('FAIL '+error.message);
+} finally {
+  keys.forEach((key,i)=>saved[i]===null?localStorage.removeItem(key):localStorage.setItem(key,saved[i]));
+}
+</script></html>

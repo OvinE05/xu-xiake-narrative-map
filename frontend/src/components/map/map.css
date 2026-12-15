@@ -1,0 +1,120 @@
+.atlas-map .passage-trace {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+}
+.passage-trace [data-figure] {
+  filter: drop-shadow(0 0 1.2px #fff7df) drop-shadow(0 1px 1px #fff7df);
+}
+.atlas-map[data-passing="true"] .map-bookmark { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .atlas-map .passage-trace { display: none; }
+}
+.atlas-map .map-bookmark {
+  font: 600 15px/1.6 var(--font-serif);
+  color: var(--accent-cinnabar);
+  border: 1px solid currentColor;
+  padding: 3px 11px;
+  outline: 1px solid var(--bg-panel-solid);
+  letter-spacing: .05em;
+}
+.atlas-map .measure-stop {
+  display: grid;
+  place-items: center;
+  background-color: var(--accent-cinnabar);
+  color: var(--text-inverse);
+  font: bold 16px/1 var(--font-serif);
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--bg-panel-solid);
+  border-radius: 50%;
+  outline: 1px solid var(--accent-cinnabar);
+}
+.atlas-map .tool-row > .folio-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background-color: var(--bg-panel-solid);
+  box-shadow: var(--shadow-paper);
+  min-height: 42px;
+  min-width: 42px;
+}
+.atlas-map .tool-row > .folio-button:is(:hover, [aria-pressed="true"], [aria-expanded="true"]) {
+  color: var(--accent-cinnabar);
+  background: var(--bg-elevated);
+  border-color: currentColor;
+}
+.atlas-map .region-list button + button {
+  border-inline-start: 1px solid var(--border-subtle);
+}
+.atlas-map .region-list .folio-tab { padding: 6px 12px; }
+.atlas-map .distance-picker {
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  width: 100%;
+  height: 44px;
+  padding-inline: 8px;
+  margin: 2px 0 6px;
+}
+.atlas-map .map-legend-note {
+  padding: 8px;
+  line-height: 1.6;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.atlas-map .map-legend-note a { text-decoration: underline; }
+.atlas-map .maplibregl-ctrl-group button {
+  width: 42px !important;
+  height: 42px !important;
+}
+.atlas-map .tool-sheet > header {
+  position: sticky;
+  top: 0;
+  background-color: var(--bg-panel-solid);
+  z-index: 2;
+  padding-block: 2px;
+}
+.atlas-map .tool-sheet .folio-close { min-width: 44px; min-height: 44px; }
+.atlas-map .measure-sheet dl { font-size: 13px; line-height: 1.5; }
+@media (min-width: 768px) {
+  .atlas-map .tool-row > .mobile-only { display: none; }
+}
+@media (max-width: 830px) {
+  .atlas-map .region-list .folio-tab { padding-inline: 8px; }
+}
+@media (width < 768px) {
+  .atlas-map .tool-row > .folio-button { min-width: 44px; min-height: 44px; }
+  .atlas-map .maplibregl-ctrl-group button { width: 40px !important; }
+  .atlas-map #map-legend .folio-tab { white-space: normal; font-size: 13px; }
+  .atlas-map .tool-row > .folio-button svg:not(.lucide-locate-fixed) { display: none; }
+  .atlas-map .map-bookmark { font-size: 13px; padding: 2px 7px; }
+}
+@media (width < 370px) {
+  .atlas-map .tool-row > .folio-button { padding-inline: 4px; }
+  .atlas-map #map-legend .folio-tab { font-size: 12px; }
+}
+.fallback-map {
+  position:absolute;inset:var(--tools-bottom) var(--map-right) var(--map-bottom) var(--map-left);
+  display:grid;grid-template-rows:1fr auto;overflow:hidden;background:#b8d6d0;min-height:0;
+}
+.fallback-map svg {width:100%;height:100%;min-height:0;overflow:hidden}
+.fallback-map [role=button] {cursor:pointer}
+.fallback-map [role=button]:is(:hover,:focus) circle:last-child {fill:#ae3424;stroke-width:4}
+.fallback-map>div {background:var(--bg-panel-solid);text-align:center;color:var(--text-secondary)}
+.fallback-map button {margin-inline-start:1em;min-height:42px;color:var(--accent-cinnabar)}
+.map-arrival {
+  position:absolute; z-index:2;inset:0;background:var(--bg-canvas);
+  opacity:1;transition:opacity .36s;pointer-events:none;
+}
+.map-arrival[data-painted=true]{opacity:0;visibility:hidden;transition:opacity .36s,visibility 0s .36s}
+.map-arrival div {position:absolute;inset:var(--tools-bottom) var(--map-right) var(--map-bottom) var(--map-left);display:grid;place-items:center;align-content:center;gap:10px;font:600 16px var(--font-serif);letter-spacing:.18em}
+.map-arrival img {width:68px;animation:landscape-in 1.4s alternate infinite}
+@keyframes landscape-in {from {opacity:.45}}
+
+.atlas-frame .atlas-map .map-bookmark {background:#a3331d;border-color:#843820;font-size:16px}
+.atlas-frame .map-bookmark::after {top:-5px;bottom:auto;background:#a3331d}
+.atlas-frame .map-bookmark::before {top:-44px}

@@ -1,188 +1,215 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { AnchorProperties } from '../types/xiake';
+import { parseMusicChoice, SCORES, type Track, type MusicChoice } from '../state/music';
 
-type AmbienceType = NonNullable<AnchorProperties['audioAmbience']>;
+const LEVEL = 'xiake_music_volume';
+const PIECE = 'xiake_music_choice';
+type Status = 'idle' | 'loading' | 'playing' | 'failed';
+function saved(key: string) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
 
-/**
- * 程序化 Web Audio 古典自然声景引擎
- * 零外部音频文件依赖，根据当前锚点环境自动切换：
- * - mountain_wind: 轻柔高山松风
- * - river_rush: 潺潺江溪流水
- * - cave_drip: 溶洞空谷滴水回响
- * - temple_bell: 远山古刹铜磬余韵
- */
-export function useAmbienceAudio() {
-  const [enabled, setEnabled] = useState(false);
-  const [currentType, setCurrentType] = useState<AmbienceType>('mountain_wind');
+function createPlayer(report: (status: Status) => void) {
+  const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+  const ctx = new AudioCtx();
+  const master = ctx.createGain();
+  master.gain.value = 0;
+  master.connect(ctx.destination);
+  type Voice = { track: Track; source: AudioBufferSourceNode; bus: GainNode; origin: number };
+  let active: Voice | undefined;
+  const voices = new Set<Voice>();
+  const positions = new Map<Track, number>();
+  let pending: AbortController | undefined;
+  let pauseTimer = 0;
+  let disposed = false;
+  let awake = false;
 
-  const ctxRef = useRef<AudioContext | null>(null);
-  const masterGainRef = useRef<GainNode | null>(null);
-  const filterRef = useRef<BiquadFilterNode | null>(null);
-  const dripTimerRef = useRef<number | null>(null);
+  function release(voice: Voice) {
+    voice.source.onended = null;
+    voice.source.disconnect();
+    voice.bus.disconnect();
+    voices.delete(voice);
+  }
 
-  const ensureContext = useCallback(() => {
-    if (ctxRef.current) return ctxRef.current;
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return null;
-
-    const ctx = new AudioCtx();
-    const master = ctx.createGain();
-    master.gain.value = 0;
-    master.connect(ctx.destination);
-
-    // Create warm pink-ish noise buffer
-    const bufferSize = ctx.sampleRate * 3;
-    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    let b0 = 0, b1 = 0, b2 = 0;
-    for (let i = 0; i < bufferSize; i++) {
-      const white = Math.random() * 2 - 1;
-      b0 = 0.99765 * b0 + white * 0.099046;
-      b1 = 0.96300 * b1 + white * 0.2965164;
-      b2 = 0.57000 * b2 + white * 1.0526913;
-      data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.04;
+  // 只保留正在演奏与尚未淡出的音轨。重访同一场景从离开时的乐句接续。
+  function play(track: Track, buffer: AudioBuffer) {
+    const now = ctx.currentTime;
+    const fade = active ? 1.85 : .24;
+    for (const v of voices) {
+      if (v === active) continue;
+      const level = v.bus.gain.value;
+      v.bus.gain.cancelScheduledValues(now);
+      v.bus.gain.setValueAtTime(level, now);
+      v.bus.gain.linearRampToValueAtTime(0, now + .16);
+      v.source.stop(now + .18);
     }
-
-    const noise = ctx.createBufferSource();
-    noise.buffer = buffer;
-    noise.loop = true;
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.value = 420;
-    filter.Q.value = 0.9;
-
-    noise.connect(filter);
-    filter.connect(master);
-    noise.start();
-
-    ctxRef.current = ctx;
-    masterGainRef.current = master;
-    filterRef.current = filter;
-    return ctx;
-  }, []);
-
-  const playSealStampSound = useCallback(() => {
-    const ctx = ensureContext();
-    if (!ctx) return;
-    if (ctx.state === 'suspended') {
-      ctx.resume().catch(() => {});
+    if (active) {
+      const prev = active;
+      positions.set(prev.track, (now - prev.origin) % prev.source.buffer!.duration);
+      const gain = prev.bus.gain;
+      const at = gain.value;
+      gain.cancelScheduledValues(now);
+      gain.setValueAtTime(at, now);
+      gain.linearRampToValueAtTime(0, now + fade);
+      prev.source.stop(now + fade + .035);
     }
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(160, now);
-    osc.frequency.exponentialRampToValueAtTime(52, now + 0.14);
-    gain.gain.setValueAtTime(0.28, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.2);
-  }, [ensureContext]);
+    const bus = ctx.createGain();
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    source.connect(bus).connect(master);
+    bus.gain.setValueAtTime(0, now);
+    bus.gain.linearRampToValueAtTime(1, now + fade);
+    const offset = positions.get(track) ?? 0;
+    const voice = { track, source, bus, origin: now - offset };
+    source.onended = () => release(voice);
+    source.start(now, offset);
+    voices.add(voice);
+    active = voice;
+    report('playing');
+  }
 
-  const playTempleBell = useCallback(() => {
-    const ctx = ctxRef.current;
-    const master = masterGainRef.current;
-    if (!ctx || !master) return;
-    const now = ctx.currentTime;
-    [293.66, 587.33, 880].forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-      g.gain.setValueAtTime(0.06 / (i + 1), now);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 3.2 - i * 0.5);
-      osc.connect(g);
-      g.connect(master);
-      osc.start(now);
-      osc.stop(now + 3.3);
-    });
-  }, []);
-
-  const playCaveDrip = useCallback(() => {
-    const ctx = ctxRef.current;
-    const master = masterGainRef.current;
-    if (!ctx || !master) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = 'sine';
-    const base = 780 + Math.random() * 450;
-    osc.frequency.setValueAtTime(base, now);
-    osc.frequency.exponentialRampToValueAtTime(base * 1.45, now + 0.08);
-    g.gain.setValueAtTime(0.055, now);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
-    osc.connect(g);
-    g.connect(master);
-    osc.start(now);
-    osc.stop(now + 0.38);
-  }, []);
-
-  const toggleAudio = useCallback(
-    (forceState?: boolean) => {
-      const next = forceState !== undefined ? forceState : !enabled;
-      const ctx = ensureContext();
-      if (ctx && ctx.state === 'suspended') {
-        ctx.resume().catch(() => {});
-      }
-      setEnabled(next);
-    },
-    [enabled, ensureContext]
-  );
-
-  // Update sound profile when enabled or currentType changes
-  useEffect(() => {
-    const ctx = ctxRef.current;
-    const master = masterGainRef.current;
-    const filter = filterRef.current;
-    if (dripTimerRef.current) {
-      window.clearInterval(dripTimerRef.current);
-      dripTimerRef.current = null;
-    }
-
-    if (!ctx || !master || !filter) return;
-
-    const now = ctx.currentTime;
-    if (!enabled) {
-      master.gain.setTargetAtTime(0, now, 0.25);
+  async function select(track: Track, audible: boolean) {
+    pending?.abort();
+    pending = undefined;
+    awake = audible;
+    window.clearTimeout(pauseTimer);
+    if (!audible) {
+      master.gain.setTargetAtTime(0, ctx.currentTime, .04);
+      const pause = () => { if (!awake && !disposed) void ctx.suspend().catch(() => {}); };
+      if (document.hidden) pause();
+      else pauseTimer = window.setTimeout(pause, 240);
       return;
     }
-
-    if (currentType === 'mountain_wind') {
-      filter.frequency.setTargetAtTime(360, now, 0.6);
-      filter.Q.setTargetAtTime(1.1, now, 0.6);
-      master.gain.setTargetAtTime(0.18, now, 0.4);
-    } else if (currentType === 'river_rush') {
-      filter.frequency.setTargetAtTime(920, now, 0.6);
-      filter.Q.setTargetAtTime(0.55, now, 0.6);
-      master.gain.setTargetAtTime(0.22, now, 0.4);
-    } else if (currentType === 'cave_drip') {
-      filter.frequency.setTargetAtTime(220, now, 0.6);
-      filter.Q.setTargetAtTime(1.8, now, 0.6);
-      master.gain.setTargetAtTime(0.14, now, 0.4);
-      playCaveDrip();
-      dripTimerRef.current = window.setInterval(playCaveDrip, 2400);
-    } else if (currentType === 'temple_bell') {
-      filter.frequency.setTargetAtTime(300, now, 0.6);
-      filter.Q.setTargetAtTime(1.4, now, 0.6);
-      master.gain.setTargetAtTime(0.14, now, 0.4);
-      playTempleBell();
+    const request = new AbortController();
+    pending = request;
+    const timeout = window.setTimeout(() => {
+      if (pending !== request || disposed) return;
+      pending = undefined;
+      request.abort();
+      report('failed');
+    }, 14000);
+    request.signal.addEventListener('abort', () => window.clearTimeout(timeout), { once: true });
+    // 浏览器拒绝自动恢复时 resume() 可能一直挂起，不让界面长时间停在载入状态。
+    const wakeTimer = window.setTimeout(() => {
+      if (pending !== request || disposed || ctx.state === 'running') return;
+      pending = undefined;
+      request.abort();
+      report('failed');
+    }, 2500);
+    try {
+      const resumed = ctx.resume();
+      if (!active || active.track !== track) report('loading');
+      await resumed;
+      if (pending !== request || disposed) return;
+      if (active?.track === track) { report('playing'); return; }
+      const response = await fetch(SCORES[track].src, { signal: request.signal });
+      if (!response.ok) throw new Error('乐曲载入失败');
+      const buffer = await ctx.decodeAudioData(await response.arrayBuffer());
+      if (pending !== request || disposed) return;
+      if (request.signal.aborted) throw new Error('乐曲解码超时');
+      play(track, buffer);
+    } catch {
+      if (pending === request && !disposed) report('failed');
+    } finally {
+      window.clearTimeout(wakeTimer);
+      window.clearTimeout(timeout);
+      if (pending === request) pending = undefined;
     }
-
-    return () => {
-      if (dripTimerRef.current) {
-        window.clearInterval(dripTimerRef.current);
-      }
-    };
-  }, [enabled, currentType, playCaveDrip, playTempleBell]);
+  }
 
   return {
-    enabled,
-    currentType,
-    setCurrentType,
-    toggleAudio,
-    playSealStampSound,
+    select,
+    wake: () => { void ctx.resume().catch(() => {}); },
+    level(volume: number, reading: boolean) {
+      if (awake) master.gain.setTargetAtTime((volume / 100) * (reading ? .55 : 1), ctx.currentTime, .105);
+    },
+    stamp() {
+      if (!awake || ctx.state !== 'running') return;
+      const now = ctx.currentTime;
+      const tap = ctx.createOscillator();
+      const envelope = ctx.createGain();
+      tap.type = 'triangle';
+      tap.frequency.setValueAtTime(170, now);
+      tap.frequency.exponentialRampToValueAtTime(57, now + .085);
+      envelope.gain.setValueAtTime(0, now);
+      envelope.gain.linearRampToValueAtTime(.24, now + .003);
+      envelope.gain.exponentialRampToValueAtTime(.0001, now + .145);
+      tap.connect(envelope).connect(master);
+      tap.onended = () => { tap.disconnect(); envelope.disconnect(); };
+      tap.start(now);
+      tap.stop(now + .16);
+    },
+    dispose() {
+      disposed = true;
+      pending?.abort();
+      window.clearTimeout(pauseTimer);
+      for (const voice of voices) {
+        voice.source.stop();
+        release(voice);
+      }
+      master.disconnect();
+      void ctx.close().catch(() => {});
+    },
   };
 }
+
+export function useAmbienceAudio(scene: Track, reading: boolean) {
+  const [enabled, setEnabled] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
+  const [visible, setVisible] = useState(() => !document.hidden);
+  const [choice, setChoice] = useState<MusicChoice>(() => parseMusicChoice(saved(PIECE)));
+  const [volume, setVolume] = useState(() => {
+    const v = Number(saved(LEVEL));
+    return v > 0 && v <= 100 ? v : 58;
+  });
+  const engine = useRef<ReturnType<typeof createPlayer> | null>(null);
+  const track = choice === 'auto' ? scene : choice;
+  const toggleAudio = useCallback((force?: boolean) => {
+    const next = force ?? !enabled;
+    if (next === enabled) return;
+    if (next) {
+      try {
+        engine.current ??= createPlayer(value => {
+          setStatus(value);
+          if (value === 'failed') setEnabled(false);
+        });
+        engine.current.wake();
+      } catch { setStatus('failed'); return; }
+      setStatus('loading');
+    } else setStatus('idle');
+    setEnabled(next);
+  }, [enabled]);
+
+  useEffect(() => {
+    const sync = () => setVisible(!document.hidden);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      document.removeEventListener('visibilitychange', sync);
+      engine.current?.dispose();
+      engine.current = null;
+    };
+  }, []);
+  useEffect(() => {
+    void engine.current?.select(track, enabled && visible);
+  }, [track, enabled, visible]);
+  useEffect(() => {
+    engine.current?.level(volume, reading);
+  }, [volume, reading, enabled, visible, track]);
+  useEffect(() => {
+    try {
+      localStorage.setItem(LEVEL, String(volume));
+      localStorage.setItem(PIECE, choice);
+    } catch { /* 关闭存储时保留本次设置 */ }
+  }, [volume, choice]);
+
+  return {
+    enabled, track, status, choice, volume, toggleAudio, setVolume,
+    choose(value: MusicChoice) {
+      setChoice(value);
+      if (!enabled) toggleAudio(true);
+    },
+    playSealStampSound: () => engine.current?.stamp(),
+  };
+}
+
+export type MusicControls = ReturnType<typeof useAmbienceAudio>;

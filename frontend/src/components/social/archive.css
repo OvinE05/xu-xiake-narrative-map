@@ -1,0 +1,52 @@
+.archive-book > header h2 {
+  color: var(--geo-mountain);
+  letter-spacing: .1em;
+  font-size: clamp(1.28rem, 2.5vw, 1.7rem);
+}
+.archive-book > header .folio-close,
+.archive-book .folio-button { min-width: 44px; min-height: 44px; }
+.archive-book > nav .folio-tab {
+  min-width: 0;
+  font: 600 clamp(13px, 3.7vw, 16px)/1.3 var(--font-serif);
+  min-height: 46px;
+  padding-inline: clamp(0px, 6vw - 24px, 22px);
+}
+.archive-book > nav .folio-tab[aria-pressed=true] {
+  box-shadow: inset 0 -2px var(--accent-cinnabar);
+}
+.archive-copy {
+  font-size: clamp(15px, 1.3vw, 16px);
+  text-wrap: pretty;
+}
+.archive-copy :is(article,section,.archive-years) {
+  max-width: 43rem;
+  margin-inline: auto;
+}
+.archive-copy .folio-heading { font-size: 1.25rem; color: var(--geo-mountain); }
+.archive-copy .folio-quote {
+  color: var(--text-primary);
+  font-size: 1.08em;
+  border-inline-start: 2px solid var(--rule-inner);
+  padding-inline-start: 1.1em;
+}
+.archive-copy .folio-copy { color: var(--text-secondary); font-size: 1em; }
+.archive-years {
+  padding-inline-start: 1.4em;
+  border-inline-start: 1px solid var(--rule-inner);
+}
+.archive-years li { position: relative; }
+.archive-years li::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  left: calc(-1.4em - 4.5px);
+  top: calc(1rem + .9em - 4px);
+  background: var(--accent-cinnabar);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--bg-panel-solid);
+}
+@media (max-width: 639px) {
+  .archive-years li > div:first-child { display: flex; flex-wrap: wrap; column-gap: .7em; }
+  .archive-years li > div:first-child p { font-size: .88em; }
+}

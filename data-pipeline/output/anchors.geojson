@@ -37,23 +37,18 @@
           "imageUrl": "/assets/photos/anh_1613_ninghai.jpg",
           "gallery": [
             {
+              "url": "/assets/photos/anh_1613_ninghai_2.jpg",
+              "caption": "旧图 · 《宁海县志》城池坊巷图",
+              "license": "Wikimedia Commons · 开源实景图库"
+            },
+            {
               "url": "/assets/photos/anh_1613_ninghai.jpg",
-              "caption": "核心实景写真",
+              "caption": "区域风貌 · 宁海县城街景",
               "license": "zh.wikipedia.org/wiki/宁海县"
             },
             {
-              "url": "/assets/photos/anh_1613_ninghai_2.jpg",
-              "caption": "风光实景图 2",
-              "license": "Wikimedia Commons · 开源实景图库"
-            },
-            {
               "url": "/assets/photos/anh_1613_ninghai_3.jpg",
-              "caption": "风光实景图 3",
-              "license": "Wikimedia Commons · 开源实景图库"
-            },
-            {
-              "url": "/assets/photos/anh_1613_ninghai_4.jpg",
-              "caption": "风光实景图 4",
+              "caption": "旧图 · 县署图附典史署",
               "license": "Wikimedia Commons · 开源实景图库"
             }
           ]
@@ -112,22 +107,22 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1613_tiantai.jpg",
-              "caption": "核心实景写真",
+              "caption": "天台山的岩峰",
               "license": "zh.wikipedia.org/wiki/天台山 (浙江)"
             },
             {
               "url": "/assets/photos/anh_1613_tiantai_2.jpg",
-              "caption": "风光实景图 2",
+              "caption": "山崖下的院落",
               "license": "Wikimedia Commons · 开源实景图库"
             },
             {
               "url": "/assets/photos/anh_1613_tiantai_3.jpg",
-              "caption": "风光实景图 3",
+              "caption": "旧影 · 殿前香炉",
               "license": "Wikimedia Commons · 开源实景图库"
             },
             {
               "url": "/assets/photos/anh_1613_tiantai_4.jpg",
-              "caption": "风光实景图 4",
+              "caption": "旧影 · 石径与石灯",
               "license": "Wikimedia Commons · 开源实景图库"
             }
           ]
@@ -185,22 +180,17 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1613_yandang.jpg",
-              "caption": "核心实景写真",
+              "caption": "雁荡山的石峰",
               "license": "zh.wikipedia.org/wiki/雁荡山"
             },
             {
-              "url": "/assets/photos/anh_1613_yandang_2.jpg",
-              "caption": "风光实景图 2",
-              "license": "Wikimedia Commons · 开源实景图库"
-            },
-            {
               "url": "/assets/photos/anh_1613_yandang_3.jpg",
-              "caption": "风光实景图 3",
+              "caption": "古画 · 山水长卷",
               "license": "Wikimedia Commons · 开源实景图库"
             },
             {
               "url": "/assets/photos/anh_1613_yandang_4.jpg",
-              "caption": "风光实景图 4",
+              "caption": "区域风貌 · 山麓街道",
               "license": "Wikimedia Commons · 开源实景图库"
             }
           ]
@@ -258,12 +248,12 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1616_baiyue.jpg",
-              "caption": "核心实景写真",
+              "caption": "齐云山石刻造像",
               "license": "Wikimedia Commons (CC BY-SA 3.0)"
             },
             {
               "url": "/assets/photos/anh_1616_baiyue_2.jpg",
-              "caption": "Qiyun Shan temple",
+              "caption": "齐云山殿宇",
               "license": "CC BY-SA 3.0 · Julienfuchs"
             }
           ]
@@ -321,22 +311,22 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1616_huangshan.jpg",
-              "caption": "核心实景写真",
+              "caption": "黄山石峰与松林",
               "license": "zh.wikipedia.org/wiki/黄山"
             },
             {
               "url": "/assets/photos/anh_1616_huangshan_2.jpg",
-              "caption": "风光实景图 2",
+              "caption": "远眺黄山云海",
               "license": "Wikimedia Commons · 开源实景图库"
             },
             {
               "url": "/assets/photos/anh_1616_huangshan_3.jpg",
-              "caption": "风光实景图 3",
+              "caption": "雪后山谷",
               "license": "Wikimedia Commons · 开源实景图库"
             },
             {
               "url": "/assets/photos/anh_1616_huangshan_4.jpg",
-              "caption": "风光实景图 4",
+              "caption": "云雾中的峰影",
               "license": "Wikimedia Commons · 开源实景图库"
             }
           ]
@@ -394,22 +384,22 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1616_wuyi.jpg",
-              "caption": "核心实景写真",
+              "caption": "武夷山九曲溪",
               "license": "Wikipedia / Wikimedia Commons (CC BY-SA)"
             },
             {
               "url": "/assets/photos/anh_1616_wuyi_2.jpg",
-              "caption": "风光实景图 2",
+              "caption": "俯瞰溪流转弯处",
               "license": "Wikimedia Commons · 开源实景图库"
             },
             {
               "url": "/assets/photos/anh_1616_wuyi_3.jpg",
-              "caption": "风光实景图 3",
+              "caption": "溪畔石壁",
               "license": "Wikimedia Commons · 开源实景图库"
             },
             {
               "url": "/assets/photos/anh_1616_wuyi_4.jpg",
-              "caption": "风光实景图 4",
+              "caption": "从水面看两岸山峰",
               "license": "Wikimedia Commons · 开源实景图库"
             }
           ]
@@ -467,22 +457,17 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1618_lushan.jpg",
-              "caption": "核心实景写真",
+              "caption": "庐山云雾",
               "license": "zh.wikipedia.org/wiki/庐山"
             },
             {
-              "url": "/assets/photos/anh_1618_lushan_2.jpg",
-              "caption": "风光实景图 2",
-              "license": "Wikimedia Commons · 开源实景图库"
-            },
-            {
               "url": "/assets/photos/anh_1618_lushan_3.jpg",
-              "caption": "风光实景图 3",
+              "caption": "山脊的层状岩石",
               "license": "Wikimedia Commons · 开源实景图库"
             },
             {
               "url": "/assets/photos/anh_1618_lushan_4.jpg",
-              "caption": "风光实景图 4",
+              "caption": "峡谷溪流",
               "license": "Wikimedia Commons · 开源实景图库"
             }
           ]
@@ -540,22 +525,22 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1618_huangshan2.jpg",
-              "caption": "核心实景写真",
+              "caption": "黄山登山石阶",
               "license": "Wikimedia Commons (CC BY 3.0)"
             },
             {
               "url": "/assets/photos/anh_1618_huangshan2_2.jpg",
-              "caption": "天都峰全景 - Panorama of the Celestial Capital Peak - 2010.05 -",
+              "caption": "摩崖题刻「探奇」",
               "license": "CC BY 3.0 · rheins"
             },
             {
               "url": "/assets/photos/anh_1618_huangshan2_3.jpg",
-              "caption": "Huangshan, September 2018 35 蓮花峰與玉屏峰",
+              "caption": "莲花峰与玉屏峰",
               "license": "CC BY-SA 4.0 · De-Shao Liu (Terry850324)"
             },
             {
               "url": "/assets/photos/anh_1618_huangshan2_4.jpg",
-              "caption": "HuangShan",
+              "caption": "黄山石峰与崖松",
               "license": "CC BY-SA 3.0 · Arne Hückelheim"
             }
           ]
@@ -613,7 +598,7 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1620_jiulihu.jpg",
-              "caption": "核心实景写真",
+              "caption": "区域风貌 · 仙游汽车站",
               "license": "zh.wikipedia.org/wiki/仙游县"
             }
           ]
@@ -671,23 +656,18 @@
           "imageUrl": "/assets/photos/anh_1623_songshan.jpg",
           "gallery": [
             {
-              "url": "/assets/photos/anh_1623_songshan.jpg",
-              "caption": "核心实景写真",
-              "license": "zh.wikipedia.org/wiki/嵩山"
-            },
-            {
               "url": "/assets/photos/anh_1623_songshan_2.jpg",
-              "caption": "The Songshan Buddhist Academy Lied in Mount Song",
+              "caption": "嵩山崖间寺院",
               "license": "CC BY-SA 4.0 · Iswzo"
             },
             {
               "url": "/assets/photos/anh_1623_songshan_3.jpg",
-              "caption": "Shaolin Temple 15328-Dengfeng (48757381678)",
+              "caption": "区域风貌 · 少林景区入口",
               "license": "CC BY 2.0 · xiquinhosilva"
             },
             {
               "url": "/assets/photos/anh_1623_songshan_4.jpg",
-              "caption": "Shuce Cliff",
+              "caption": "嵩山书册崖",
               "license": "CC BY-SA 4.0 · Dingruogu"
             }
           ]
@@ -744,24 +724,24 @@
           "imageUrl": "/assets/photos/anh_1623_huashan.jpg",
           "gallery": [
             {
-              "url": "/assets/photos/anh_1623_huashan.jpg",
-              "caption": "核心实景写真",
-              "license": "Wikimedia Commons (CC BY-SA 4.0)"
-            },
-            {
-              "url": "/assets/photos/anh_1623_huashan_2.jpg",
-              "caption": "Chinese Chess Pavilion In Mount Hua",
-              "license": "CC BY-SA 4.0 · Liuboyoupeter"
-            },
-            {
               "url": "/assets/photos/anh_1623_huashan_3.jpg",
-              "caption": "1 mount hua shan china 2011",
+              "caption": "华山群峰与山道",
               "license": "CC BY-SA 4.0 · chensiyuan"
             },
             {
+              "url": "/assets/photos/anh_1623_huashan_2.jpg",
+              "caption": "华山下棋亭",
+              "license": "CC BY-SA 4.0 · Liuboyoupeter"
+            },
+            {
               "url": "/assets/photos/anh_1623_huashan_4.jpg",
-              "caption": "Hua Shan 200911 263",
+              "caption": "雪中登山梯道",
               "license": "CC BY-SA 3.0 · 颐园新居"
+            },
+            {
+              "url": "/assets/photos/anh_1623_huashan.jpg",
+              "caption": "林间望华山",
+              "license": "Wikimedia Commons (CC BY-SA 4.0)"
             }
           ]
         },
@@ -817,9 +797,9 @@
           "imageUrl": "/assets/photos/anh_1623_wudang.jpg",
           "gallery": [
             {
-              "url": "/assets/photos/anh_1623_wudang.jpg",
-              "caption": "核心实景写真",
-              "license": "Wikipedia / Wikimedia Commons (CC BY-SA)"
+              "url": "/assets/photos/anh_1623_wudang_3.jpg",
+              "caption": "武当山雪景",
+              "license": "CC BY-SA 2.0 · gongfu_king"
             },
             {
               "url": "/assets/photos/anh_1623_wudang_2.jpg",
@@ -827,13 +807,8 @@
               "license": "CC BY 3.0 · Gisling"
             },
             {
-              "url": "/assets/photos/anh_1623_wudang_3.jpg",
-              "caption": "Wudangshan pic 7",
-              "license": "CC BY-SA 2.0 · gongfu_king"
-            },
-            {
               "url": "/assets/photos/anh_1623_wudang_4.jpg",
-              "caption": "Wudang Garden 1",
+              "caption": "临水园林",
               "license": "CC BY-SA 4.0 · Bernalicious"
             }
           ]
@@ -891,23 +866,18 @@
           "imageUrl": "/assets/photos/anh_1628_minyou.jpg",
           "gallery": [
             {
-              "url": "/assets/photos/anh_1628_minyou.jpg",
-              "caption": "核心实景写真",
-              "license": "Wikipedia / Wikimedia Commons (CC BY-SA)"
-            },
-            {
               "url": "/assets/photos/anh_1628_minyou_2.jpg",
-              "caption": "Snail pit tulou",
+              "caption": "区域风貌 · 南靖土楼群",
               "license": "CC BY-SA 4.0 · Gisling"
             },
             {
               "url": "/assets/photos/anh_1628_minyou_3.jpg",
-              "caption": "Buyunlou gate",
+              "caption": "区域风貌 · 步云楼门",
               "license": "CC BY-SA 3.0 · Gisling"
             },
             {
               "url": "/assets/photos/anh_1628_minyou_4.jpg",
-              "caption": "Earth building interior",
+              "caption": "区域风貌 · 土楼内院",
               "license": "CC BY-SA 4.0 · Gisling"
             }
           ]
@@ -965,12 +935,12 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1630_zhangzhou.jpg",
-              "caption": "核心实景写真",
+              "caption": "区域风貌 · 漳州桥梁",
               "license": "Wikipedia / Wikimedia Commons (CC BY-SA)"
             },
             {
               "url": "/assets/photos/anh_1630_zhangzhou_2.jpg",
-              "caption": "20230202 Fishing harbour at Aojiao Village",
+              "caption": "区域风貌 · 渔港与船队",
               "license": "CC BY-SA 4.0 · Windmemories"
             }
           ]
@@ -1029,22 +999,22 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1632_yandang2.jpg",
-              "caption": "核心实景写真",
+              "caption": "雁荡山崖壁飞瀑",
               "license": "Wikimedia Commons (CC BY-SA 3.0)"
             },
             {
               "url": "/assets/photos/anh_1632_yandang2_2.jpg",
-              "caption": "Lingyan",
+              "caption": "从灵岩俯瞰山谷",
               "license": "CC BY-SA 3.0 · Micromesistius"
             },
             {
               "url": "/assets/photos/anh_1632_yandang2_3.jpg",
-              "caption": "Lingfeng",
+              "caption": "雁荡山灵峰",
               "license": "CC BY-SA 3.0 · Micromesistius"
             },
             {
               "url": "/assets/photos/anh_1632_yandang2_4.jpg",
-              "caption": "Yandang Mountain",
+              "caption": "古画 · 钱维城绘雁荡山",
               "license": "Public domain · Qian Weicheng"
             }
           ]
@@ -1102,23 +1072,13 @@
           "imageUrl": "/assets/photos/anh_1633_wutaishan.jpg",
           "gallery": [
             {
-              "url": "/assets/photos/anh_1633_wutaishan.jpg",
-              "caption": "核心实景写真",
-              "license": "Wikipedia / Wikimedia Commons (CC BY-SA)"
-            },
-            {
               "url": "/assets/photos/anh_1633_wutaishan_2.jpg",
-              "caption": "Mount Wutai",
+              "caption": "五台山雪岭与山谷",
               "license": "CC BY-SA 3.0 · Zcm11"
             },
             {
               "url": "/assets/photos/anh_1633_wutaishan_3.jpg",
-              "caption": "Mount Wutai 2",
-              "license": "CC BY-SA 3.0 · Zcm11"
-            },
-            {
-              "url": "/assets/photos/anh_1633_wutaishan_4.jpg",
-              "caption": "Mount Wutai",
+              "caption": "五台山寺院",
               "license": "CC BY-SA 3.0 · Zcm11"
             }
           ]
@@ -1176,22 +1136,22 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1633_hengshan.jpg",
-              "caption": "核心实景写真",
+              "caption": "恒山悬空寺",
               "license": "Wikipedia / Wikimedia Commons (CC BY-SA)"
             },
             {
               "url": "/assets/photos/anh_1633_hengshan_2.jpg",
-              "caption": "Hunyuan Xuankong Si 2013.08.30 09-07-13",
+              "caption": "悬空寺摩崖题刻「壮观」",
               "license": "CC BY-SA 3.0 · Zhangzhugang"
             },
             {
               "url": "/assets/photos/anh_1633_hengshan_3.jpg",
-              "caption": "Hunyuan Xuankong Si 2013.08.30 09-11-44",
+              "caption": "悬空寺文物保护碑",
               "license": "CC BY-SA 3.0 · Zhangzhugang"
             },
             {
               "url": "/assets/photos/anh_1633_hengshan_4.jpg",
-              "caption": "Hunyuan Xuankong Si 2013.08.30 09-21-04",
+              "caption": "悬空寺栈道与岩壁",
               "license": "CC BY-SA 3.0 · Zhangzhugang"
             }
           ]
@@ -1249,12 +1209,12 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1636_jiangyin.jpg",
-              "caption": "核心实景写真",
+              "caption": "区域风貌 · 江阴长江大桥",
               "license": "Wikipedia / Wikimedia Commons (CC BY-SA)"
             },
             {
               "url": "/assets/photos/anh_1636_jiangyin_2.jpg",
-              "caption": "City of jiangyin in 1840",
+              "caption": "旧图 · 1840 年江阴城图",
               "license": "Public domain · 张延恩"
             }
           ]
@@ -1313,22 +1273,22 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1636_lanxi.jpg",
-              "caption": "核心实景写真",
+              "caption": "兰溪山城与古塔",
               "license": "zh.wikipedia.org/wiki/兰溪市"
             },
             {
               "url": "/assets/photos/anh_1636_lanxi_2.jpg",
-              "caption": "20150830 Lanxi 205",
+              "caption": "兰溪江桥夜景",
               "license": "CC BY-SA 4.0 · PromoteMyCity"
             },
             {
               "url": "/assets/photos/anh_1636_lanxi_3.jpg",
-              "caption": "201707 Juren Road",
+              "caption": "区域风貌 · 雨中街道",
               "license": "CC BY-SA 4.0 · MNXANL"
             },
             {
               "url": "/assets/photos/anh_1636_lanxi_4.jpg",
-              "caption": "201707 Lanxi Shimao Hotel",
+              "caption": "区域风貌 · 兰溪城区",
               "license": "CC BY-SA 4.0 · MNXANL"
             }
           ]
@@ -1385,24 +1345,24 @@
           "imageUrl": "/assets/photos/anh_1636_guifeng.jpg",
           "gallery": [
             {
-              "url": "/assets/photos/anh_1636_guifeng.jpg",
-              "caption": "核心实景写真",
-              "license": "en.wikipedia.org/wiki/Shangrao"
-            },
-            {
-              "url": "/assets/photos/anh_1636_guifeng_2.jpg",
-              "caption": "Yiyang Nanyan Shiku 2017.11.26 13-21-32",
+              "url": "/assets/photos/anh_1636_guifeng_3.jpg",
+              "caption": "弋阳龟峰",
               "license": "CC BY-SA 4.0 · Zhangzhugang"
             },
             {
-              "url": "/assets/photos/anh_1636_guifeng_3.jpg",
-              "caption": "Yiyang Guifeng 2015.07.18 12-35-12",
+              "url": "/assets/photos/anh_1636_guifeng_2.jpg",
+              "caption": "区域风貌 · 弋阳南岩石窟",
               "license": "CC BY-SA 4.0 · Zhangzhugang"
             },
             {
               "url": "/assets/photos/anh_1636_guifeng_4.jpg",
-              "caption": "Yiyang Dieshan Shuyuan 2017.11.26 12-21-34",
+              "caption": "区域风貌 · 弋阳叠山书院一带",
               "license": "CC BY-SA 4.0 · Zhangzhugang"
+            },
+            {
+              "url": "/assets/photos/anh_1636_guifeng.jpg",
+              "caption": "区域风貌 · 上饶城区",
+              "license": "en.wikipedia.org/wiki/Shangrao"
             }
           ]
         },
@@ -1458,18 +1418,13 @@
           "imageUrl": "/assets/photos/anh_1637_hengshan_s.jpg",
           "gallery": [
             {
-              "url": "/assets/photos/anh_1637_hengshan_s.jpg",
-              "caption": "核心实景写真",
-              "license": "zh.wikipedia.org/wiki/衡山"
-            },
-            {
               "url": "/assets/photos/anh_1637_hengshan_s_2.jpg",
-              "caption": "HengshanMountains",
+              "caption": "南岳衡山群峰",
               "license": "CC BY-SA 3.0 · User:TheNeon"
             },
             {
               "url": "/assets/photos/anh_1637_hengshan_s_3.jpg",
-              "caption": "Nanyuedamiaozhudian",
+              "caption": "南岳大庙正殿",
               "license": "Copyrighted free use"
             }
           ]
@@ -1527,17 +1482,17 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1637_xiangjiang_rob.jpg",
-              "caption": "核心实景写真",
+              "caption": "示意图 · 湘江流域",
               "license": "zh.wikipedia.org/wiki/湘江"
             },
             {
               "url": "/assets/photos/anh_1637_xiangjiang_rob_2.jpg",
-              "caption": "湘江 放大",
+              "caption": "沿江风貌 · 湘江桥梁",
               "license": "CC BY-SA 4.0 · 維基小霸王"
             },
             {
               "url": "/assets/photos/anh_1637_xiangjiang_rob_3.jpg",
-              "caption": "Xiang River in Changsha",
+              "caption": "沿江风貌 · 湘江长沙段",
               "license": "Public domain · Zhangmoon618"
             }
           ]
@@ -1595,17 +1550,17 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1637_guilin_qixing.jpg",
-              "caption": "核心实景写真",
+              "caption": "七星岩洞内钟乳石",
               "license": "en.wikipedia.org/wiki/Seven Star Cave"
             },
             {
               "url": "/assets/photos/anh_1637_guilin_qixing_2.jpg",
-              "caption": "LijiangRiver8",
+              "caption": "区域风貌 · 漓江峰林",
               "license": "CC BY-SA 3.0"
             },
             {
               "url": "/assets/photos/anh_1637_guilin_qixing_3.jpg",
-              "caption": "Qixing Park,Guiling",
+              "caption": "区域风貌 · 桂林七星公园",
               "license": "CC BY-SA 3.0 · 螺钉"
             }
           ]
@@ -1651,10 +1606,10 @@
         "modernName": "广西桂林阳朔县漓江峰林区",
         "coordSource": "阳朔漓江核心峰林区（WGS84）",
         "year": 1637,
-        "ganzhiDate": "丁丑年五月—六月",
+        "ganzhiDate": "丁丑年五月二十二日",
         "essayTitle": "《粵西遊日記一》",
-        "originalQuote": "於是舟行石峰中，或曲而左，或曲而右，旋背一崖，復瀠一嶂，既環乎此，轉鶩乎彼，雖不成連雲之峽，而如梭之度緯，如蝶之穿叢，應接不暇，無過乎此。",
-        "xiakeObservation": "概括“碧莲玉笋世界”的喀斯特峰林（孤峰平地拔起）与峰丛（连座谷地）地貌规律。",
+        "originalQuote": "又南十里，則龍頭山錚錚露骨，縣之四圍，攢作碧蓮玉筍世界矣。",
+        "xiakeObservation": "远望阳朔，徐霞客以碧莲和玉笋比拟群峰。到了城边，他又记下两山之间的平地和临江的城墙。",
         "modernGeoScience": "湿热气候条件下巨厚层碳酸盐岩长期溶蚀形成的典型塔状峰林平原（Tower Karst，水面海拔约115米）。",
         "modernComparison": {
           "scenicOrTransport": "世界自然遗产“中国南方喀斯特（桂林）”核心区，贵广高铁阳朔站即达。",
@@ -1663,22 +1618,22 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1637_yangshuo_li.jpg",
-              "caption": "核心实景写真",
+              "caption": "漓江峰林倒影",
               "license": "zh.wikipedia.org/wiki/漓江"
             },
             {
               "url": "/assets/photos/anh_1637_yangshuo_li_2.jpg",
-              "caption": "Li-Flussfahrt-158-Flotte-2012-gje",
+              "caption": "漓江弯道上的船队",
               "license": "CC BY-SA 4.0 · Gerd Eichmann"
             },
             {
               "url": "/assets/photos/anh_1637_yangshuo_li_3.jpg",
-              "caption": "Li-Flussfahrt-268-Bordkueche-2012-gje",
+              "caption": "漓江船尾的灶台",
               "license": "CC BY-SA 4.0 · Gerd Eichmann"
             },
             {
               "url": "/assets/photos/anh_1637_yangshuo_li_4.jpg",
-              "caption": "Li-Flussfahrt-246-Huegel-2012-gje",
+              "caption": "江滩与两岸峰林",
               "license": "CC BY-SA 4.0 · Gerd Eichmann"
             }
           ]
@@ -1692,7 +1647,7 @@
         "companion": "both",
         "eventBadge": "none",
         "audioAmbience": "river_rush",
-        "modernTranslation": "于是乘舟穿行在无数石峰之间，一会儿向左曲折，一会儿向右绕转，刚刚绕过一面峭壁，又迎面环抱另一座奇峰。",
+        "modernTranslation": "又向南行了十里，龙头山的岩骨峥嵘显露。县城四周，群峰聚成了一个碧莲玉笋的世界。",
         "cameraPreset": {
           "zoom": 11.4,
           "pitch": 58,
@@ -1737,12 +1692,12 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1637_nanning_jingwen.jpg",
-              "caption": "核心实景写真",
+              "caption": "区域风貌 · 南宁城区",
               "license": "zh.wikipedia.org/wiki/南宁市"
             },
             {
               "url": "/assets/photos/anh_1637_nanning_jingwen_3.jpg",
-              "caption": "Anthropology Museum of Guangxi",
+              "caption": "区域风貌 · 广西民族博物馆",
               "license": "CC BY-SA 4.0 · EditQ"
             }
           ]
@@ -1799,23 +1754,18 @@
           "imageUrl": "/assets/photos/anh_1638_huangguoshu.jpg",
           "gallery": [
             {
-              "url": "/assets/photos/anh_1638_huangguoshu.jpg",
-              "caption": "核心实景写真",
-              "license": "zh.wikipedia.org/wiki/黄果树瀑布"
+              "url": "/assets/photos/anh_1638_huangguoshu_4.jpg",
+              "caption": "黄果树瀑布",
+              "license": "CC BY-SA 4.0 · Kcx36"
             },
             {
               "url": "/assets/photos/anh_1638_huangguoshu_2.jpg",
-              "caption": "黄果树瀑布 2026-07-31 02",
+              "caption": "俯瞰瀑顶与潭水",
               "license": "CC BY-SA 4.0 · Kcx36"
             },
             {
               "url": "/assets/photos/anh_1638_huangguoshu_3.jpg",
-              "caption": "黄果树景区全景 2026-07-31",
-              "license": "CC BY-SA 4.0 · Kcx36"
-            },
-            {
-              "url": "/assets/photos/anh_1638_huangguoshu_4.jpg",
-              "caption": "黄果树瀑布 2026-07-31 01",
+              "caption": "黄果树瀑布与下游河谷",
               "license": "CC BY-SA 4.0 · Kcx36"
             }
           ]
@@ -1874,12 +1824,12 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1638_qujing.jpg",
-              "caption": "核心实景写真",
+              "caption": "区域风貌 · 曲靖城区",
               "license": "en.wikipedia.org/wiki/Qujing"
             },
             {
               "url": "/assets/photos/anh_1638_qujing_3.jpg",
-              "caption": "Canola field in Luoping",
+              "caption": "区域风貌 · 罗平油菜花田",
               "license": "CC BY-SA 3.0 · Fanghong"
             }
           ]
@@ -1937,24 +1887,24 @@
           "imageUrl": "/assets/photos/anh_1638_kunming_xishan.jpg",
           "gallery": [
             {
-              "url": "/assets/photos/anh_1638_kunming_xishan.jpg",
-              "caption": "核心实景写真",
-              "license": "Wikimedia Commons (CC BY-SA 4.0)"
+              "url": "/assets/photos/anh_1638_kunming_xishan_4.jpg",
+              "caption": "滇池湖岸与远山",
+              "license": "CC BY 2.5 · Emit Chan"
             },
             {
               "url": "/assets/photos/anh_1638_kunming_xishan_2.jpg",
-              "caption": "昆明-滇池",
+              "caption": "滇池索道",
               "license": "CC BY-SA 3.0 · Troilus"
             },
             {
               "url": "/assets/photos/anh_1638_kunming_xishan_3.jpg",
-              "caption": "Satellite picture of Dian Lake - ISS043-E-162686",
+              "caption": "卫星影像 · 滇池",
               "license": "Public domain · Earth Science and Remote Sensing Uni"
             },
             {
-              "url": "/assets/photos/anh_1638_kunming_xishan_4.jpg",
-              "caption": "昆明滇池",
-              "license": "CC BY 2.5 · Emit Chan"
+              "url": "/assets/photos/anh_1638_kunming_xishan.jpg",
+              "caption": "区域风貌 · 昆明铁路沿线",
+              "license": "Wikimedia Commons (CC BY-SA 4.0)"
             }
           ]
         },
@@ -2012,12 +1962,12 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1638_anning_spring.jpg",
-              "caption": "核心实景写真",
+              "caption": "黑白照片 ·「天下第一汤」泉池",
               "license": "Wikimedia Commons (Public domain)"
             },
             {
               "url": "/assets/photos/anh_1638_anning_spring_2.jpg",
-              "caption": "Anning City in night",
+              "caption": "区域风貌 · 安宁夜景",
               "license": "CC BY-SA 3.0 · Zhangmoon618"
             }
           ]
@@ -2075,17 +2025,17 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1638_jianshui_yan.jpg",
-              "caption": "核心实景写真",
+              "caption": "区域风貌 · 建水城区",
               "license": "zh.wikipedia.org/wiki/建水"
             },
             {
               "url": "/assets/photos/anh_1638_jianshui_yan_2.jpg",
-              "caption": "双龙桥 - 航拍 - 2025-05-04 02",
+              "caption": "区域风貌 · 建水双龙桥",
               "license": "CC BY-SA 4.0 · 瑞丽江的河水"
             },
             {
               "url": "/assets/photos/anh_1638_jianshui_yan_3.jpg",
-              "caption": "Jianshui Xian - Qujiang Zhen - Guanyi Cun - P1360748",
+              "caption": "区域风貌 · 建水曲江镇",
               "license": "CC BY-SA 3.0 · User:Vmenkov"
             }
           ]
@@ -2143,13 +2093,8 @@
           "imageUrl": "/assets/photos/anh_1639_jizushan_1.jpg",
           "gallery": [
             {
-              "url": "/assets/photos/anh_1639_jizushan_1.jpg",
-              "caption": "核心实景写真",
-              "license": "en.wikipedia.org/wiki/Mount Jizu"
-            },
-            {
               "url": "/assets/photos/anh_1639_jizushan_1_2.jpg",
-              "caption": "JizuShan",
+              "caption": "区域风貌 · 鸡足山殿宇与白塔",
               "license": "CC BY-SA 4.0 · NoGhost"
             }
           ]
@@ -2208,22 +2153,22 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1639_lijiang_mufu.jpg",
-              "caption": "核心实景写真",
+              "caption": "丽江木府正门",
               "license": "zh.wikipedia.org/wiki/木府"
             },
             {
               "url": "/assets/photos/anh_1639_lijiang_mufu_2.jpg",
-              "caption": "1 lijiang old town 2012a",
+              "caption": "区域风貌 · 丽江古城水巷",
               "license": "CC BY-SA 4.0 · chensiyuan"
             },
             {
               "url": "/assets/photos/anh_1639_lijiang_mufu_3.jpg",
-              "caption": "20240503 Baisha",
+              "caption": "区域风貌 · 白沙街巷",
               "license": "CC BY-SA 4.0 · Yumeto"
             },
             {
               "url": "/assets/photos/anh_1639_lijiang_mufu_4.jpg",
-              "caption": "20240503 Clothing shop in Dayan",
+              "caption": "区域风貌 · 大研商铺",
               "license": "CC BY-SA 4.0 · Yumeto"
             }
           ]
@@ -2282,17 +2227,17 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1639_dali_cangshan.jpg",
-              "caption": "核心实景写真",
+              "caption": "洱海湖面与远山",
               "license": "zh.wikipedia.org/wiki/洱海"
             },
             {
               "url": "/assets/photos/anh_1639_dali_cangshan_3.jpg",
-              "caption": "Lago-erhai-cormoranes-c02",
+              "caption": "洱海岸边的鸬鹚",
               "license": "CC BY-SA 2.5 es"
             },
             {
               "url": "/assets/photos/anh_1639_dali_cangshan_4.jpg",
-              "caption": "Erhai lake, Yunnan, China",
+              "caption": "洱海渔舟",
               "license": "CC BY 2.5 · Ariel Steiner (Asteiner)"
             }
           ]
@@ -2349,24 +2294,24 @@
           "imageUrl": "/assets/photos/anh_1639_tengchong_rehai.jpg",
           "gallery": [
             {
+              "url": "/assets/photos/anh_1639_tengchong_rehai_3.jpg",
+              "caption": "腾冲热海大滚锅",
+              "license": "CC BY-SA 4.0 · STW932"
+            },
+            {
               "url": "/assets/photos/anh_1639_tengchong_rehai.jpg",
-              "caption": "核心实景写真",
+              "caption": "腾冲地热蒸食",
               "license": "zh.wikipedia.org/wiki/腾冲市"
             },
             {
-              "url": "/assets/photos/anh_1639_tengchong_rehai_2.jpg",
-              "caption": "The sunset in Beihai Wetland, Tengchong, China",
-              "license": "CC BY-SA 4.0 · Windmemories"
-            },
-            {
-              "url": "/assets/photos/anh_1639_tengchong_rehai_3.jpg",
-              "caption": "Rehai 28",
-              "license": "CC BY-SA 4.0 · STW932"
-            },
-            {
               "url": "/assets/photos/anh_1639_tengchong_rehai_4.jpg",
-              "caption": "Tengchong Volcano Cluster 02",
+              "caption": "腾冲火山群景区",
               "license": "CC BY-SA 4.0 · STW932"
+            },
+            {
+              "url": "/assets/photos/anh_1639_tengchong_rehai_2.jpg",
+              "caption": "区域风貌 · 北海湿地日落",
+              "license": "CC BY-SA 4.0 · Windmemories"
             }
           ]
         },
@@ -2422,13 +2367,8 @@
           "imageUrl": "/assets/photos/anh_1639_baoshan_starve.jpg",
           "gallery": [
             {
-              "url": "/assets/photos/anh_1639_baoshan_starve.jpg",
-              "caption": "核心实景写真",
-              "license": "zh.wikipedia.org/wiki/保山市"
-            },
-            {
               "url": "/assets/photos/anh_1639_baoshan_starve_3.jpg",
-              "caption": "Jade Emperor Pavilion 06",
+              "caption": "区域风貌 · 保山玉皇阁",
               "license": "CC BY-SA 4.0 · STW932"
             }
           ]
@@ -2486,22 +2426,22 @@
           "gallery": [
             {
               "url": "/assets/photos/anh_1639_jizushan_final.jpg",
-              "caption": "核心实景写真",
+              "caption": "区域风貌 · 宾川县城",
               "license": "zh.wikipedia.org/wiki/宾川县"
             },
             {
               "url": "/assets/photos/anh_1639_jizushan_final_2.jpg",
-              "caption": "1 dali old town yunnan 2012b",
+              "caption": "区域风貌 · 大理古城夜景",
               "license": "CC BY-SA 4.0 · chensiyuan"
             },
             {
               "url": "/assets/photos/anh_1639_jizushan_final_3.jpg",
-              "caption": "Chongsheng Temple (11050634113)",
+              "caption": "区域风貌 · 大理崇圣寺三塔",
               "license": "CC BY-SA 2.0 · Andrew and Annemarie"
             },
             {
               "url": "/assets/photos/anh_1639_jizushan_final_4.jpg",
-              "caption": "Erhai Lake in January 2023",
+              "caption": "区域风貌 · 冬日洱海",
               "license": "CC0 · GeorgeFH"
             }
           ]

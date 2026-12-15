@@ -43,3 +43,10 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# Local viewport checks
+frontend/.qa/
+
+# 本地交付包与批次清单
+/交付/
+/data-pipeline/output/v4_batch4_files.txt

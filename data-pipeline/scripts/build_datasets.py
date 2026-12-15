@@ -658,10 +658,10 @@ anchors_spec = [
         "modernName": "广西桂林阳朔县漓江峰林区",
         "coordSource": "阳朔漓江核心峰林区（WGS84）",
         "year": 1637,
-        "ganzhiDate": "丁丑年五月—六月",
+        "ganzhiDate": "丁丑年五月二十二日",
         "essayTitle": "《粵西遊日記一》",
-        "originalQuote": extract_exact("粵西遊日記一", "粵西之山，有純石者，有間石者", 80) if "粵西之山" in load_raw("粵西遊日記一") else extract_exact("粵西遊日記三", "於是舟行石峰中，或曲而左，或曲而右", 95),
-        "xiakeObservation": "概括“碧莲玉笋世界”的喀斯特峰林（孤峰平地拔起）与峰丛（连座谷地）地貌规律。",
+        "originalQuote": extract_exact("粵西遊日記一", "又南十里，則龍頭山錚錚露骨", 35),
+        "xiakeObservation": "远望阳朔，徐霞客以碧莲和玉笋比拟群峰。到了城边，他又记下两山之间的平地和临江的城墙。",
         "modernGeoScience": "湿热气候条件下巨厚层碳酸盐岩长期溶蚀形成的典型塔状峰林平原（Tower Karst，水面海拔约115米）。",
         "modernComparison": {
             "scenicOrTransport": "世界自然遗产“中国南方喀斯特（桂林）”核心区，贵广高铁阳朔站即达。",
@@ -673,7 +673,7 @@ anchors_spec = [
         "companion": "both",
         "eventBadge": "none",
         "audioAmbience": "river_rush",
-        "modernTranslation": "于是乘舟穿行在无数石峰之间，一会儿向左曲折，一会儿向右绕转，刚刚绕过一面峭壁，又迎面环抱另一座奇峰。",
+        "modernTranslation": "又向南行了十里，龙头山的岩骨峥嵘显露。县城四周，群峰聚成了一个碧莲玉笋的世界。",
         "cameraPreset": {"zoom": 11.4, "pitch": 58, "bearing": -15}
     },
     {
